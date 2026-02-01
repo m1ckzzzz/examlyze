@@ -619,7 +619,7 @@
             // Question Text
             let questionContent = '';
             if (question && question.imageUrl) {
-                questionContent += `<img src="${question.imageUrl}" style="max-width:100%;max-height:300px;border-radius:8px;margin-bottom:20px;display:block">`;
+                questionContent += `<img src="${question.imageUrl}" style="width: calc(100% + 80px); margin: 0 -40px 24px -40px; display: block; max-height: none;">`;
             }
             questionContent += question ? question.questionText : 'Question data not available';
 
