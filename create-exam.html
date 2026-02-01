@@ -509,44 +509,24 @@
             }
         }
 
-        // Upload image
-        async function uploadImage(input, questionId) {
-            const file = input.files[0];
-            if (!file) return;
 
-            const formData = new FormData();
-            formData.append('image', file);
+        // Toggle option E visibility
+        function toggleOptionE(id) {
+            const container = document.getElementById(`question-${id}-option-E-container`);
+            const toggleBtn = document.getElementById(`question-${id}-toggle-E`);
+            const correctOption = document.getElementById(`question-${id}-correct-E`);
 
-            const statusEl = document.getElementById(`upload-status-${questionId}`);
-            statusEl.textContent = 'Uploading...';
-            statusEl.style.color = 'var(--muted)';
-
-            try {
-                const response = await fetch('/api/upload', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    // Set hidden input value
-                    document.querySelector(`[name="question-${questionId}-image"]`).value = data.filePath;
-
-                    // Show preview
-                    const previewEl = document.getElementById(`preview-${questionId}`);
-                    previewEl.src = data.filePath;
-                    previewEl.style.display = 'block';
-
-                    statusEl.textContent = 'Image uploaded!';
-                    statusEl.style.color = '#059669';
-                } else {
-                    throw new Error(data.message);
-                }
-            } catch (error) {
-                console.error('Upload error:', error);
-                statusEl.textContent = 'Upload failed';
-                statusEl.style.color = '#DC2626';
+            if (container.style.display === 'none') {
+                container.style.display = 'flex';
+                toggleBtn.textContent = '− Remove 5th Option (E)';
+                correctOption.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+                toggleBtn.textContent = '+ Add 5th Option (E)';
+                correctOption.style.display = 'none';
+                // Clear the input value
+                const input = container.querySelector('input');
+                if (input) input.value = '';
             }
         }
 
@@ -577,11 +557,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Question Image (Optional)</label>
-                        <input type="file" class="form-input" accept="image/*" onchange="uploadImage(this, ${questionCount})">
-                        <input type="hidden" name="question-${questionCount}-image">
-                        <div id="upload-status-${questionCount}" style="font-size:13px;margin-top:4px;color:var(--muted)"></div>
-                        <img id="preview-${questionCount}" src="" style="display:none;max-width:200px;margin-top:10px;border-radius:8px;border:1px solid var(--border)">
+                        <label class="form-label">Question Image URL (Optional)</label>
+                        <input type="text" class="form-input" name="question-${questionCount}-image" placeholder="https://example.com/image.jpg">
                     </div>
 
                     <!-- Multiple Choice Options -->
@@ -604,10 +581,11 @@
                                 <span class="option-label">D.</span>
                                 <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" placeholder="Option D">
                             </div>
-                            <div class="option-group">
+                            <div class="option-group" id="question-${questionCount}-option-E-container" style="display:none;">
                                 <span class="option-label">E.</span>
                                 <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" placeholder="Option E">
                             </div>
+                            <button type="button" class="btn-add" id="question-${questionCount}-toggle-E" onclick="toggleOptionE(${questionCount})" style="margin-top:8px;padding:8px 16px;font-size:13px;">+ Add 5th Option (E)</button>
                         </div>
 
                         <div class="form-group correct-answer-select">
@@ -618,7 +596,7 @@
                                 <option value="B">B</option>
                                 <option value="C">C</option>
                                 <option value="D">D</option>
-                                <option value="E">E</option>
+                                <option value="E" id="question-${questionCount}-correct-E" style="display:none;">E</option>
                             </select>
                         </div>
                     </div>
@@ -741,9 +719,14 @@
                             { label: 'A', text: optionA },
                             { label: 'B', text: optionB },
                             { label: 'C', text: optionC },
-                            { label: 'D', text: optionD },
-                            { label: 'E', text: optionE }
+                            { label: 'D', text: optionD }
                         ];
+
+                        // Only add option E if it has a value
+                        if (optionE && optionE.trim()) {
+                            questionObj.options.push({ label: 'E', text: optionE });
+                        }
+
                         questionObj.correctAnswer = correctAnswer;
                     }
 
