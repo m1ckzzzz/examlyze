@@ -258,6 +258,48 @@
             color: white;
         }
 
+        /* Numeric Grid Input Style */
+        .numeric-input-container {
+            margin-top: 16px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .grid-digit {
+            width: 40px;
+            height: 50px;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.2s;
+            -moz-appearance: textfield;
+        }
+
+        .grid-digit::-webkit-outer-spin-button,
+        .grid-digit::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .grid-digit:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(30, 144, 184, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .grid-dot {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0 4px 10px 4px;
+            /* Align with bottom */
+        }
+
         .nav-buttons {
             display: flex;
             justify-content: space-between;
@@ -615,9 +657,74 @@
                 `;
             }
 
-            // Render options
+            // Render options or numeric input
             const optionsContainer = document.getElementById('q-options');
-            if (question.options && Array.isArray(question.options)) {
+
+            if (question.type === 'Numeric') {
+                const savedAnswer = answers[question._id] || '';
+                // Parse saved answer to fill grid (format: XXXX.XX ideally, but handle whatever)
+                // Let's assume standard 4 digits . 2 digits for now based on user request "0001.52"
+
+                let parts = savedAnswer.toString().split('.');
+                let integerPart = parts[0] || '';
+                let decimalPart = parts[1] || '';
+
+                // Pad or trim if needed for display? 
+                // Creating 4 inputs for integer, 2 for decimal
+
+                // Helper to get value at index from right for integer
+                const getIntVal = (posFromRight) => {
+                    if (integerPart.length < posFromRight) return '';
+                    return integerPart[integerPart.length - posFromRight] || '';
+                };
+
+                // Helper for decimal
+                const getDecVal = (index) => {
+                    return decimalPart[index] || '';
+                };
+
+                // NOTE: User drawing showed 4 boxes then dot then 2 boxes.
+                // We will render inputs: 0,1,2,3 (int) . 4,5 (dec)
+                // Ints normally typed left-to-right, but "0001" implies leading zeros are separate?
+                // Let's just make them simple input boxes that accept 1 digit.
+
+                // Actually, standard grid-in usually allows writing anywhere. 
+                // Let's render 6 boxes total with a dot.
+
+                // If savedAnswer is "42.5", interaction needs to map it back.
+                // Simpler approach: Just 6 empty boxes. User types. We reconstruct string.
+
+                // Mapping saved answer to boxes:
+                // If saved is "1.52", how does it map to [ ][ ][ ][1].[5][2]?
+                // Let's try to fill from right of integer part?
+                // Or just fill linearly?
+                // Given the drawing "0001.52", user probably wants exact positioning.
+                // I will map strictly:
+                // Integer part: padStart(4, '0')? No, user might not want leading zeros.
+                // Let's fill based on what was saved. If nothing saved, empty.
+                // If saved, we try to split.
+
+                const iVals = integerPart.padStart(4, ' ').split(''); // use space for empty
+                const dVals = decimalPart.padEnd(2, ' ').split('');
+
+                optionsContainer.innerHTML = `
+                    <div style="margin-bottom:8px;font-weight:600;color:var(--muted)">Your Answer:</div>
+                    <div class="numeric-input-container" id="grid-container-${question._id}">
+                        <!-- Integer Part (4 digits) -->
+                        <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="0" value="${iVals[0].trim()}" oninput="handleGridInput('${question._id}', this)">
+                        <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="1" value="${iVals[1].trim()}" oninput="handleGridInput('${question._id}', this)">
+                        <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="2" value="${iVals[2].trim()}" oninput="handleGridInput('${question._id}', this)">
+                        <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="3" value="${iVals[3].trim()}" oninput="handleGridInput('${question._id}', this)">
+                        
+                        <div class="grid-dot">.</div>
+                        
+                        <!-- Decimal Part (2 digits) -->
+                        <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="4" value="${dVals[0].trim()}" oninput="handleGridInput('${question._id}', this)">
+                        <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="5" value="${dVals[1].trim()}" oninput="handleGridInput('${question._id}', this)">
+                    </div>
+                    <div style="margin-top:8px;font-size:12px;color:var(--muted)">Enter your answer in the boxes.</div>
+                `;
+            } else if (question.options && Array.isArray(question.options)) {
                 optionsContainer.innerHTML = question.options.map(opt => `
                     <div class="option ${answers[question._id] === opt.label ? 'selected' : ''}" 
                          onclick="selectAnswer('${question._id}', '${opt.label}')">
@@ -675,9 +782,67 @@
             showQuestion(currentQuestionIndex); // Re-render to update UI
         }
 
-        function selectAnswer(questionId, optionLabel) {
-            answers[questionId] = optionLabel;
-            showQuestion(currentQuestionIndex); // Re-render to show selection
+        function selectAnswer(questionId, answerValue) {
+            if (answerValue === '' || answerValue === null) {
+                delete answers[questionId];
+            } else {
+                answers[questionId] = answerValue;
+                // For numeric answers, we don't need to re-render the whole question as input handles its own state
+                // But for multiple choice, we need to update selection validity
+                const question = questions.find(q => q._id === questionId);
+                if (question && question.type !== 'Numeric') {
+                    showQuestion(currentQuestionIndex);
+                }
+            }
+            renderPalette(); // Update palette status
+        }
+
+        // Handle Grid Input
+        function handleGridInput(questionId, input) {
+            // 1. Force number only
+            input.value = input.value.replace(/[^0-9]/g, '');
+
+            // 2. Auto-focus next
+            if (input.value.length === 1) {
+                const idx = parseInt(input.dataset.idx);
+                const container = document.getElementById(`grid-container-${questionId}`);
+                if (container) {
+                    const nextInput = container.querySelector(`input[data-idx="${idx + 1}"]`);
+                    if (nextInput) nextInput.focus();
+                }
+            }
+
+            // 3. Construct full answer
+            const container = document.getElementById(`grid-container-${questionId}`);
+            if (!container) return;
+
+            const inputs = container.querySelectorAll('.grid-digit');
+
+            // Let's reconstruct exact string for now to match the "0001.52" visual
+            let fullStr = '';
+
+            // Integer part (indices 0-3)
+            for (let i = 0; i < 4; i++) {
+                fullStr += inputs[i].value || '0';
+            }
+
+            fullStr += '.';
+
+            // Decimal part (indices 4-5)
+            for (let i = 4; i < 6; i++) {
+                fullStr += inputs[i].value || '0';
+            }
+
+            // Check if user has entered anything at all (if all are default 0s and input is actually empty)
+            // But we defaulted values to '0' in the loop if empty.
+            // Let's check raw inputs to see if they are ALL empty.
+            const allEmpty = Array.from(inputs).every(inp => inp.value === '');
+
+            if (allEmpty) {
+                selectAnswer(questionId, '');
+            } else {
+                selectAnswer(questionId, fullStr);
+            }
         }
 
         // Palette

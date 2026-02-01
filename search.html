@@ -353,23 +353,23 @@
             <aside class="filters">
                 <div class="filter-group">
                     <div class="filter-title">Subject</div>
-                    <label class="filter-option"><input type="checkbox" value="Mathematics"> Mathematics</label>
-                    <label class="filter-option"><input type="checkbox" value="English"> English</label>
+                    <label class="filter-option"><input type="checkbox" value="Mathematics 1"> Mathematics 1</label>
+                    <label class="filter-option"><input type="checkbox" value="Mathematics 2"> Mathematics 2</label>
                     <label class="filter-option"><input type="checkbox" value="Physics"> Physics</label>
                     <label class="filter-option"><input type="checkbox" value="Chemistry"> Chemistry</label>
                     <label class="filter-option"><input type="checkbox" value="Biology"> Biology</label>
-                </div>
-
-                <div class="filter-group">
-                    <div class="filter-title">Level</div>
-                    <label class="filter-option"><input type="checkbox" value="Grade 10"> Grade 10</label>
-                    <label class="filter-option"><input type="checkbox" value="Grade 11"> Grade 11</label>
-                    <label class="filter-option"><input type="checkbox" value="Grade 12"> Grade 12</label>
+                    <label class="filter-option"><input type="checkbox" value="General Science"> General Science</label>
+                    <label class="filter-option"><input type="checkbox" value="English"> English</label>
+                    <label class="filter-option"><input type="checkbox" value="Thai Language"> Thai Language</label>
+                    <label class="filter-option"><input type="checkbox" value="Social Studies"> Social Studies</label>
+                    <label class="filter-option"><input type="checkbox" value="TGAT"> TGAT</label>
+                    <label class="filter-option"><input type="checkbox" value="TPAT"> TPAT</label>
                 </div>
 
                 <div class="filter-group">
                     <div class="filter-title">Type</div>
-                    <label class="filter-option"><input type="checkbox" value="Real Exam"> Real Exam</label>
+                    <label class="filter-option"><input type="checkbox" value="Real Exam (Past Papers)"> Real Exam (Past
+                        Papers)</label>
                     <label class="filter-option"><input type="checkbox" value="Practice Set"> Practice Set</label>
                     <label class="filter-option"><input type="checkbox" value="Quiz"> Quiz</label>
                 </div>
@@ -384,7 +384,6 @@
         <!-- Footer -->
         <footer>
             <div style="font-weight:800;font-size:18px;margin-bottom:12px">Examlyze</div>
-            <div>&copy; 2024 Examlyze. All rights reserved.</div>
         </footer>
     </div>
 
@@ -401,13 +400,8 @@
                 .map(cb => cb.value);
             if (subjects.length > 0) filters.subject = subjects;
 
-            // Level
-            const levels = Array.from(document.querySelectorAll('.filter-group:nth-child(2) input:checked'))
-                .map(cb => cb.value);
-            if (levels.length > 0) filters.gradeLevel = levels;
-
             // Type
-            const types = Array.from(document.querySelectorAll('.filter-group:nth-child(3) input:checked'))
+            const types = Array.from(document.querySelectorAll('.filter-group:nth-child(2) input:checked'))
                 .map(cb => cb.value);
             if (types.length > 0) filters.type = types;
 

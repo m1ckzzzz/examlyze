@@ -13,7 +13,7 @@ const examSchema = new mongoose.Schema({
     subject: {
         type: String,
         required: [true, 'Please provide subject'],
-        enum: ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'TGAT/TPAT', 'Other']
+        enum: ['Mathematics 1', 'Mathematics 2', 'Physics', 'Chemistry', 'Biology', 'General Science', 'English', 'Thai Language', 'Social Studies', 'TGAT', 'TPAT', 'Other']
     },
     category: {
         type: String,

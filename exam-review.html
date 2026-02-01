@@ -221,6 +221,49 @@
             flex-shrink: 0;
         }
 
+        /* Grid Input Style (Review) */
+        .grid-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .grid-digit {
+            width: 32px;
+            height: 40px;
+            font-size: 18px;
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background: white;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .grid-digit.correct {
+            border-color: var(--success);
+            background: #ECFDF5;
+            color: #065F46;
+        }
+
+        .grid-digit.incorrect {
+            border-color: var(--danger);
+            background: #FEF2F2;
+            color: #991B1B;
+        }
+
+        .grid-dot {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0 2px 8px 2px;
+        }
+
         /* Review Styles */
         .option.correct-answer {
             border-color: var(--success);
@@ -596,8 +639,63 @@
             }
 
             // Render options
+            // Render options or numeric answer
             const optionsContainer = document.getElementById('q-options');
-            if (question && question.options && Array.isArray(question.options)) {
+
+            if (question && question.type === 'Numeric') {
+                const isCorrect = answerData.isCorrect;
+                const userVal = answerData.selectedAnswer || '';
+                const correctVal = question.numericAnswer;
+
+                // Helper to render grid
+                const renderGrid = (value, status) => {
+                    let valStr = value.toString();
+                    let parts = valStr.split('.');
+                    let intPart = parts[0] || '';
+                    let decPart = parts[1] || '';
+
+                    const iVals = intPart.padStart(4, ' ').split('');
+                    const dVals = decPart.padEnd(2, ' ').split('');
+
+                    let html = `<div class="grid-container">`;
+
+                    // Integer (indices 0-3)
+                    for (let i = 0; i < 4; i++) {
+                        let char = iVals[i] || '';
+                        html += `<div class="grid-digit ${status}">${char.trim()}</div>`;
+                    }
+
+                    html += `<div class="grid-dot">.</div>`;
+
+                    // Decimal (indices 4-5)
+                    for (let i = 0; i < 2; i++) {
+                        let char = dVals[i] || '';
+                        html += `<div class="grid-digit ${status}">${char.trim()}</div>`;
+                    }
+
+                    html += `</div>`;
+                    return html;
+                };
+
+                let html = `
+                    <div style="margin-bottom: 24px;">
+                        <div style="font-weight:600;margin-bottom:8px;color:var(--muted)">Your Answer:</div>
+                        ${renderGrid(userVal, isCorrect ? 'correct' : 'incorrect')}
+                    </div>
+                `;
+
+                if (!isCorrect) {
+                    html += `
+                        <div>
+                            <div style="font-weight:600;margin-bottom:8px;color:var(--muted)">Correct Answer:</div>
+                            ${renderGrid(correctVal, 'correct')}
+                        </div>
+                    `;
+                }
+
+                optionsContainer.innerHTML = html;
+
+            } else if (question && question.options && Array.isArray(question.options)) {
                 optionsContainer.innerHTML = question.options.map(opt => {
                     let classes = 'option';
 

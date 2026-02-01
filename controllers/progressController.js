@@ -39,14 +39,28 @@ exports.submitExam = async (req, res, next) => {
             const question = questions.find(q => q._id.toString() === answer.questionId);
 
             if (question) {
-                const isCorrect = answer.selectedAnswer === question.correctAnswer;
+                let isCorrect = false;
+                if (question.type === 'Numeric') {
+                    // Numeric comparison with optional tolerance (exact match for now)
+                    // Ensure both are treated as numbers
+                    const userVal = parseFloat(answer.selectedAnswer);
+                    const correctVal = question.numericAnswer; // Mongoose schema ensures this is a number
+
+                    if (!isNaN(userVal) && !isNaN(correctVal)) {
+                        isCorrect = Math.abs(userVal - correctVal) < 0.00001;
+                    }
+                } else {
+                    // Standard multiple choice
+                    isCorrect = answer.selectedAnswer === question.correctAnswer;
+                }
+
                 if (isCorrect) correctCount++;
 
                 processedAnswers.push({
                     questionId: question._id,
                     questionNumber: question.questionNumber,
                     selectedAnswer: answer.selectedAnswer,
-                    correctAnswer: question.correctAnswer,
+                    correctAnswer: question.type === 'Numeric' ? question.numericAnswer : question.correctAnswer,
                     isCorrect,
                     topic: question.topic
                 });

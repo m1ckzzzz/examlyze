@@ -402,12 +402,17 @@
                             <label class="form-label" for="subject">Subject *</label>
                             <select class="form-select" id="subject" required>
                                 <option value="">Select subject</option>
-                                <option value="Mathematics">Mathematics</option>
-                                <option value="English">English</option>
+                                <option value="Mathematics 1">Mathematics 1</option>
+                                <option value="Mathematics 2">Mathematics 2</option>
                                 <option value="Physics">Physics</option>
                                 <option value="Chemistry">Chemistry</option>
                                 <option value="Biology">Biology</option>
-                                <option value="History">History</option>
+                                <option value="General Science">General Science</option>
+                                <option value="English">English</option>
+                                <option value="Thai Language">Thai Language</option>
+                                <option value="Social Studies">Social Studies</option>
+                                <option value="TGAT">TGAT</option>
+                                <option value="TPAT">TPAT</option>
                                 <option value="Other">Other</option>
                             </select>
                         </div>
@@ -453,7 +458,7 @@
                                 <option value="">Select type</option>
                                 <option value="Practice Set">Practice Set</option>
                                 <option value="Quiz">Quiz</option>
-                                <option value="Mock Exam">Mock Exam</option>
+                                <option value="Real Exam (Past Papers)">Real Exam (Past Papers)</option>
                             </select>
                         </div>
                     </div>
@@ -556,6 +561,14 @@
                         <span class="question-number">Question ${questionCount}</span>
                         <button type="button" class="btn-remove" onclick="removeQuestion(${questionCount})">Remove</button>
                     </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Question Type</label>
+                        <select class="form-select" id="question-${questionCount}-type" onchange="toggleQuestionType(${questionCount})">
+                            <option value="Multiple Choice">Multiple Choice</option>
+                            <option value="Numeric">Numeric (Grid-In)</option>
+                        </select>
+                    </div>
                     
                     <div class="form-group">
                         <label class="form-label">Question Text *</label>
@@ -571,40 +584,51 @@
                         <img id="preview-${questionCount}" src="" style="display:none;max-width:200px;margin-top:10px;border-radius:8px;border:1px solid var(--border)">
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label">Options *</label>
-                        <div class="option-group">
-                            <span class="option-label">A.</span>
-                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" required placeholder="Option A">
+                    <!-- Multiple Choice Options -->
+                    <div id="question-${questionCount}-options-container">
+                        <div class="form-group">
+                            <label class="form-label">Options *</label>
+                            <div class="option-group">
+                                <span class="option-label">A.</span>
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" placeholder="Option A">
+                            </div>
+                            <div class="option-group">
+                                <span class="option-label">B.</span>
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" placeholder="Option B">
+                            </div>
+                            <div class="option-group">
+                                <span class="option-label">C.</span>
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" placeholder="Option C">
+                            </div>
+                            <div class="option-group">
+                                <span class="option-label">D.</span>
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" placeholder="Option D">
+                            </div>
+                            <div class="option-group">
+                                <span class="option-label">E.</span>
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" placeholder="Option E">
+                            </div>
                         </div>
-                        <div class="option-group">
-                            <span class="option-label">B.</span>
-                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" required placeholder="Option B">
-                        </div>
-                        <div class="option-group">
-                            <span class="option-label">C.</span>
-                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" required placeholder="Option C">
-                        </div>
-                        <div class="option-group">
-                            <span class="option-label">D.</span>
-                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" required placeholder="Option D">
-                        </div>
-                        <div class="option-group">
-                            <span class="option-label">E.</span>
-                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" required placeholder="Option E">
+
+                        <div class="form-group correct-answer-select">
+                            <label class="form-label">Correct Answer</label>
+                            <select class="form-select" name="question-${questionCount}-correct">
+                                <option value="">Select correct answer</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
                         </div>
                     </div>
 
-                    <div class="form-group correct-answer-select">
-                        <label class="form-label">Correct Answer *</label>
-                        <select class="form-select" name="question-${questionCount}-correct" required>
-                            <option value="">Select correct answer</option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                            <option value="E">E</option>
-                        </select>
+                    <!-- Numeric Answer Input -->
+                    <div id="question-${questionCount}-numeric-container" style="display:none;">
+                        <div class="form-group">
+                            <label class="form-label">Correct Numeric Answer *</label>
+                            <input class="form-input" type="number" step="any" name="question-${questionCount}-numeric-answer" placeholder="Enter the correct number (e.g., 42, 3.14)">
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -620,6 +644,33 @@
             `;
 
             container.insertAdjacentHTML('beforeend', questionHtml);
+        }
+
+        // Toggle Question Type
+        function toggleQuestionType(id) {
+            const type = document.getElementById(`question-${id}-type`).value;
+            const optionsContainer = document.getElementById(`question-${id}-options-container`);
+            const numericContainer = document.getElementById(`question-${id}-numeric-container`);
+
+            // Inputs to toggle 'required'
+            const optionInputs = optionsContainer.querySelectorAll('input, select');
+            const numericInput = numericContainer.querySelector('input');
+
+            if (type === 'Numeric') {
+                optionsContainer.style.display = 'none';
+                numericContainer.style.display = 'block';
+
+                // Update required attributes
+                optionInputs.forEach(input => input.required = false);
+                numericInput.required = true;
+            } else {
+                optionsContainer.style.display = 'block';
+                numericContainer.style.display = 'none';
+
+                // Update required attributes
+                optionInputs.forEach(input => input.required = true);
+                numericInput.required = false;
+            }
         }
 
         // Remove a question
@@ -657,33 +708,46 @@
                     const questionElement = document.getElementById(`question-${i}`);
                     if (!questionElement) continue;
 
+                    const type = document.getElementById(`question-${i}-type`).value;
                     const questionText = document.querySelector(`[name="question-${i}-text"]`).value;
                     const imageUrl = document.querySelector(`[name="question-${i}-image"]`).value;
-                    const optionA = document.querySelector(`[name="question-${i}-option-A"]`).value;
-                    const optionB = document.querySelector(`[name="question-${i}-option-B"]`).value;
-                    const optionC = document.querySelector(`[name="question-${i}-option-C"]`).value;
-                    const optionD = document.querySelector(`[name="question-${i}-option-D"]`).value;
-                    const optionE = document.querySelector(`[name="question-${i}-option-E"]`).value;
-                    const correctAnswer = document.querySelector(`[name="question-${i}-correct"]`).value;
                     const topic = document.querySelector(`[name="question-${i}-topic"]`).value;
                     const explanation = document.querySelector(`[name="question-${i}-explanation"]`).value;
 
-                    questions.push({
+                    const questionObj = {
                         questionNumber: questions.length + 1,
                         questionText,
                         imageUrl: imageUrl || undefined,
-                        options: [
+                        type,
+                        topic: topic || undefined,
+                        difficulty: examData.difficulty,
+                        explanation: explanation || undefined
+                    };
+
+                    if (type === 'Numeric') {
+                        const numericAnswer = document.querySelector(`[name="question-${i}-numeric-answer"]`).value;
+                        questionObj.numericAnswer = parseFloat(numericAnswer);
+                        questionObj.options = undefined;
+                        questionObj.correctAnswer = undefined;
+                    } else {
+                        const optionA = document.querySelector(`[name="question-${i}-option-A"]`).value;
+                        const optionB = document.querySelector(`[name="question-${i}-option-B"]`).value;
+                        const optionC = document.querySelector(`[name="question-${i}-option-C"]`).value;
+                        const optionD = document.querySelector(`[name="question-${i}-option-D"]`).value;
+                        const optionE = document.querySelector(`[name="question-${i}-option-E"]`).value;
+                        const correctAnswer = document.querySelector(`[name="question-${i}-correct"]`).value;
+
+                        questionObj.options = [
                             { label: 'A', text: optionA },
                             { label: 'B', text: optionB },
                             { label: 'C', text: optionC },
                             { label: 'D', text: optionD },
                             { label: 'E', text: optionE }
-                        ],
-                        correctAnswer,
-                        topic: topic || undefined,
-                        difficulty: examData.difficulty,
-                        explanation: explanation || undefined
-                    });
+                        ];
+                        questionObj.correctAnswer = correctAnswer;
+                    }
+
+                    questions.push(questionObj);
                 }
 
                 if (questions.length === 0) {
