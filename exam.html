@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exam — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false},
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 1200px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Minimal Header */
+        header {
+            height: 70px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .timer {
+            font-family: monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--teal-700);
+            background: #E0F2F1;
+            padding: 6px 16px;
+            border-radius: 8px;
+        }
+
+        .timer.warning {
+            color: #B45309;
+            background: #FEF3C7;
+        }
+
+        .timer.danger {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 4px 12px rgba(14, 64, 80, 0.15);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: #F3F4F6;
+            color: var(--text);
+        }
+
+        /* Main Layout */
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 0;
+            margin-top: 70px;
+            height: calc(100vh - 70px);
+        }
+
+        /* Question Area */
+        .question-area {
+            padding: 40px;
+            overflow-y: auto;
+            background: var(--bg);
+        }
+
+        .question-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .q-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .q-flag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .q-flag:hover,
+        .q-flag.active {
+            color: var(--warning);
+        }
+
+        .q-flag.active svg {
+            fill: var(--warning);
+            stroke: var(--warning);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 32px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--teal);
+            background: #F0FDFA;
+        }
+
+        .option.selected {
+            border-color: var(--teal);
+            background: #E0F2F1;
+        }
+
+        .option-marker {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--muted);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-marker {
+            border-color: var(--teal);
+            background: var(--teal);
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 700;
+        }
+
+        .palette {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .p-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #F3F4F6;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .p-item:hover {
+            border-color: var(--teal);
+        }
+
+        .p-item.active {
+            border-color: var(--teal);
+            background: white;
+            color: var(--teal);
+            border-width: 2px;
+        }
+
+        .p-item.answered {
+            background: var(--teal);
+            color: white;
+        }
+
+        .p-item.flagged {
+            background: #FEF3C7;
+            color: #D97706;
+            border: 1px solid #FCD34D;
+        }
+
+        .p-item.answered.flagged {
+            background: #F59E0B;
+            color: white;
+            border: 2px solid #D97706;
+        }
+
+        .legend {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Loading State */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #E5E7EB;
+            border-top: 4px solid var(--teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr auto;
+            }
+
+            .sidebar {
+                border-left: none;
+                border-top: 1px solid var(--border);
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <div style="font-weight:600;color:var(--text)">Loading Exam...</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <img width="140" src="img/blacklogo.png" alt="Examlyze">
+            <span style="height:24px;width:1px;background:var(--border);margin:0 8px"></span>
+            <span id="exam-title" style="font-weight:600;font-size:14px;color:var(--text)">Loading...</span>
+        </div>
+
+        <div id="timer" class="timer" style="display:none">00:00:00</div>
+
+        <div class="actions">
+            <a href="search.html" class="btn btn-ghost"
+                onclick="return confirm('Are you sure you want to exit? Your progress will be lost.')">Exit</a>
+            <button class="btn btn-primary" onclick="submitExam()">Submit Exam</button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="exam-layout" style="display:none" id="exam-content">
+        <!-- Question Area -->
+        <main class="question-area">
+            <div class="question-container">
+                <div class="q-header">
+                    <div class="q-number" id="q-number">Question 1 of 10</div>
+                    <div class="q-flag" id="q-flag" onclick="toggleFlag()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 21v-8a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5-5 5h-11z"></path>
+                        </svg>
+                        Flag for Review
+                    </div>
+                </div>
+
+                <div class="question-text" id="q-text">
+                    Loading question...
+                </div>
+
+                <div class="options" id="q-options">
+                    <!-- Options will be injected here -->
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">Previous</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next Question</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar Palette -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                Question Palette
+            </div>
+            <div class="palette">
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Palette items will be injected here -->
+                </div>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="dot" style="background:var(--teal)"></div> Answered
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background:#F3F4F6;border:1px solid #ddd"></div> Not Answered
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background:#FCD34D"></div> Flagged
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script>
+        console.log('Exam script loaded');
+
+        // State
+        let exam = null;
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let answers = {}; // { questionId: optionLabel }
+        let flagged = new Set(); // Set of questionIds
+        let timerInterval;
+        let timeRemaining = 0; // in seconds
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('DOM loaded');
+
+            // Check auth
+            if (!requireAuth()) return;
+
+            // Get exam ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const examId = urlParams.get('id');
+
+            if (!examId) {
+                alert('No exam specified');
+                window.location.href = '/search.html';
+                return;
+            }
+
+            try {
+                console.log('Fetching exam questions...');
+                // Fetch exam details and questions
+                const response = await API.getExamQuestions(examId);
+                console.log('Response:', response);
+
+                if (!response.success) {
+                    throw new Error(response.message || 'Failed to load exam');
+                }
+
+                exam = response.exam;
+                questions = response.questions || [];
+
+                // Setup UI
+                document.title = `${exam.title} — Examlyze`;
+                document.getElementById('exam-title').textContent = exam.title;
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('exam-content').style.display = 'grid';
+
+                // Setup timer
+                if (exam.duration && exam.duration > 0) {
+                    timeRemaining = exam.duration * 60;
+                    updateTimerDisplay();
+                    document.getElementById('timer').style.display = 'block';
+                    timerInterval = setInterval(updateTimer, 1000);
+                }
+
+                // Initialize palette
+                renderPalette();
+
+                // Show first question
+                if (questions.length > 0) {
+                    showQuestion(0);
+                } else {
+                    document.getElementById('q-text').textContent = 'No questions in this exam.';
+                }
+
+            } catch (error) {
+                console.error('Error loading exam:', error);
+                alert('Error loading exam: ' + error.message);
+                window.location.href = '/search.html';
+            }
+        });
+
+        // Navigation
+        function showQuestion(index) {
+            if (index < 0 || index >= questions.length) return;
+
+            currentQuestionIndex = index;
+            const question = questions[index];
+
+            // Update UI
+            document.getElementById('q-number').textContent = `Question ${index + 1} of ${questions.length}`;
+
+            let questionContent = '';
+            if (question.imageUrl) {
+                questionContent += `<img src="${question.imageUrl}" style="max-width:100%;max-height:300px;border-radius:8px;margin-bottom:20px;display:block">`;
+            }
+            questionContent += question.questionText;
+
+            document.getElementById('q-text').innerHTML = questionContent;
+
+            // Render Math
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('q-text'), {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\[', right: '\\]', display: true },
+                        { left: '\\(', right: '\\)', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+
+            // Update flag status
+            const flagBtn = document.getElementById('q-flag');
+            if (flagged.has(question._id)) {
+                flagBtn.classList.add('active');
+                flagBtn.innerHTML = `
+                    <svg width="16" height="16" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 21v-8a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5-5 5h-11z"></path>
+                    </svg>
+                    Flagged
+                `;
+            } else {
+                flagBtn.classList.remove('active');
+                flagBtn.innerHTML = `
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 21v-8a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5-5 5h-11z"></path>
+                    </svg>
+                    Flag for Review
+                `;
+            }
+
+            // Render options
+            const optionsContainer = document.getElementById('q-options');
+            if (question.options && Array.isArray(question.options)) {
+                optionsContainer.innerHTML = question.options.map(opt => `
+                    <div class="option ${answers[question._id] === opt.label ? 'selected' : ''}" 
+                         onclick="selectAnswer('${question._id}', '${opt.label}')">
+                        <div class="option-marker">${opt.label}</div>
+                        <div>${opt.text}</div>
+                    </div>
+                `).join('');
+
+                // Render Math in options
+                if (window.renderMathInElement) {
+                    renderMathInElement(optionsContainer, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false },
+                            { left: '\\[', right: '\\]', display: true },
+                            { left: '\\(', right: '\\)', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } else {
+                optionsContainer.innerHTML = '';
+            }
+
+            // Update buttons
+            document.getElementById('btn-prev').disabled = index === 0;
+            document.getElementById('btn-next').textContent = index === questions.length - 1 ? 'Finish' : 'Next Question';
+
+            // Update palette active state
+            renderPalette();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                showQuestion(currentQuestionIndex + 1);
+            } else {
+                // Last question, confirm submit
+                submitExam();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function toggleFlag() {
+            const question = questions[currentQuestionIndex];
+            if (flagged.has(question._id)) {
+                flagged.delete(question._id);
+            } else {
+                flagged.add(question._id);
+            }
+            showQuestion(currentQuestionIndex); // Re-render to update UI
+        }
+
+        function selectAnswer(questionId, optionLabel) {
+            answers[questionId] = optionLabel;
+            showQuestion(currentQuestionIndex); // Re-render to show selection
+        }
+
+        // Palette
+        function renderPalette() {
+            const grid = document.getElementById('palette-grid');
+            if (!questions || questions.length === 0) {
+                grid.innerHTML = '';
+                return;
+            }
+            grid.innerHTML = questions.map((q, i) => {
+                let classes = 'p-item';
+                if (i === currentQuestionIndex) classes += ' active';
+                if (answers[q._id]) classes += ' answered';
+                if (flagged.has(q._id)) classes += ' flagged';
+
+                return `<div class="${classes}" onclick="showQuestion(${i})">${i + 1}</div>`;
+            }).join('');
+        }
+
+        // Timer
+        function updateTimer() {
+            timeRemaining--;
+            updateTimerDisplay();
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert('Time is up! Submitting your exam automatically.');
+                submitExam(true);
+            }
+        }
+
+        function updateTimerDisplay() {
+            const hours = Math.floor(timeRemaining / 3600);
+            const minutes = Math.floor((timeRemaining % 3600) / 60);
+            const seconds = timeRemaining % 60;
+
+            const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            const timerEl = document.getElementById('timer');
+            if (timerEl) timerEl.textContent = display;
+
+            // Warning colors
+            if (timeRemaining < 300) { // Less than 5 mins
+                timerEl.classList.add('danger');
+            } else if (timeRemaining < 900) { // Less than 15 mins
+                timerEl.classList.add('warning');
+            }
+        }
+
+        // Submission
+        async function submitExam(autoSubmit = false) {
+            if (!autoSubmit) {
+                const answeredCount = Object.keys(answers).length;
+                const total = questions.length;
+                const confirmMsg = answeredCount < total
+                    ? `You have answered ${answeredCount} of ${total} questions. Are you sure you want to submit?`
+                    : 'Are you sure you want to submit your exam?';
+
+                if (!confirm(confirmMsg)) return;
+            }
+
+            // Show loading
+            const loadingEl = document.getElementById('loading');
+            loadingEl.style.display = 'flex';
+            document.querySelector('#loading div:last-child').textContent = 'Submitting answers...';
+
+            try {
+                // Format answers for API
+                const formattedAnswers = Object.entries(answers).map(([questionId, selectedAnswer]) => ({
+                    questionId,
+                    selectedAnswer
+                }));
+
+                const result = await API.submitExam({
+                    examId: exam.id,
+                    answers: formattedAnswers,
+                    timeSpent: (exam.duration * 60) - timeRemaining // Approximate
+                });
+
+                if (result.success) {
+                    // Redirect to results page
+                    window.location.href = `/exam-result.html?id=${result.progress.id}`;
+                }
+            } catch (error) {
+                console.error('Error submitting exam:', error);
+                alert('Failed to submit exam. Please try again.');
+                loadingEl.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

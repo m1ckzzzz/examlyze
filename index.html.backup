@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Examlyze — Practice Smart</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <meta name="description"
+    content="Examlyze — An exam practice platform with strength/weakness analysis and Gamification to boost motivation for high school students." />
+
+  <style>
+    :root {
+      --bg: #FAFBFD;
+      --surface: #FFFFFF;
+      --text: #071032;
+      --muted: #6B7280;
+      --teal: #1E90B8;
+      /* primary */
+      --teal-700: #147F9C;
+      --accent: #0EA5A4;
+      /* secondary accent */
+      --radius: 12px;
+      --container: 1100px;
+      --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+      --glass: rgba(255, 255, 255, 0.6);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #F4F6F9);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    /* layout container */
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 36px 22px;
+    }
+
+    /* header */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 999;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: var(--shadow-1);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.2px
+    }
+
+    nav.desktop {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      ;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px
+    }
+
+    .cta {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      color: white;
+      box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(10, 18, 45, 0.06);
+    }
+
+    /* hero */
+    .hero {
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      background:
+        radial-gradient(800px 300px at 10% 10%, rgba(30, 144, 184, 0.06), transparent 10%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+      box-shadow: var(--shadow-1);
+      align-items: center;
+    }
+
+    .hero-left h2 {
+      font-size: 34px;
+      margin: 6px 0 8px;
+      line-height: 1.03
+    }
+
+    .hero-left p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .searchbar {
+      margin-top: 18px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(11, 18, 45, 0.04);
+    }
+
+    .searchbar input {
+      flex: 1;
+      border: 0;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 8px;
+      outline: none;
+      background: transparent
+    }
+
+    .searchbar .chip {
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none
+    }
+
+    /* hero-right card */
+    .hero-card {
+      background: linear-gradient(180deg, #FFF, #FBFDFF);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-1)
+    }
+
+    .hero-card h4 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--teal-700)
+    }
+
+    .hero-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    .feature {
+      background: var(--surface);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(12, 18, 34, 0.04);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .feature .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .feature h5 {
+      margin: 0 0 6px;
+      font-size: 16px
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* how it works */
+    .how {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .step {
+      width: 500px;
+      height: 100px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-1)
+    }
+
+    .step .num {
+      width: 70px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700
+    }
+
+    .step .info h6 {
+      margin: 0;
+      font-size: 15px
+    }
+
+    .step .info p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* testimonials */
+    .testimonials {
+      margin-top: 36px
+    }
+
+    .t-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .t-card {
+      background: linear-gradient(180deg, #FFFFFF, #FBFDFF);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-1)
+    }
+
+    .t-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .t-meta {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 13px
+    }
+
+    /* footer */
+    footer {
+      margin-top: 48px;
+      border-radius: 12px;
+      padding: 28px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      color: white
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    /* responsive */
+    @media (max-width:1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .how {
+        grid-template-columns: 1fr;
+        gap: 16px
+      }
+
+      .t-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (max-width:560px) {
+      .wrap {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 120px 22px 36px;
+        /* เพิ่มระยะด้านบนให้พ้น header */
+      }
+
+      nav.desktop {
+        display: none
+      }
+
+      .features {
+        grid-template-columns: 1fr
+      }
+
+      .hero-left h2 {
+        font-size: 22px
+      }
+    }
+
+    /* utility */
+    .muted {
+      color: var(--muted)
+    }
+
+    <span style="display:inline-block;background:rgba(14,64,80,0.06);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--teal)">Practice • Analyze • Level up</span><h2 id="hero-title">Practice Exams Smartly. Analyze Your Strengths & Weaknesses.</h2><p>Examlyze makes exam preparation not boring — we provide real exams with analysis reports aligned with your goals,
+    and a Gamification system to keep you motivated.</p><div class="hero-actions" role="group" aria-label="Call to actions"><a href="/practice.html" class="btn btn-primary">Start Practicing</a><a href="#how" class="btn btn-ghost">How it works</a></div><div class="searchbar" role="search" aria-label="Search exam categories"><input type="search" placeholder="Search: Math / English / TGAT ..." aria-label="Search exams" /><button class="chip"
+    onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Browse</button></div></div><aside class="hero-card" aria-labelledby="spotlight-title"><h4 id="spotlight-title">Today's Spotlight</h4>
+ <p class="muted">TGAT — English (Most used this week)</p><div style="margin-top:12px;display:flex;gap:10px;align-items:center"><div style="font-weight:800;font-size:20px;color:var(--teal)">72%</div><div class="muted">Average user score</div></div><div style="margin-top:14px"><a href="/practice.html" class="btn btn-primary" style="display:inline-block">Start TGAT - English</a></div></aside></section>< !-- Features --><section id="features" class="features" aria-labelledby="features-title"><div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between"><h3 id="features-title">Why use Examlyze?</h3><div class="muted">Designed for high school students preparing for exams</div></div><div class="feature" role="article" aria-label="Feature: Analysis"><div class="icon"><img width="56" src="img/analyze.png" alt=""></div><div><h5>Deep Analysis</h5><p>The system extracts data from your practice,
+    analyzes error patterns,
+    and generates reports on strengths and weaknesses by topic.</p></div></div><div class="feature" role="article" aria-label="Feature: Gamification"><div class="icon"><img width="56" src="img/joystick.png" alt=""></div><div><h5>Effective Gamification</h5><p>Collect points,
+    unlock levels,
+    and earn badges to motivate you to practice continuously.</p></div></div><div class="feature" role="article" aria-label="Feature: Progress"><div class="icon"><img width="56" src="img/chart-bar-big-columns.png" ">
+ </div><div><h5>Clear Progress Tracking</h5><p>Dashboard summarizing development,
+    statistical reports,
+    and personalized advice to make exam preparation efficient.</p></div></div></section>< !-- How it works --><section id=" how" class="how" aria-labelledby="how-title"><div><h3 id="how-title">How it works (3 Steps)</h3><div class="steps" aria-hidden="false"><div class="step" role="article"><div class="num">1</div><div class="info"><h6>Sign up and set profile</h6><p>Register,
+    specify exam goals and subjects you want to practice so the system can recommend the right path.</p></div></div><div class="step" role="article"><div class="num">2</div><div class="info"><h6>Choose exam category</h6><p>Select real exam sets by year and topic. Practice timed or untimed tests as needed.</p></div></div><div class="step" role="article"><div class="num">3</div><div class="info"><h6>Get reports and adjust plan</h6><p>Receive reports on strengths/weaknesses,
+    recommendations for extra content,
+    and see progress over time.</p></div></div></div></div>< !-- visual placeholder / brand value --><div aria-hidden="true"
+    style="display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center"><div style="width:260px;height:160px;border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#F8FEFF);box-shadow:var(--shadow-1);display:flex;align-items:center;justify-content:center"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"
+    xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="14" rx="2" stroke="url(#g)" stroke-width="1.2"></rect><path d="M6 12h6M6 8h10" stroke="url(#g)" stroke-width="1.4" stroke-linecap="round"
+    stroke-linejoin="round"></path><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1E90B8" /><stop offset="1" stop-color="#0EA5A4" /></linearGradient></defs></svg></div><div class="muted center" style="max-width:260px">Summary Dashboard • Automated Advice • Gamified Progress </div></div></section>< !-- Footer --><footer role="contentinfo" aria-label="Footer"><div class="footer-inner"><div style="font-weight:800;font-size:18px">Examlyze</div><div style="display:flex;gap:12px;align-items:center"><a href="/terms.html" style="color:rgba(255,255,255,0.95)">Terms</a><a href="/privacy.html" style="color:rgba(255,255,255,0.95)">Privacy</a><a href="/contact.html" style="color:rgba(255,255,255,0.95)">Contact</a></div></div></footer></div><script> // Accessibility: keyboard focus to main CTA if user presses "s"
+
+    document.addEventListener('keydown', (e)=> {
+        if (e.key.toLowerCase()==='s' && !e.metaKey && !e.ctrlKey) {
+          const link=document.querySelector('a[href="/practice.html"]');
+          if (link) link.focus();
+        }
+      });
+
+    // small UX: smooth scroll for in-page anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=> {
+        a.addEventListener('click', (ev)=> {
+            ev.preventDefault();
+            const id=a.getAttribute('href').slice(1);
+            const el=document.getElementById(id);
+
+            if (el) el.scrollIntoView({
+              behavior: 'smooth', block: 'start'
+            });
+        });
+    });
+    </script></body></html>

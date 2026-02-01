@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --danger: #DC2626;
+            --radius: 12px;
+            --container: 1200px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-danger {
+            background: #FEE2E2;
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #FCA5A5;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+        }
+
+        /* Main Content */
+        .wrap {
+            max-width: var(--container);
+            margin: 100px auto 40px;
+            padding: 0 22px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 16px 24px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #F9FAFB;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #F9FAFB;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-active {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .badge-inactive {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="/" class="brand">
+            <img width="140" src="img/blacklogo.png" alt="Examlyze">
+            <span style="font-weight: 700; color: var(--teal);">ADMIN</span>
+        </a>
+
+        <nav class="desktop">
+            <a href="/index.html">Home</a>
+            <a href="/search.html">Search</a>
+        </nav>
+
+        <div class="user-menu">
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wrap">
+        <div class="page-header">
+            <h1>Exam Moderation</h1>
+            <div id="admin-info" style="color: var(--muted); font-size: 14px;"></div>
+        </div>
+
+        <div class="card">
+            <div id="exams-table-container">
+                <div class="loading">Loading exams...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script>
+        // Check admin access
+        async function checkAdmin() {
+            if (!API.getToken()) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            try {
+                const response = await API.getMe();
+                const user = response.user;
+
+                if (user.role !== 'admin') {
+                    alert('Access denied. Admin privileges required.');
+                    window.location.href = '/index.html';
+                    return;
+                }
+
+                document.getElementById('admin-info').textContent = `Logged in as ${user.fullName}`;
+                loadExams();
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Load all exams
+        async function loadExams() {
+            try {
+                // Fetch all exams (using a large limit for now)
+                const response = await API.getExams({ limit: 100 });
+                const exams = response.exams || [];
+
+                const container = document.getElementById('exams-table-container');
+
+                if (exams.length === 0) {
+                    container.innerHTML = '<div class="loading">No exams found.</div>';
+                    return;
+                }
+
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Subject</th>
+                                <th>Creator</th>
+                                <th>Created At</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                html += exams.map(exam => `
+                    <tr id="exam-${exam._id}">
+                        <td>
+                            <div style="font-weight: 600;">${exam.title}</div>
+                            <div style="font-size: 12px; color: var(--muted);">${exam.type} • ${exam.totalQuestions} Qs</div>
+                        </td>
+                        <td>${exam.subject}</td>
+                        <td>${exam.createdBy?.fullName || 'Unknown'}</td>
+                        <td>${new Date(exam.createdAt).toLocaleDateString()}</td>
+                        <td>
+                            <span class="badge ${exam.isActive ? 'badge-active' : 'badge-inactive'}">
+                                ${exam.isActive ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a href="/exam-info.html?id=${exam._id}" target="_blank" class="btn btn-ghost">View</a>
+                                <button onclick="deleteExam('${exam._id}')" class="btn btn-danger">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+
+            } catch (error) {
+                console.error('Error loading exams:', error);
+                document.getElementById('exams-table-container').innerHTML =
+                    '<div class="loading" style="color: var(--danger);">Failed to load exams.</div>';
+            }
+        }
+
+        // Delete exam
+        async function deleteExam(id) {
+            if (!confirm('Are you sure you want to delete this exam? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await API.deleteExam(id);
+                if (response.success) {
+                    // Remove row from table
+                    const row = document.getElementById(`exam-${id}`);
+                    if (row) {
+                        row.style.opacity = '0.5';
+                        row.style.pointerEvents = 'none';
+                        setTimeout(() => row.remove(), 500);
+                    }
+                }
+            } catch (error) {
+                console.error('Error deleting exam:', error);
+                alert('Failed to delete exam: ' + (error.message || 'Unknown error'));
+            }
+        }
+
+        function logout() {
+            API.logout();
+        }
+
+        // Initialize
+        checkAdmin();
+    </script>
+</body>
+
+</html>

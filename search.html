@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Search Exams — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 1100px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+        }
+
+        /* Profile Picture */
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--teal-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Main Content */
+        .wrap {
+            max-width: var(--container);
+            margin: 100px auto 40px;
+            padding: 0 22px;
+        }
+
+        .search-header {
+            margin-bottom: 32px;
+        }
+
+        .search-header h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .main-search-bar {
+            display: flex;
+            gap: 12px;
+            background: var(--surface);
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .main-search-bar input {
+            flex: 1;
+            border: none;
+            padding: 12px 16px;
+            font-size: 16px;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 32px;
+        }
+
+        /* Sidebar Filters */
+        .filters {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            position: sticky;
+            top: 120px;
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filter-option:hover {
+            color: var(--teal);
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .exam-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--teal);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+
+        .badge-eng {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+
+        .badge-math {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .badge-sci {
+            background: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .exam-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .exam-meta {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .exam-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .search-layout {
+                grid-template-columns: 1fr;
+            }
+
+            nav.desktop {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="/index.html" class="brand">
+            <img width="200" src="img/blacklogo.png" alt="Examlyze">
+        </a>
+
+        <nav class="desktop">
+            <a href="/index.html">Home</a>
+            <a href="search.html" style="color:var(--teal)">Search</a>
+            <a href="create-exam.html">Create Exam</a>
+        </nav>
+        <!-- Auth Buttons (shown when NOT logged in) -->
+        <div class="cta" id="auth-buttons">
+            <a class="btn btn-ghost" href="/login.html">Sign in</a>
+            <a class="btn btn-primary" href="/signup.html">Sign up</a>
+        </div>
+
+        <!-- User Menu (shown when logged in) -->
+        <div class="user-menu hidden" id="user-menu">
+            <a href="/history.html" class="brand">
+                <img width="30" src="img/history.png" alt="History">
+            </a>
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                <span id="nav-initials">U</span>
+            </div>
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wrap">
+        <!-- Search Header -->
+        <div class="search-header">
+            <h1>Find your perfect practice exam</h1>
+            <div class="main-search-bar">
+                <input type="text" placeholder="Search by subject, exam name, or keyword..." id="search-input">
+                <button class="btn btn-primary" onclick="searchExams()">Search</button>
+            </div>
+        </div>
+
+        <!-- Search Layout -->
+        <div class="search-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filters">
+                <div class="filter-group">
+                    <div class="filter-title">Subject</div>
+                    <label class="filter-option"><input type="checkbox" value="Mathematics"> Mathematics</label>
+                    <label class="filter-option"><input type="checkbox" value="English"> English</label>
+                    <label class="filter-option"><input type="checkbox" value="Physics"> Physics</label>
+                    <label class="filter-option"><input type="checkbox" value="Chemistry"> Chemistry</label>
+                    <label class="filter-option"><input type="checkbox" value="Biology"> Biology</label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Level</div>
+                    <label class="filter-option"><input type="checkbox" value="Grade 10"> Grade 10</label>
+                    <label class="filter-option"><input type="checkbox" value="Grade 11"> Grade 11</label>
+                    <label class="filter-option"><input type="checkbox" value="Grade 12"> Grade 12</label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Type</div>
+                    <label class="filter-option"><input type="checkbox" value="Real Exam"> Real Exam</label>
+                    <label class="filter-option"><input type="checkbox" value="Practice Set"> Practice Set</label>
+                    <label class="filter-option"><input type="checkbox" value="Quiz"> Quiz</label>
+                </div>
+            </aside>
+
+            <!-- Results Grid -->
+            <div class="results-grid" id="results-grid">
+                <p style="text-align: center; color: var(--muted); grid-column: 1/-1;">Loading exams...</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div style="font-weight:800;font-size:18px;margin-bottom:12px">Examlyze</div>
+            <div>&copy; 2024 Examlyze. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script>
+        // Get selected filters
+        function getFilters() {
+            const filters = {};
+
+            // Subject
+            const subjects = Array.from(document.querySelectorAll('.filter-group:nth-child(1) input:checked'))
+                .map(cb => cb.value);
+            if (subjects.length > 0) filters.subject = subjects;
+
+            // Level
+            const levels = Array.from(document.querySelectorAll('.filter-group:nth-child(2) input:checked'))
+                .map(cb => cb.value);
+            if (levels.length > 0) filters.gradeLevel = levels;
+
+            // Type
+            const types = Array.from(document.querySelectorAll('.filter-group:nth-child(3) input:checked'))
+                .map(cb => cb.value);
+            if (types.length > 0) filters.type = types;
+
+            return filters;
+        }
+
+        // Load exams on page load
+        async function loadExams() {
+            try {
+                const filters = getFilters();
+                const response = await API.getExams(filters);
+                const exams = response.exams || [];
+
+                const resultsGrid = document.getElementById('results-grid');
+
+                if (exams.length === 0) {
+                    resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">No exams found.</p>';
+                    return;
+                }
+
+                resultsGrid.innerHTML = exams.map(exam => `
+                    <div class="exam-card" onclick="window.location.href='/exam-info.html?id=${exam._id}'">
+                        <span class="badge badge-${exam.subject.toLowerCase() === 'mathematics' ? 'math' : exam.subject.toLowerCase() === 'english' ? 'eng' : 'sci'}">${exam.subject}</span>
+                        <h3 class="exam-title">${exam.title}</h3>
+                        <div class="exam-meta">
+                            ${exam.totalQuestions} questions • ${exam.duration ? exam.duration + ' min' : 'Untimed'}
+                            <br>
+                            <span style="font-size: 12px; color: var(--teal);">By ${exam.createdBy?.fullName || 'Unknown'}</span>
+                        </div>
+                        <div class="exam-footer">
+                            <span class="rating">★ ${exam.rating || 'N/A'}</span>
+                            <span style="color: var(--muted); font-size: 12px;">${exam.type}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading exams:', error);
+                document.getElementById('results-grid').innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">Failed to load exams. Please try again.</p>';
+            }
+        }
+
+        // Search exams
+        async function searchExams() {
+            const query = document.getElementById('search-input').value;
+            const filters = getFilters();
+
+            if (!query && Object.keys(filters).length === 0) {
+                loadExams();
+                return;
+            }
+
+            try {
+                let response;
+                if (query) {
+                    response = await API.searchExams(query, filters);
+                } else {
+                    response = await API.getExams(filters);
+                }
+
+                const exams = response.exams || [];
+
+                const resultsGrid = document.getElementById('results-grid');
+
+                if (exams.length === 0) {
+                    resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">No exams found matching your search.</p>';
+                    return;
+                }
+
+                resultsGrid.innerHTML = exams.map(exam => `
+                    <div class="exam-card" onclick="window.location.href='/exam-info.html?id=${exam._id}'">
+                        <span class="badge badge-${exam.subject.toLowerCase() === 'mathematics' ? 'math' : exam.subject.toLowerCase() === 'english' ? 'eng' : 'sci'}">${exam.subject}</span>
+                        <h3 class="exam-title">${exam.title}</h3>
+                        <div class="exam-meta">
+                            ${exam.totalQuestions} questions • ${exam.duration ? exam.duration + ' min' : 'Untimed'}
+                            <br>
+                            <span style="font-size: 12px; color: var(--teal);">By ${exam.createdBy?.fullName || 'Unknown'}</span>
+                        </div>
+                        <div class="exam-footer">
+                            <span class="rating">★ ${exam.rating || 'N/A'}</span>
+                            <span style="color: var(--muted); font-size: 12px;">${exam.type}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error searching exams:', error);
+            }
+        }
+
+        // Load exams when page loads
+        loadExams();
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const query = document.getElementById('search-input').value;
+                if (query) {
+                    searchExams();
+                } else {
+                    loadExams();
+                }
+            });
+        });
+
+        // Allow Enter key to search
+        document.getElementById('search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchExams();
+            }
+        });
+    </script>
+</body>
+
+</html>

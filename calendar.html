@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Practice Calendar — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 1200px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+            --fire: #FF6B00;
+            --fire-light: #FFF5E6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--teal-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: var(--container);
+            margin: 100px auto 40px;
+            padding: 0 22px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--fire), #FF9500);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .fire-icon {
+            font-size: 50px;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+                filter: brightness(1.2);
+            }
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--fire);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Calendar Section */
+        .calendar-section {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            margin-bottom: 30px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .calendar-header h2 {
+            font-size: 24px;
+            color: var(--text);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--teal);
+            color: white;
+            border-color: var(--teal);
+        }
+
+        .current-month {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            min-width: 180px;
+            text-align: center;
+        }
+
+        /* Calendar Grid */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 700;
+            color: var(--muted);
+            font-size: 14px;
+            padding: 12px 0;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: #F9FAFB;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .calendar-day.today {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(30, 144, 184, 0.1);
+        }
+
+        .calendar-day.has-activity {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+
+        .calendar-day.has-activity:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+
+        .day-number {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .day-count {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .activity-indicator {
+            position: absolute;
+            bottom: 6px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--fire);
+        }
+
+        .calendar-day.has-activity .activity-indicator {
+            background: white;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .tooltip.show {
+            display: block;
+        }
+
+        /* Legend */
+        .calendar-legend {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .legend-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+        }
+
+        .legend-box.no-activity {
+            background: #F9FAFB;
+        }
+
+        .legend-box.has-activity {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+
+        .legend-box.today {
+            background: #F9FAFB;
+            border: 2px solid var(--teal);
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                gap: 6px;
+            }
+
+            .day-number {
+                font-size: 14px;
+            }
+
+            .day-count {
+                font-size: 9px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="/index.html" class="brand">
+            <img width="200" src="img/blacklogo.png" alt="Examlyze">
+        </a>
+
+        <nav class="desktop">
+            <a href="/index.html">Home</a>
+            <a href="/search.html">Search</a>
+            <a href="/profile.html">Profile</a>
+        </nav>
+
+        <div class="user-menu hidden" id="user-menu">
+            <a href="/history.html" class="brand">
+                <img width="30" src="img/history.png" alt="History">
+            </a>
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                <span id="nav-initials">U</span>
+            </div>
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>
+                <span class="fire-icon" id="header-fire">🔥</span>
+                <span>Practice Calendar</span>
+            </h1>
+            <p>Track your daily learning journey</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value" id="current-streak">0</div>
+                <div class="stat-label">Current Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value" id="longest-streak">0</div>
+                <div class="stat-label">Longest Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-value" id="total-days">0</div>
+                <div class="stat-label">Total Practice Days</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="month-days">0</div>
+                <div class="stat-label">Days This Month</div>
+            </div>
+        </div>
+
+        <!-- Calendar Section -->
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <h2>📆 Monthly View</h2>
+                <div class="calendar-nav">
+                    <button class="nav-btn" onclick="changeMonth(-1)">← Previous</button>
+                    <div class="current-month" id="current-month">Loading...</div>
+                    <button class="nav-btn" onclick="changeMonth(1)">Next →</button>
+                </div>
+            </div>
+
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Calendar will be generated here -->
+            </div>
+
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <div class="legend-box no-activity"></div>
+                    <span>No Activity</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box has-activity"></div>
+                    <span>Practice Day</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box today"></div>
+                    <span>Today</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- API Script -->
+    <script src="/js/api.js"></script>
+    <script>
+        // Require authentication
+        if (!requireAuth()) {
+            // Will redirect to login
+        }
+
+        let currentDate = new Date();
+        let calendarData = {};
+        let streakData = {};
+
+        // Function to logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                API.logout();
+            }
+        }
+
+        // Load streak and calendar data
+        async function loadCalendarData() {
+            try {
+                const response = await API.get('/gamification/streak');
+                if (response.success) {
+                    streakData = response.streak;
+                    calendarData = response.streak.calendarData || {};
+
+                    // Update stats
+                    document.getElementById('current-streak').textContent = streakData.currentStreak;
+                    document.getElementById('longest-streak').textContent = streakData.longestStreak;
+                    document.getElementById('total-days').textContent = Object.keys(calendarData).length;
+                    document.getElementById('month-days').textContent = streakData.daysThisMonth || 0;
+
+                    // Update fire icon based on streak
+                    const fireIcon = document.getElementById('header-fire');
+                    if (streakData.currentStreak === 0) {
+                        fireIcon.textContent = '❄️';
+                    } else if (streakData.currentStreak < 7) {
+                        fireIcon.textContent = '🔥';
+                    } else if (streakData.currentStreak < 30) {
+                        fireIcon.textContent = '🔥🔥';
+                    } else if (streakData.currentStreak < 100) {
+                        fireIcon.textContent = '🔥🔥🔥';
+                    } else {
+                        fireIcon.textContent = '🔥🔥🔥🔥';
+                    }
+
+                    renderCalendar();
+                }
+            } catch (error) {
+                console.error('Error loading calendar data:', error);
+            }
+        }
+
+        // Render calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            // Update month display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+
+            // Get first day of month and total days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            const today = new Date();
+            const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+            // Add previous month's days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = daysInPrevMonth - i;
+                const dayEl = createDayElement(day, true, false, null);
+                grid.appendChild(dayEl);
+            }
+
+            // Add current month's days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isToday = dateStr === todayStr;
+                const dayData = calendarData[dateStr];
+                const dayEl = createDayElement(day, false, isToday, dayData);
+                grid.appendChild(dayEl);
+            }
+
+            // Add next month's days
+            const totalCells = grid.children.length - 7; // Subtract headers
+            const remainingCells = 42 - totalCells; // 6 rows * 7 days
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayEl = createDayElement(day, true, false, null);
+                grid.appendChild(dayEl);
+            }
+        }
+
+        // Create day element
+        function createDayElement(day, isOtherMonth, isToday, dayData) {
+            const dayEl = document.createElement('div');
+            dayEl.className = 'calendar-day';
+
+            if (isOtherMonth) {
+                dayEl.classList.add('other-month');
+            }
+            if (isToday) {
+                dayEl.classList.add('today');
+            }
+            if (dayData) {
+                dayEl.classList.add('has-activity');
+            }
+
+            const dayNumber = document.createElement('div');
+            dayNumber.className = 'day-number';
+            dayNumber.textContent = day;
+            dayEl.appendChild(dayNumber);
+
+            if (dayData) {
+                const dayCount = document.createElement('div');
+                dayCount.className = 'day-count';
+                dayCount.textContent = `${dayData.examCount} exam${dayData.examCount > 1 ? 's' : ''}`;
+                dayEl.appendChild(dayCount);
+
+                // Add tooltip
+                dayEl.addEventListener('mouseenter', (e) => {
+                    showTooltip(e, dayData);
+                });
+                dayEl.addEventListener('mouseleave', hideTooltip);
+            }
+
+            return dayEl;
+        }
+
+        // Show tooltip
+        function showTooltip(e, dayData) {
+            const tooltip = document.getElementById('tooltip');
+            tooltip.innerHTML = `
+                <strong>${dayData.examCount} Exam${dayData.examCount > 1 ? 's' : ''} Completed</strong><br>
+                Average Score: ${dayData.averageScore}%
+            `;
+            tooltip.classList.add('show');
+
+            const rect = e.target.getBoundingClientRect();
+            tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+            tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+        }
+
+        // Hide tooltip
+        function hideTooltip() {
+            document.getElementById('tooltip').classList.remove('show');
+        }
+
+        // Change month
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        // Initialize
+        loadCalendarData();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up — Examlyze</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAFBFD;
+      --surface: #FFFFFF;
+      --text: #071032;
+      --muted: #6B7280;
+      --teal: #1E90B8;
+      --teal-700: #147F9C;
+      --accent: #0EA5A4;
+      --radius: 12px;
+      --container: 480px;
+      --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+      --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+      --border: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #F4F6F9);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 40px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .nav-link:hover {
+      color: var(--teal);
+    }
+
+    .auth-card {
+      background: var(--surface);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .auth-header p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.2s;
+      background: #F9FAFB;
+    }
+
+    .form-input:focus {
+      border-color: var(--teal);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(30, 144, 184, 0.1);
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(20, 127, 156, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(20, 127, 156, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .social-btn:hover {
+      background: #F9FAFB;
+    }
+
+    .auth-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .auth-footer a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="brand">
+        <img width="160" src="img/blacklogo.png" alt="Examlyze">
+      </a>
+      <nav>
+        <a href="index.html" class="nav-link">Home</a>
+      </nav>
+    </header>
+
+    <!-- Main Auth Content -->
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Create an account</h1>
+        <p>Start your journey to better grades today.</p>
+      </div>
+
+      <!-- Error/Success Messages -->
+      <div id="error-message"
+        style="display:none; padding:12px; background:#FEE2E2; color:#DC2626; border-radius:8px; margin-bottom:16px; font-size:14px;">
+      </div>
+      <div id="success-message"
+        style="display:none; padding:12px; background:#D1FAE5; color:#059669; border-radius:8px; margin-bottom:16px; font-size:14px;">
+      </div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label class="form-label" for="fullname">Full Name</label>
+          <input class="form-input" type="text" id="fullname" name="fullname" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" type="password" id="password" name="password" placeholder="••••••••" minlength="6"
+            required>
+          <small style="color: var(--muted); font-size: 12px; display: block; margin-top: 4px;">At least 6
+            characters</small>
+        </div>
+
+        <button type="submit" class="btn-primary" id="signup-btn">Sign Up</button>
+      </form>
+
+      <div class="divider">OR CONTINUE WITH</div>
+
+      <button class="social-btn" onclick="alert('Google OAuth not yet configured')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M21.8055 10.0415H21V10H12V14H17.6515C16.827 16.3285 14.6115 18 12 18C8.6865 18 6 15.3135 6 12C6 8.6865 8.6865 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C6.4775 2 2 6.4775 2 12C2 17.5225 6.4775 22 12 22C17.5225 22 22 17.5225 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z"
+            fill="#FFC107" />
+          <path
+            d="M3.15295 7.3455L6.4385 9.755C7.3275 7.554 9.4805 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C8.1585 2 4.828 4.1685 3.15295 7.3455Z"
+            fill="#FF3D00" />
+          <path
+            d="M12 22C14.666 22 17.0545 20.9455 18.8445 19.245L15.6545 16.6625C14.645 17.55 13.3245 18 12 18C9.3725 18 7.1435 16.314 6.344 14.027L3.1195 16.4825C4.805 19.7535 8.1685 22 12 22Z"
+            fill="#4CAF50" />
+          <path
+            d="M21.8055 10.0415H21V10H12V14H17.6515C17.257 15.108 16.546 16.076 15.6545 16.6625L18.8445 19.245C19.117 18.9725 21.8055 15.971 21.8055 10.0415Z"
+            fill="#1976D2" />
+        </svg>
+        Google
+      </button>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2024 Examlyze. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- API Script -->
+  <script src="/js/api.js"></script>
+  <script>
+    // Check if already logged in
+    if (isLoggedIn()) {
+      window.location.href = '/index.html';
+    }
+
+    // Handle signup form submission
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullname').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const signupBtn = document.getElementById('signup-btn');
+
+      // Validate password length
+      if (password.length < 6) {
+        showError('Password must be at least 6 characters long');
+        return;
+      }
+
+      // Disable button and show loading
+      signupBtn.disabled = true;
+      signupBtn.textContent = 'Creating account...';
+
+      try {
+        const response = await API.register({
+          fullName,
+          email,
+          password
+        });
+
+        if (response.success) {
+          showSuccess('Account created successfully! Redirecting...');
+          setTimeout(() => {
+            window.location.href = '/index.html';
+          }, 1500);
+        }
+      } catch (error) {
+        showError(error.message || 'Signup failed. Please try again.');
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
+      }
+    });
+  </script>
+</body>
+
+</html>

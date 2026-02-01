@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exam Results — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false},
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 1000px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            height: 70px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--teal);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .wrap {
+            max-width: var(--container);
+            margin: 100px auto 40px;
+            padding: 0 22px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .result-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .result-header p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* Score Card */
+        .score-card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--teal) 0%, #E5E7EB 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: var(--surface);
+        }
+
+        .score-value {
+            position: relative;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            width: 100%;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-1);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topic-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .topic-name {
+            font-weight: 500;
+        }
+
+        .topic-score {
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #E5E7EB;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            border-radius: 3px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 4px 12px rgba(14, 64, 80, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(14, 64, 80, 0.2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: #F3F4F6;
+            color: var(--text);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .analysis-section {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="/index.html" class="brand">
+            <img width="200" src="img/blacklogo.png" alt="Examlyze">
+        </a>
+
+        <div class="user-menu" id="user-menu">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                <span id="nav-initials">U</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wrap">
+        <div class="result-header">
+            <h1 id="exam-title">Loading Results...</h1>
+            <p id="exam-date">Completed on ...</p>
+        </div>
+
+        <div class="score-card">
+            <div class="score-circle" id="score-circle">
+                <div class="score-value">
+                    <span id="percentage">0</span>%
+                    <div class="score-label">Score</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="score-fraction">0/0</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="time-spent">0m 0s</div>
+                    <div class="stat-label">Time Spent</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="points-earned" style="color: var(--warning)">+0</div>
+                    <div class="stat-label">Points Earned</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-section">
+            <div class="card">
+                <div class="card-title">
+                    <span style="color: var(--success)">●</span> Strengths
+                </div>
+                <div id="strengths-list">
+                    <!-- Injected via JS -->
+                    <p style="color: var(--muted); text-align: center;">No specific strengths identified yet.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span style="color: var(--danger)">●</span> Areas for Improvement
+                </div>
+                <div id="weaknesses-list">
+                    <!-- Injected via JS -->
+                    <p style="color: var(--muted); text-align: center;">No specific weaknesses identified yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/search.html" class="btn btn-ghost">Find More Exams</a>
+            <button class="btn btn-primary" onclick="reviewAnswers()">Review Answers</button>
+            <button class="btn btn-ghost" onclick="redoExam()">Redo Exam</button>
+            <a href="/profile.html" class="btn btn-ghost">Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!requireAuth()) return;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const attemptId = urlParams.get('id');
+
+            if (!attemptId) {
+                alert('No result ID specified');
+                window.location.href = '/profile.html';
+                return;
+            }
+
+            try {
+                const response = await API.getAttemptDetails(attemptId);
+
+                if (!response.success) {
+                    throw new Error(response.message || 'Failed to load results');
+                }
+
+                const progress = response.progress;
+                const exam = progress.examId;
+
+                // Update Header
+                document.title = `${exam.title} Results — Examlyze`;
+                document.getElementById('exam-title').textContent = exam.title;
+                document.getElementById('exam-date').textContent = `Completed on ${new Date(progress.completedAt).toLocaleDateString()} at ${new Date(progress.completedAt).toLocaleTimeString()}`;
+
+                // Update Score
+                const percentage = Math.round(progress.percentage);
+                document.getElementById('percentage').textContent = percentage;
+                document.getElementById('score-fraction').textContent = `${progress.score}/${progress.totalQuestions}`;
+                document.getElementById('points-earned').textContent = `+${progress.pointsEarned}`;
+
+                // Update Timer
+                const minutes = Math.floor(progress.timeSpent / 60);
+                const seconds = progress.timeSpent % 60;
+                document.getElementById('time-spent').textContent = `${minutes}m ${seconds}s`;
+
+                // Update Circle Chart
+                const circle = document.getElementById('score-circle');
+                circle.style.background = `conic-gradient(var(--teal) ${percentage}%, #E5E7EB ${percentage}%)`;
+
+                // Update Strengths & Weaknesses
+                const strengthsList = document.getElementById('strengths-list');
+                const weaknessesList = document.getElementById('weaknesses-list');
+
+                const strengths = [];
+                const weaknesses = [];
+
+                progress.strengthsWeaknesses.forEach(sw => {
+                    if (sw.percentage >= 70) strengths.push(sw);
+                    else weaknesses.push(sw);
+                });
+
+                if (strengths.length > 0) {
+                    strengthsList.innerHTML = strengths.map(sw => `
+                        <div class="topic-item">
+                            <div style="width: 100%">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                                    <span class="topic-name">${sw.topic}</span>
+                                    <span class="topic-score">${Math.round(sw.percentage)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${sw.percentage}%; background: var(--success)"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                if (weaknesses.length > 0) {
+                    weaknessesList.innerHTML = weaknesses.map(sw => `
+                        <div class="topic-item">
+                            <div style="width: 100%">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                                    <span class="topic-name">${sw.topic}</span>
+                                    <span class="topic-score">${Math.round(sw.percentage)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${sw.percentage}%; background: var(--danger)"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+            } catch (error) {
+                console.error('Error loading results:', error);
+                alert('Error loading results: ' + error.message);
+                window.location.href = '/profile.html';
+            }
+        });
+
+        function reviewAnswers() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const attemptId = urlParams.get('id');
+            if (attemptId) {
+                window.location.href = `/exam-review.html?id=${attemptId}`;
+            }
+        }
+
+        function redoExam() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const attemptId = urlParams.get('id');
+            if (attemptId) {
+                API.getAttemptDetails(attemptId).then(response => {
+                    if (response.success && response.progress && response.progress.examId) {
+                        const examId = typeof response.progress.examId === 'object' ? response.progress.examId._id : response.progress.examId;
+                        window.location.href = `/exam.html?id=${examId}`;
+                    } else {
+                        alert('Could not find exam ID to redo.');
+                    }
+                }).catch(err => {
+                    console.error(err);
+                    alert('Error preparing redo: ' + err.message);
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

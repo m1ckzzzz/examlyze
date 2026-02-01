@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Examlyze — Practice Exams Smartly</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAFBFD;
+      --surface: #FFFFFF;
+      --text: #071032;
+      --muted: #6B7280;
+      --teal: #1E90B8;
+      --teal-700: #147F9C;
+      --accent: #0EA5A4;
+      --radius: 12px;
+      --container: 1100px;
+      --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+      --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+      --border: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #F4F6F9);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    nav.desktop {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      color: white;
+      box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Profile Picture */
+    .profile-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Main Content */
+    .wrap {
+      max-width: var(--container);
+      margin: 100px auto 40px;
+      padding: 0 22px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .searchbar {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      background: white;
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-1);
+    }
+
+    .searchbar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .feature {
+      background: var(--surface);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-1);
+      text-align: center;
+    }
+
+    .feature h3 {
+      font-size: 20px;
+      margin: 16px 0 12px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 30px;
+      text-align: center;
+      background: linear-gradient(90deg, var(--teal), var(--teal-700));
+      color: white;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      nav.desktop {
+        display: none;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <a href="/index.html" class="brand">
+      <img width="200" src="img/blacklogo.png" alt="Examlyze">
+    </a>
+
+    <!-- Auth Buttons (shown when NOT logged in) -->
+    <div class="cta" id="auth-buttons">
+      <a class="btn btn-ghost" href="/login.html">Sign in</a>
+      <a class="btn btn-primary" href="/signup.html">Sign up</a>
+    </div>
+
+    <!-- User Menu (shown when logged in) -->
+    <div class="user-menu hidden" id="user-menu">
+      <a href="/history.html" class="brand">
+        <img width="30" src="img/history.png" alt="History">
+      </a>
+      <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+        <span id="nav-initials">U</span>
+      </div>
+      <button class="btn btn-ghost" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="wrap">
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Practice Exams Smartly</h1>
+      <p>Examlyze makes exam preparation not boring — we provide real exams with analysis reports aligned with your
+        goals, and a Gamification system to keep you motivated.</p>
+
+      <div class="hero-actions">
+        <a href="/search.html" class="btn btn-primary">Start Practicing</a>
+        <a href="/search.html" class="btn btn-ghost">Browse Exams</a>
+      </div>
+
+      <div class="searchbar">
+        <input type="search" placeholder="Search: Math / English / TGAT ..." />
+        <a href="/search.html" class="btn btn-primary">Search</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="feature">
+        <img width="56" src="img/analyze.png" alt="">
+        <h3>Deep Analysis</h3>
+        <p>The system extracts data from your practice, analyzes error patterns, and generates reports on strengths and
+          weaknesses by topic.</p>
+      </div>
+
+      <div class="feature">
+        <img width="56" src="img/joystick.png" alt="">
+        <h3>Effective Gamification</h3>
+        <p>Collect points, unlock levels, and earn badges to motivate you to practice continuously.</p>
+      </div>
+
+      <div class="feature">
+        <img width="56" src="img/chart-bar-big-columns.png" alt="">
+        <h3>Clear Progress Tracking</h3>
+        <p>Dashboard summarizing development, statistical reports, and personalized advice to make exam preparation
+          efficient.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="font-weight:800;font-size:18px;margin-bottom:12px">Examlyze</div>
+      <div>&copy; 2024 Examlyze. All rights reserved.</div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/navigation.js"></script>
+</body>
+
+</html>

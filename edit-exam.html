@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Edit Exam — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false},
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 900px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--teal-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Main Content */
+        .wrap {
+            max-width: var(--container);
+            margin: 100px auto 40px;
+            padding: 0 22px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .form-card {
+            background: var(--surface);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            margin-bottom: 24px;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .form-section h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+            background: #F9FAFB;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--teal);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(30, 144, 184, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Questions Section */
+        .question-item {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 2px solid var(--border);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .btn-remove {
+            background: #FEE2E2;
+            color: #DC2626;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-remove:hover {
+            background: #FCA5A5;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .option-label {
+            font-weight: 700;
+            min-width: 30px;
+        }
+
+        .option-input {
+            flex: 1;
+        }
+
+        .correct-answer-select {
+            margin-top: 12px;
+        }
+
+        .btn-add {
+            background: #D1FAE5;
+            color: #059669;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .btn-add:hover {
+            background: #A7F3D0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(20, 127, 156, 0.2);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(20, 127, 156, 0.25);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            nav.desktop {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="/index.html" class="brand">
+            <img width="200" src="img/blacklogo.png" alt="Examlyze">
+        </a>
+
+        <nav class="desktop">
+            <a href="/index.html">Home</a>
+            <a href="search.html">Search</a>
+            <a href="create-exam.html">Create Exam</a>
+        </nav>
+        <!-- Auth Buttons (shown when NOT logged in) -->
+        <div class="cta" id="auth-buttons">
+            <a class="btn btn-ghost" href="/login.html">Sign in</a>
+            <a class="btn btn-primary" href="/signup.html">Sign up</a>
+        </div>
+
+        <!-- User Menu (shown when logged in) -->
+        <div class="user-menu hidden" id="user-menu">
+            <a href="/history.html" class="brand">
+                <img width="30" src="img/history.png" alt="History">
+            </a>
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                <span id="nav-initials">U</span>
+            </div>
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wrap">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Edit Exam</h1>
+            <p>Update your exam details and questions</p>
+        </div>
+
+        <!-- Error/Success Messages -->
+        <div id="error-message"
+            style="display:none; padding:12px; background:#FEE2E2; color:#DC2626; border-radius:8px; margin-bottom:16px; font-size:14px;">
+        </div>
+        <div id="success-message"
+            style="display:none; padding:12px; background:#D1FAE5; color:#059669; border-radius:8px; margin-bottom:16px; font-size:14px;">
+        </div>
+
+        <!-- Exam Form -->
+        <form id="exam-form">
+            <!-- Basic Information -->
+            <div class="form-card">
+                <div class="form-section">
+                    <h2>Basic Information</h2>
+
+                    <div class="form-group">
+                        <label class="form-label" for="title">Exam Title *</label>
+                        <input class="form-input" type="text" id="title" required
+                            placeholder="e.g., Mathematics - Algebra Practice">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="description">Description *</label>
+                        <textarea class="form-textarea" id="description" required
+                            placeholder="Brief description of what this exam covers..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject *</label>
+                            <select class="form-select" id="subject" required>
+                                <option value="">Select subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="English">English</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="History">History</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="category">Category</label>
+                            <input class="form-input" type="text" id="category" placeholder="e.g., TGAT, A-Level">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="difficulty">Difficulty *</label>
+                            <select class="form-select" id="difficulty" required>
+                                <option value="">Select difficulty</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="gradeLevel">Grade Level *</label>
+                            <select class="form-select" id="gradeLevel" required>
+                                <option value="">Select grade</option>
+                                <option value="Grade 10">Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+                                <option value="Grade 12">Grade 12</option>
+                                <option value="All">All Levels</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="duration">Duration (minutes)</label>
+                            <input class="form-input" type="number" id="duration" min="0" placeholder="0 for untimed">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="type">Exam Type *</label>
+                            <select class="form-select" id="type" required>
+                                <option value="">Select type</option>
+                                <option value="Practice Set">Practice Set</option>
+                                <option value="Quiz">Quiz</option>
+                                <option value="Mock Exam">Mock Exam</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions -->
+            <div class="form-card">
+                <div class="form-section">
+                    <h2>Questions</h2>
+                    <div id="questions-container"></div>
+                    <button type="button" class="btn-add" onclick="addQuestion()">+ Add Question</button>
+                </div>
+            </div>
+
+
+            </style>
+            </head>
+
+            <body>
+                <!-- Header -->
+                <header>
+                    <a href="/index.html" class="brand">
+                        <img width="200" src="img/blacklogo.png" alt="Examlyze">
+                    </a>
+
+                    <nav class="desktop">
+                        <a href="/index.html">Home</a>
+                        <a href="search.html">Search</a>
+                        <a href="create-exam.html">Create Exam</a>
+                    </nav>
+                    <!-- Auth Buttons (shown when NOT logged in) -->
+                    <div class="cta" id="auth-buttons">
+                        <a class="btn btn-ghost" href="/login.html">Sign in</a>
+                        <a class="btn btn-primary" href="/signup.html">Sign up</a>
+                    </div>
+
+                    <!-- User Menu (shown when logged in) -->
+                    <div class="user-menu hidden" id="user-menu">
+                        <a href="/history.html" class="brand">
+                            <img width="30" src="img/history.png" alt="History">
+                        </a>
+                        <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                            <span id="nav-initials">U</span>
+                        </div>
+                        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+                    </div>
+                </header>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit" id="submit-btn">Update Exam</button>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script>
+        // Require authentication
+        if (!requireAuth()) {
+            // Will redirect to login
+        }
+
+        let questionCount = 0;
+        const urlParams = new URLSearchParams(window.location.search);
+        const examId = urlParams.get('id');
+
+        if (!examId) {
+            alert('No exam ID specified');
+            window.location.href = '/search.html';
+        }
+
+        function updatePreview(id, text) {
+            const previewEl = document.getElementById(`preview-text-${id}`);
+            if (text.trim()) {
+                previewEl.style.display = 'block';
+                previewEl.innerHTML = text.replace(/\n/g, '<br>');
+                renderMathInElement(previewEl, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\[', right: '\\]', display: true },
+                        { left: '\\(', right: '\\)', display: false }
+                    ],
+                    throwOnError: false
+                });
+            } else {
+                previewEl.style.display = 'none';
+            }
+        }
+
+        // Upload image
+        async function uploadImage(input, questionId) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            const statusEl = document.getElementById(`upload-status-${questionId}`);
+            statusEl.textContent = 'Uploading...';
+            statusEl.style.color = 'var(--muted)';
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Set hidden input value
+                    document.querySelector(`[name="question-${questionId}-image"]`).value = data.filePath;
+
+                    // Show preview
+                    const previewEl = document.getElementById(`preview-${questionId}`);
+                    previewEl.src = data.filePath;
+                    previewEl.style.display = 'block';
+
+                    statusEl.textContent = 'Image uploaded!';
+                    statusEl.style.color = '#059669';
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                statusEl.textContent = 'Upload failed';
+                statusEl.style.color = '#DC2626';
+            }
+        }
+
+        // Add a new question (optionally with data)
+        function addQuestion(data = null) {
+            questionCount++;
+            const container = document.getElementById('questions-container');
+
+            const questionHtml = `
+                <div class="question-item" id="question-${questionCount}">
+                    <div class="question-header">
+                        <span class="question-number">Question ${questionCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeQuestion(${questionCount})">Remove</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Question Text *</label>
+                        <textarea class="form-textarea" name="question-${questionCount}-text" required placeholder="Enter your question... (LaTeX supported)" oninput="updatePreview(${questionCount}, this.value)">${data ? data.questionText : ''}</textarea>
+                        <div id="preview-text-${questionCount}" style="margin-top:8px;padding:12px;background:#f3f4f6;border-radius:8px;font-size:15px;min-height:40px;${data && data.questionText ? 'display:block' : 'display:none'}">${data ? data.questionText : ''}</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Question Image (Optional)</label>
+                        <input type="file" class="form-input" accept="image/*" onchange="uploadImage(this, ${questionCount})">
+                        <input type="hidden" name="question-${questionCount}-image" value="${data && data.imageUrl ? data.imageUrl : ''}">
+                        <div id="upload-status-${questionCount}" style="font-size:13px;margin-top:4px;color:var(--muted)"></div>
+                        <img id="preview-${questionCount}" src="${data && data.imageUrl ? data.imageUrl : ''}" style="display:${data && data.imageUrl ? 'block' : 'none'};max-width:200px;margin-top:10px;border-radius:8px;border:1px solid var(--border)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Options *</label>
+                        <div class="option-group">
+                            <span class="option-label">A.</span>
+                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" required placeholder="Option A" value="${data ? data.options[0].text : ''}">
+                        </div>
+                        <div class="option-group">
+                            <span class="option-label">B.</span>
+                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" required placeholder="Option B" value="${data ? data.options[1].text : ''}">
+                        </div>
+                        <div class="option-group">
+                            <span class="option-label">C.</span>
+                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" required placeholder="Option C" value="${data ? data.options[2].text : ''}">
+                        </div>
+                        <div class="option-group">
+                            <span class="option-label">D.</span>
+                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" required placeholder="Option D" value="${data ? data.options[3].text : ''}">
+                        </div>
+                        <div class="option-group">
+                            <span class="option-label">E.</span>
+                            <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" required placeholder="Option E" value="${data ? data.options[4].text : ''}">
+                        </div>
+                    </div>
+
+                    <div class="form-group correct-answer-select">
+                        <label class="form-label">Correct Answer *</label>
+                        <select class="form-select" name="question-${questionCount}-correct" required>
+                            <option value="">Select correct answer</option>
+                            <option value="A" ${data && data.correctAnswer === 'A' ? 'selected' : ''}>A</option>
+                            <option value="B" ${data && data.correctAnswer === 'B' ? 'selected' : ''}>B</option>
+                            <option value="C" ${data && data.correctAnswer === 'C' ? 'selected' : ''}>C</option>
+                            <option value="D" ${data && data.correctAnswer === 'D' ? 'selected' : ''}>D</option>
+                            <option value="E" ${data && data.correctAnswer === 'E' ? 'selected' : ''}>E</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Topic (optional)</label>
+                        <input class="form-input" type="text" name="question-${questionCount}-topic" placeholder="e.g., Algebra, Grammar" value="${data && data.topic ? data.topic : ''}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Explanation (optional)</label>
+                        <textarea class="form-textarea" name="question-${questionCount}-explanation" placeholder="Explain why this is the correct answer...">${data && data.explanation ? data.explanation : ''}</textarea>
+                    </div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', questionHtml);
+        }
+
+        // Remove a question
+        function removeQuestion(id) {
+            const element = document.getElementById(`question-${id}`);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        // Load exam data
+        async function loadExamData() {
+            try {
+                const response = await API.getExam(examId);
+                if (response.success) {
+                    const exam = response.exam;
+
+                    // Populate basic info
+                    document.getElementById('title').value = exam.title;
+                    document.getElementById('description').value = exam.description;
+                    document.getElementById('subject').value = exam.subject;
+                    document.getElementById('category').value = exam.category || '';
+                    document.getElementById('difficulty').value = exam.difficulty;
+                    document.getElementById('gradeLevel').value = exam.gradeLevel;
+                    document.getElementById('duration').value = exam.duration;
+                    document.getElementById('type').value = exam.type;
+
+                    // Fetch questions
+                    const questionsResponse = await API.getExamQuestions(examId);
+                    if (questionsResponse.success && questionsResponse.questions && questionsResponse.questions.length > 0) {
+                        questionsResponse.questions.forEach(q => addQuestion(q));
+                    } else {
+                        addQuestion(); // Add one empty question if none exist
+                    }
+                } else {
+                    showError('Failed to load exam data');
+                }
+            } catch (error) {
+                console.error('Error loading exam:', error);
+                showError('Error loading exam data');
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('exam-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Updating exam...';
+
+            try {
+                // Collect exam data
+                const examData = {
+                    title: document.getElementById('title').value,
+                    description: document.getElementById('description').value,
+                    subject: document.getElementById('subject').value,
+                    category: document.getElementById('category').value || undefined,
+                    difficulty: document.getElementById('difficulty').value,
+                    gradeLevel: document.getElementById('gradeLevel').value,
+                    duration: parseInt(document.getElementById('duration').value) || 0,
+                    type: document.getElementById('type').value
+                };
+
+                // Collect questions
+                const questions = [];
+                const questionItems = document.querySelectorAll('.question-item');
+
+                questionItems.forEach((item, index) => {
+                    const idParts = item.id.split('-');
+                    const id = idParts[1];
+
+                    const questionText = item.querySelector(`[name="question-${id}-text"]`).value;
+                    const imageUrl = item.querySelector(`[name="question-${id}-image"]`).value;
+                    const optionA = item.querySelector(`[name="question-${id}-option-A"]`).value;
+                    const optionB = item.querySelector(`[name="question-${id}-option-B"]`).value;
+                    const optionC = item.querySelector(`[name="question-${id}-option-C"]`).value;
+                    const optionD = item.querySelector(`[name="question-${id}-option-D"]`).value;
+                    const optionE = item.querySelector(`[name="question-${id}-option-E"]`).value;
+                    const correctAnswer = item.querySelector(`[name="question-${id}-correct"]`).value;
+                    const topic = item.querySelector(`[name="question-${id}-topic"]`).value;
+                    const explanation = item.querySelector(`[name="question-${id}-explanation"]`).value;
+
+                    questions.push({
+                        questionNumber: index + 1,
+                        questionText,
+                        imageUrl: imageUrl || undefined,
+                        options: [
+                            { label: 'A', text: optionA },
+                            { label: 'B', text: optionB },
+                            { label: 'C', text: optionC },
+                            { label: 'D', text: optionD },
+                            { label: 'E', text: optionE }
+                        ],
+                        correctAnswer,
+                        topic: topic || undefined,
+                        difficulty: examData.difficulty,
+                        explanation: explanation || undefined
+                    });
+                });
+
+                if (questions.length === 0) {
+                    showError('Please add at least one question');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Update Exam';
+                    return;
+                }
+
+                examData.totalQuestions = questions.length;
+                examData.questions = questions;
+
+                // Update exam
+                const response = await API.updateExam(examId, examData);
+
+                if (response.success) {
+                    showSuccess('Exam updated successfully! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = `/exam-info.html?id=${examId}`;
+                    }, 1500);
+                } else {
+                    throw new Error(response.message || 'Failed to update exam');
+                }
+            } catch (error) {
+                showError(error.message || 'Failed to update exam. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Update Exam';
+            }
+        });
+
+        // Initialize
+        loadExamData();
+    </script>
+</body>
+
+</html>

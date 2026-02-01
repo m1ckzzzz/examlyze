@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Search Exams — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            /* primary */
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            /* secondary accent */
+            --radius: 12px;
+            --container: 1100px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --glass: rgba(255, 255, 255, 0.6);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width:560px) {
+            .wrap {
+                max-width: var(--container);
+                margin: 0 auto;
+            }
+
+            body {
+                height: 100%
+            }
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width:560px) {
+            .wrap {
+                max-width: var(--container);
+                margin: 0 auto;
+                padding: 120px 22px 36px;
+                /* เพิ่มระยะด้านบนให้พ้น header */
+            }
+
+            nav.desktop {
+                display: none
+            }
+
+            .features {
+                grid-template-columns: 1fr
+            }
+
+            .hero-left h2 {
+                font-size: 22px
+            }
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+            ;
+        }
+
+        /* layout container */
+        .wrap {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 36px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* header */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .cta {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        }
+
+        .search-header h1 {
+            font-size: 28px;
+            margin: 0 0 16px;
+        }
+
+        .main-search-bar {
+            display: flex;
+            gap: 12px;
+            background: var(--surface);
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .main-search-bar input {
+            flex: 1;
+            border: none;
+            padding: 12px 16px;
+            font-size: 16px;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* Sidebar Filters */
+        .filters {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filter-option:hover {
+            color: var(--teal);
+        }
+
+        .filter-option input[type="checkbox"] {
+            accent-color: var(--teal);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .exam-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--teal);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-math {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .badge-eng {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+
+        .badge-sci {
+            background: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .exam-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin: 0 0 8px;
+            line-height: 1.4;
+        }
+
+        .exam-meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #FFB300;
+        }
+
+        /* footer */
+        footer {
+            margin-top: 48px;
+            border-radius: 12px;
+            padding: 28px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+        }
+
+        .footer-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .search-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Header -->
+        <header role="banner" aria-label="Top Navigation">
+            <a href="/index.html" class="brand" aria-hidden="false">
+                <img width="200" src="img/blacklogo.png" alt="">
+            </a>
+
+            <nav class="desktop" role="navigation" aria-label="Primary">
+                <a href="/index.html" aria-current="page">Home</a>
+                <a href="/index.html#features">Features</a>
+                <a href="/index.html#how">How it works</a>
+                <a href="/search.html" id="practice-link" class="btn btn-primary" style="padding:8px 12px">Search</a>
+                <a href="/practice.html" id="practice-link" class="btn btn-primary" style="padding:8px 12px">Start
+                    Practicing</a>
+            </nav>
+
+            <div class="cta">
+                <a class="btn btn-ghost" href="/login.html">Sign in</a>
+                <a class="btn btn-primary" href="/signup.html">Sign up</a>
+            </div>
+        </header>
+
+        <!-- Search Content -->
+        <div class="search-header">
+            <h1>Find your perfect practice exam</h1>
+            <div class="main-search-bar">
+                <input type="text" placeholder="Search by subject, exam name, or keyword...">
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </div>
+
+        <div class="search-layout">
+            <!-- Sidebar -->
+            <aside class="filters">
+                <div class="filter-group">
+                    <div class="filter-title">Subject</div>
+                    <label class="filter-option"><input type="checkbox"> Mathematics</label>
+                    <label class="filter-option"><input type="checkbox"> English</label>
+                    <label class="filter-option"><input type="checkbox"> Physics</label>
+                    <label class="filter-option"><input type="checkbox"> Chemistry</label>
+                    <label class="filter-option"><input type="checkbox"> Biology</label>
+                    <label class="filter-option"><input type="checkbox"> TGAT/TPAT</label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Level</div>
+                    <label class="filter-option"><input type="checkbox"> Grade 10</label>
+                    <label class="filter-option"><input type="checkbox"> Grade 11</label>
+                    <label class="filter-option"><input type="checkbox"> Grade 12</label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Type</div>
+                    <label class="filter-option"><input type="checkbox"> Real Exam (Past Papers)</label>
+                    <label class="filter-option"><input type="checkbox"> Practice Set</label>
+                    <label class="filter-option"><input type="checkbox"> Quiz</label>
+                </div>
+            </aside>
+
+            <!-- Results -->
+            <div class="results-grid">
+                <!-- Card 1 -->
+                <div class="exam-card">
+                    <div class="card-header">
+                        <span class="badge badge-eng">English</span>
+                    </div>
+                    <h3 class="exam-title">TGAT1 - English Communication (2023)</h3>
+                    <div class="exam-meta">
+                        <span>60 Questions</span>
+                        <span>•</span>
+                        <span>60 Mins</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="rating">★ 4.8</div>
+                        <a href="#" class="btn btn-ghost" style="padding: 6px 12px; font-size:13px;">Start</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="exam-card">
+                    <div class="card-header">
+                        <span class="badge badge-math">Math</span>
+                    </div>
+                    <h3 class="exam-title">A-Level Mathematics 1 (Mock)</h3>
+                    <div class="exam-meta">
+                        <span>30 Questions</span>
+                        <span>•</span>
+                        <span>90 Mins</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="rating">★ 4.5</div>
+                        <a href="#" class="btn btn-ghost" style="padding: 6px 12px; font-size:13px;">Start</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="exam-card">
+                    <div class="card-header">
+                        <span class="badge badge-sci">Physics</span>
+                    </div>
+                    <h3 class="exam-title">Physics: Mechanics & Motion</h3>
+                    <div class="exam-meta">
+                        <span>45 Questions</span>
+                        <span>•</span>
+                        <span>60 Mins</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="rating">★ 4.2</div>
+                        <a href="#" class="btn btn-ghost" style="padding: 6px 12px; font-size:13px;">Start</a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="exam-card">
+                    <div class="card-header">
+                        <span class="badge badge-eng">English</span>
+                    </div>
+                    <h3 class="exam-title">GAT Vocabulary Booster</h3>
+                    <div class="exam-meta">
+                        <span>100 Questions</span>
+                        <span>•</span>
+                        <span>Untimed</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="rating">★ 4.9</div>
+                        <a href="#" class="btn btn-ghost" style="padding: 6px 12px; font-size:13px;">Start</a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="exam-card">
+                    <div class="card-header">
+                        <span class="badge badge-math">Math</span>
+                    </div>
+                    <h3 class="exam-title">Calculus I: Limits & Continuity</h3>
+                    <div class="exam-meta">
+                        <span>20 Questions</span>
+                        <span>•</span>
+                        <span>45 Mins</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="rating">★ 4.6</div>
+                        <a href="#" class="btn btn-ghost" style="padding: 6px 12px; font-size:13px;">Start</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-inner">
+                <div style="font-weight:800;font-size:18px">Examlyze</div>
+                <div style="display:flex;gap:12px;align-items:center">
+                    <a href="terms.html" style="color:rgba(255,255,255,0.95)">Terms</a>
+                    <a href="privacy.html" style="color:rgba(255,255,255,0.95)">Privacy</a>
+                    <a href="contact.html" style="color:rgba(255,255,255,0.95)">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

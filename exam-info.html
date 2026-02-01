@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exam Info — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 800px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(14, 64, 80, 0.15);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: #F3F4F6;
+        }
+
+        /* Profile Picture */
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--teal-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Main Content */
+        .wrap {
+            max-width: var(--container);
+            margin: 120px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .exam-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-subject {
+            background: #E0F2F1;
+            color: var(--teal-700);
+        }
+
+        .badge-grade {
+            background: #F3F4F6;
+            color: var(--muted);
+        }
+
+        h1 {
+            font-size: 36px;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .instructions {
+            margin-bottom: 40px;
+        }
+
+        .instructions h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .instructions li {
+            display: flex;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .instructions li::before {
+            content: "•";
+            color: var(--teal);
+            font-weight: bold;
+            font-size: 20px;
+            line-height: 22px;
+        }
+
+        .action-area {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-lg {
+            padding: 16px 48px;
+            font-size: 18px;
+            border-radius: 14px;
+            min-width: 200px;
+        }
+
+        /* Loading State */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #E5E7EB;
+            border-top: 4px solid var(--teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <div style="font-weight:600;color:var(--text)">Loading Exam Details...</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="/" class="brand">
+            <img width="200" src="img/blacklogo.png" alt="Examlyze">
+        </a>
+
+        <nav class="desktop">
+            <a href="search.html">Search</a>
+            <a href="create-exam.html">Create Exam</a>
+        </nav>
+
+        <!-- User Menu (shown when logged in) -->
+        <div class="user-menu hidden" id="user-menu">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                <span id="nav-initials">U</span>
+            </div>
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wrap">
+        <div class="info-card" id="info-card" style="display:none">
+            <div class="exam-header">
+                <div class="badges">
+                    <span class="badge badge-subject" id="exam-subject">Subject</span>
+                    <span class="badge badge-grade" id="exam-grade">Grade</span>
+                </div>
+                <h1 id="exam-title">Exam Title</h1>
+                <p class="description" id="exam-desc">Exam description goes here.</p>
+                <p style="text-align:center; color:var(--teal); font-size:14px; margin-top:8px;" id="exam-creator"></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="exam-duration">--</div>
+                    <div class="stat-label">Minutes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="exam-questions">--</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="exam-difficulty">--</div>
+                    <div class="stat-label">Difficulty</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="exam-type">--</div>
+                    <div class="stat-label">Type</div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>Instructions</h3>
+                <ul>
+                    <li>This exam is timed. The timer will start as soon as you click "Start Exam".</li>
+                    <li>You can flag questions to review them later before submitting.</li>
+                    <li>Once submitted, you cannot change your answers.</li>
+                    <li>Ensure you have a stable internet connection.</li>
+                    <li>Do not refresh the page during the exam.</li>
+                </ul>
+            </div>
+
+            <div class="action-area">
+                <button class="btn btn-primary btn-lg" onclick="startExam()">Start Exam</button>
+                <button id="edit-btn" class="btn btn-ghost hidden" onclick="editExam()"
+                    style="color: var(--teal); border-color: var(--teal);">Edit Exam</button>
+                <button id="delete-btn" class="btn btn-ghost hidden" onclick="deleteExam()"
+                    style="color: #DC2626; border-color: #DC2626;">Delete Exam</button>
+                <a href="search.html" class="btn btn-ghost">Back to Search</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script>
+        let examId = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check auth
+            if (!requireAuth()) return;
+
+            // Get exam ID
+            const urlParams = new URLSearchParams(window.location.search);
+            examId = urlParams.get('id');
+
+            if (!examId) {
+                alert('No exam specified');
+                window.location.href = '/search.html';
+                return;
+            }
+
+            try {
+                // Fetch exam details
+                const response = await API.getExam(examId);
+
+                if (!response.success) {
+                    throw new Error(response.message || 'Failed to load exam details');
+                }
+
+                const exam = response.exam;
+
+                // Populate UI
+                document.title = `${exam.title} — Examlyze`;
+                document.getElementById('exam-title').textContent = exam.title;
+                document.getElementById('exam-desc').textContent = exam.description || 'No description available.';
+                document.getElementById('exam-creator').textContent = `Created by: ${exam.createdBy?.fullName || 'Unknown'}`;
+                document.getElementById('exam-subject').textContent = exam.subject;
+                document.getElementById('exam-grade').textContent = exam.gradeLevel;
+
+                document.getElementById('exam-duration').textContent = exam.duration || '∞';
+                document.getElementById('exam-questions').textContent = exam.totalQuestions;
+                document.getElementById('exam-difficulty').textContent = exam.difficulty;
+                document.getElementById('exam-type').textContent = exam.type;
+
+                // Check if current user is the owner
+                const currentUser = API.getCurrentUser();
+                if (currentUser && exam.createdBy && (currentUser.id === exam.createdBy._id || currentUser.role === 'admin')) {
+                    document.getElementById('delete-btn').classList.remove('hidden');
+                    document.getElementById('edit-btn').classList.remove('hidden');
+                }
+
+                // Show card
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('info-card').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading exam:', error);
+                alert('Error loading exam details: ' + error.message);
+                window.location.href = '/search.html';
+            }
+        });
+
+        function startExam() {
+            if (examId) {
+                window.location.href = `/exam.html?id=${examId}`;
+            }
+        }
+
+        function editExam() {
+            if (examId) {
+                window.location.href = `/edit-exam.html?id=${examId}`;
+            }
+        }
+
+        async function deleteExam() {
+            if (!confirm('Are you sure you want to delete this exam? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await API.deleteExam(examId);
+                if (response.success) {
+                    alert('Exam deleted successfully');
+                    window.location.href = '/search.html';
+                } else {
+                    alert('Failed to delete exam: ' + response.message);
+                }
+            } catch (error) {
+                console.error('Error deleting exam:', error);
+                alert('Error deleting exam: ' + error.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

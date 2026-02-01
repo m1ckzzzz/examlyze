@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exam History — Examlyze</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FAFBFD;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --accent: #0EA5A4;
+            --radius: 12px;
+            --container: 1100px;
+            --shadow-1: 0 6px 20px rgba(10, 18, 45, 0.06);
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), #F4F6F9);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            color: white;
+            box-shadow: 0 8px 26px rgba(14, 64, 80, 0.10);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--teal-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Main Content */
+        .wrap {
+            max-width: var(--container);
+            margin: 100px auto 40px;
+            padding: 0 22px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .section {
+            background: var(--surface);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-1);
+            margin-bottom: 24px;
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #F9FAFB;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .progress-item:hover {
+            background: #F3F4F6;
+            border-color: var(--teal);
+        }
+
+        .progress-info h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .progress-info p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .progress-score {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            nav.desktop {
+                display: none;
+            }
+
+            .progress-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .progress-score {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="/" class="brand">
+            <img width="200" src="img/blacklogo.png" alt="Examlyze">
+        </a>
+
+        <nav class="desktop">
+            <a href="/index.html">Home</a>
+            <a href="/search.html">Search</a>
+            <a href="/create-exam.html">Create Exam</a>
+        </nav>
+
+        <!-- User Menu -->
+        <div class="user-menu hidden" id="user-menu">
+            <a href="/history.html" class="brand">
+                <img width="30" src="img/history.png" alt="History">
+            </a>
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+                <span id="nav-initials">U</span>
+            </div>
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wrap">
+        <div class="page-header">
+            <h1>📊 Exam History</h1>
+            <p>View all your completed exams and track your progress</p>
+        </div>
+
+        <div class="section">
+            <div id="history-container">
+                <div class="loading">Loading your exam history...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script>
+        // Require authentication
+        if (!requireAuth()) {
+            // Will redirect to login
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                API.logout();
+            }
+        }
+
+        // Load exam history
+        async function loadHistory() {
+            try {
+                const response = await API.getAnalytics();
+
+                if (!response.success) {
+                    throw new Error('Failed to load analytics');
+                }
+
+                const analytics = response.analytics;
+                const container = document.getElementById('history-container');
+
+                if (!analytics.recentProgress || analytics.recentProgress.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No exam history yet</h3>
+                            <p>Start taking exams to see your progress here!</p>
+                            <button class="btn btn-primary" onclick="window.location.href='/search.html'" style="margin-top: 20px;">Browse Exams</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const historyHtml = analytics.recentProgress.map(progress => `
+                    <div class="progress-item" onclick="window.location.href='/exam-info.html?id=${progress.examId._id}'" style="cursor: pointer;">
+                        <div class="progress-info">
+                            <h3>${progress.examId.title}</h3>
+                            <p>${new Date(progress.completedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })} • ${progress.timeSpent ? Math.floor(progress.timeSpent / 60) + ' min' : 'N/A'}</p>
+                        </div>
+                        <div class="progress-score">${progress.percentage.toFixed(0)}%</div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = historyHtml;
+
+            } catch (error) {
+                console.error('Error loading history:', error);
+                document.getElementById('history-container').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Failed to load exam history</h3>
+                        <p>Please try again later</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Load history on page load
+        loadHistory();
+    </script>
+</body>
+
+</html>
