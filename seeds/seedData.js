@@ -104,7 +104,7 @@ const tgatQuestions = [
             { label: 'D', text: 'accelerated' },
             { label: 'E', text: 'diminished' }
         ],
-        correctAnswer: 'B',
+        correctAnswers: ['B'],
         topic: 'Vocabulary',
         difficulty: 'Medium',
         explanation: 'Postponed means delayed to a later time, which fits the context.'
@@ -119,7 +119,7 @@ const tgatQuestions = [
             { label: 'D', text: 'lazy' },
             { label: 'E', text: 'rough' }
         ],
-        correctAnswer: 'B',
+        correctAnswers: ['B'],
         topic: 'Vocabulary',
         difficulty: 'Easy'
     },
@@ -133,7 +133,7 @@ const tgatQuestions = [
             { label: 'D', text: 'She not like coffee.' },
             { label: 'E', text: 'She doesn\'t liking coffee.' }
         ],
-        correctAnswer: 'C',
+        correctAnswers: ['C'],
         topic: 'Grammar',
         difficulty: 'Easy'
     },
@@ -147,7 +147,7 @@ const tgatQuestions = [
             { label: 'D', text: 'Ecosystems are stable' },
             { label: 'E', text: 'Temperature is constant' }
         ],
-        correctAnswer: 'B',
+        correctAnswers: ['B'],
         topic: 'Reading Comprehension',
         difficulty: 'Medium'
     },
@@ -161,7 +161,7 @@ const tgatQuestions = [
             { label: 'D', text: 'Driver' },
             { label: 'E', text: 'Wheel' }
         ],
-        correctAnswer: 'B',
+        correctAnswers: ['B'],
         topic: 'Logic',
         difficulty: 'Medium'
     }
@@ -179,7 +179,7 @@ const mathQuestions = [
             { label: 'D', text: 'x = 10' },
             { label: 'E', text: 'x = 20' }
         ],
-        correctAnswer: 'B',
+        correctAnswers: ['B'],
         topic: 'Algebra',
         difficulty: 'Easy'
     },
@@ -193,7 +193,7 @@ const mathQuestions = [
             { label: 'D', text: '2' },
             { label: 'E', text: '0' }
         ],
-        correctAnswer: 'B',
+        correctAnswers: ['B'],
         topic: 'Calculus',
         difficulty: 'Medium'
     },
@@ -207,7 +207,7 @@ const mathQuestions = [
             { label: 'D', text: 'Obtuse' },
             { label: 'E', text: 'Acute' }
         ],
-        correctAnswer: 'C',
+        correctAnswers: ['C'],
         topic: 'Geometry',
         difficulty: 'Easy'
     }

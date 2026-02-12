@@ -742,7 +742,7 @@
                                 <div class="correct-answer-item ${data && (data.correctAnswer === 'D' || (data.correctAnswers && data.correctAnswers.includes('D'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'D')" id="q-${questionCount}-correct-D">D</div>
                                 <div class="correct-answer-item ${data && (data.correctAnswer === 'E' || (data.correctAnswers && data.correctAnswers.includes('E'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'E')" id="q-${questionCount}-correct-E" style="${hasOptionE ? 'display:flex' : 'display:none'};">E</div>
                             </div>
-                            <input type="hidden" name="question-${questionCount}-correct" id="question-${questionCount}-correct-input" value="${data ? (data.correctAnswers ? data.correctAnswers.join(',') : (data.correctAnswer || '')) : ''}">
+                            <input type="hidden" name="question-${questionCount}-correct" id="question-${questionCount}-correct-input" value="${data ? (data.correctAnswers && data.correctAnswers.length > 0 ? data.correctAnswers.join(',') : (data.correctAnswer || '')) : ''}">
                         </div>
                     </div>
 

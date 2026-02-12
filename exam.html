@@ -784,23 +784,13 @@
         }
 
         function selectAnswer(questionId, answerValue) {
-            if (!answers[questionId]) {
-                answers[questionId] = [];
-            }
-
-            const currentAnswers = answers[questionId];
-            const index = currentAnswers.indexOf(answerValue);
-
-            if (index > -1) {
-                // Remove if already selected
-                currentAnswers.splice(index, 1);
-            } else {
-                // Add if not selected
-                currentAnswers.push(answerValue);
-            }
-
-            if (currentAnswers.length === 0) {
+            // Restrict to single answer selection
+            if (answers[questionId] && answers[questionId].includes(answerValue)) {
+                // If already selected, deselect it
                 delete answers[questionId];
+            } else {
+                // Set as the only selected answer
+                answers[questionId] = [answerValue];
             }
 
             // Re-render to update UI (adding/removing 'selected' class)
