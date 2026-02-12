@@ -784,7 +784,7 @@
             showQuestion(currentQuestionIndex); // Re-render to update UI
         }
 
-        function selectAnswer(questionId, answerValue) {
+        function selectAnswer(questionId, answerValue, skipRender = false) {
             // Restrict to single answer selection
             if (answers[questionId] && answers[questionId].includes(answerValue)) {
                 // If already selected, deselect it
@@ -795,7 +795,9 @@
             }
 
             // Re-render to update UI (adding/removing 'selected' class)
-            showQuestion(currentQuestionIndex);
+            if (!skipRender) {
+                showQuestion(currentQuestionIndex);
+            }
             renderPalette(); // Update palette status
         }
 
@@ -825,25 +827,23 @@
 
             // Integer part (indices 0-3)
             for (let i = 0; i < 4; i++) {
-                fullStr += inputs[i].value || '0';
+                fullStr += inputs[i].value || ' ';
             }
 
             fullStr += '.';
 
             // Decimal part (indices 4-5)
             for (let i = 4; i < 6; i++) {
-                fullStr += inputs[i].value || '0';
+                fullStr += inputs[i].value || ' ';
             }
 
-            // Check if user has entered anything at all (if all are default 0s and input is actually empty)
-            // But we defaulted values to '0' in the loop if empty.
-            // Let's check raw inputs to see if they are ALL empty.
+            // Check if user has entered anything at all (if all are default spaces and input is actually empty)
             const allEmpty = Array.from(inputs).every(inp => inp.value === '');
 
             if (allEmpty) {
-                selectAnswer(questionId, '');
+                selectAnswer(questionId, '', true);
             } else {
-                selectAnswer(questionId, fullStr);
+                selectAnswer(questionId, fullStr, true);
             }
         }
 
