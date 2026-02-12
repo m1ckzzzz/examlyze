@@ -767,6 +767,11 @@
             `;
 
             container.insertAdjacentHTML('beforeend', questionHtml);
+
+            // Trigger preview update to render LaTeX immediately if data exists
+            if (data && data.questionText) {
+                updatePreview(questionCount, data.questionText);
+            }
         }
 
         // Remove a question
