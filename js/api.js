@@ -213,6 +213,11 @@ class API {
     static async getUserRank() {
         return await this.request('/gamification/rank');
     }
+
+    // Admin endpoints
+    static async getAdminPersistenceStats() {
+        return await this.request('/admin/stats/dashboard');
+    }
 }
 
 // Check if user is logged in

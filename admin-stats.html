@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>สถิติการใช้งาน — Examlyze Admin</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #F0F4F8;
+            --surface: #FFFFFF;
+            --text: #071032;
+            --muted: #6B7280;
+            --teal: #1E90B8;
+            --teal-700: #147F9C;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --radius: 16px;
+            --shadow-lg: 0 10px 40px rgba(10, 18, 45, 0.08);
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Poppins, system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        header {
+            height: 70px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav.desktop a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-left: 24px;
+            transition: color 0.2s;
+        }
+
+        nav.desktop a:hover {
+            color: var(--teal);
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 110px auto 60px;
+            padding: 0 24px;
+        }
+
+        .header-section {
+            margin-bottom: 40px;
+        }
+
+        .header-section h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header-section p {
+            color: var(--muted);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--teal);
+        }
+
+        .stat-card.success::before {
+            background: var(--success);
+        }
+
+        .stat-card.warning::before {
+            background: var(--warning);
+        }
+
+        .stat-card.danger::before {
+            background: var(--danger);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-description {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .chart-container {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: 300px !important;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .chart-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .progress-bar-wrap {
+            height: 24px;
+            background: #F3F4F6;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--teal), var(--teal-700));
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        .legend {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(240, 244, 248, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            gap: 16px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #E5E7EB;
+            border-top: 5px solid var(--teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 24px;
+            transition: transform 0.2s;
+        }
+
+        .btn-back:hover {
+            transform: translateX(-4px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <div style="font-weight:600;">กำลังรวบรวมสถิติ...</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="/" class="brand">
+            <img width="140" src="img/blacklogo.png" alt="Examlyze">
+            <span style="font-weight: 700; color: var(--teal);">ADMIN</span>
+        </a>
+        <nav class="desktop">
+            <a href="/admin.html">การจัดการข้อสอบ</a>
+            <a href="/index.html">หน้าหลัก</a>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <a href="/admin.html" class="btn-back">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18">
+                </path>
+            </svg>
+            กลับสู่หน้าจัดการ
+        </a>
+
+        <div class="header-section">
+            <h1>สถิติความต่อเนื่องของผู้ใช้งาน</h1>
+            <p>วิเคราะห์พฤติกรรมการใช้งานในรอบ 5 วันล่าสุด</p>
+        </div>
+
+        <div class="stats-grid">
+            <!-- Total Users -->
+            <div class="stat-card">
+                <div class="stat-label">ผู้ใช้งานทั้งหมด</div>
+                <div class="stat-value" id="total-users">0</div>
+                <div class="stat-description">จำนวนผู้ลงทะเบียนทั้งหมด</div>
+            </div>
+
+            <!-- DAU -->
+            <div class="stat-card warning">
+                <div class="stat-label">Active วันนี้</div>
+                <div class="stat-value" id="dau-users">0</div>
+                <div class="stat-description">ผู้ที่ใช้งานใน 24 ชั่วโมงล่าสุด</div>
+            </div>
+
+            <!-- Total Exams -->
+            <div class="stat-card success">
+                <div class="stat-label">จำนวนการทำข้อสอบ</div>
+                <div class="stat-value" id="total-exams">0</div>
+                <div class="stat-description">จำนวนครั้งที่มีการส่งข้อสอบทั้งหมด</div>
+            </div>
+
+            <!-- Avg Score -->
+            <div class="stat-card success">
+                <div class="stat-label">คะแนนเฉลี่ยรวม</div>
+                <div class="stat-value"><span id="avg-score">0</span>%</div>
+                <div class="stat-description">คะแนนเฉลี่ยจากทุกการทดสอบ</div>
+            </div>
+
+            <!-- Continuous Users -->
+            <div class="stat-card success">
+                <div class="stat-label">ผู้ใช้งานต่อเนื่อง</div>
+                <div class="stat-value" id="continuous-users">0</div>
+                <div class="stat-description">3+ วัน ในรอบ 5 วัน</div>
+            </div>
+
+            <!-- Less Active -->
+            <div class="stat-card danger">
+                <div class="stat-label">อัตราไม่ต่อเนื่อง</div>
+                <div class="stat-value"><span id="inactive-percent">0</span>%</div>
+                <div class="stat-description">สัดส่วนผู้ที่ใช้งานน้อยกว่า 3 วัน</div>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+            <!-- Line Chart: Activity Trend -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div class="chart-title">แนวโน้มการใช้งาน (7 วันล่าสุด)</div>
+                </div>
+                <canvas id="trendChart"></canvas>
+            </div>
+
+            <!-- Doughnut Chart: Score Distribution -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div class="chart-title">การกระจายตัวของคะแนน</div>
+                </div>
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div class="chart-title">รายวิชายอดนิยม (Top 5)</div>
+                </div>
+                <div id="popular-subjects-list"
+                    style="display: flex; flex-direction: column; gap: 16px; margin-top: 10px;">
+                    <!-- Subjects will be injected here -->
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div class="chart-title">อัตราความต่อเนื่อง</div>
+                </div>
+                <div
+                    style="display: flex; align-items: center; justify-content: center; height: 100%; min-height: 250px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 56px; font-weight: 700; color: var(--teal);" id="continuous-users">0
+                        </div>
+                        <div style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">คน ที่ทำข้อสอบสม่ำเสมอ
+                        </div>
+                        <div style="background: #F3F4F6; padding: 15px; border-radius: 12px; font-size: 13px;">
+                            ผู้ใช้งานที่ไม่ต่อเนื่อง: <span id="inactive-percent"
+                                style="font-weight: 700; color: var(--danger);">0</span>%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check Admin Access
+            if (!API.getToken()) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            try {
+                const meResponse = await API.getMe();
+                if (meResponse.user.role !== 'admin') {
+                    window.location.href = '/index.html';
+                    return;
+                }
+
+                // Fetch Stats
+                const statsResponse = await API.getAdminPersistenceStats();
+                if (statsResponse.success) {
+                    const stats = statsResponse.stats;
+
+                    // Update UI Cards
+                    document.getElementById('total-users').textContent = stats.totalUsers || 0;
+                    document.getElementById('dau-users').textContent = stats.dau || 0;
+                    document.getElementById('total-exams').textContent = stats.totalExams || 0;
+                    document.getElementById('avg-score').textContent = stats.avgScore || 0;
+                    document.getElementById('continuous-users').textContent = stats.continuousUsers || 0;
+                    document.getElementById('inactive-percent').textContent = stats.lessActivePercentage || 0;
+
+                    // 1. Line Chart: Activity Trend
+                    const trendCtx = document.getElementById('trendChart').getContext('2d');
+                    new Chart(trendCtx, {
+                        type: 'line',
+                        data: {
+                            labels: stats.activityTrend.map(a => {
+                                const d = new Date(a.date);
+                                return `${d.getDate()}/${d.getMonth() + 1}`;
+                            }),
+                            datasets: [{
+                                label: 'จำนวนการทำข้อสอบ',
+                                data: stats.activityTrend.map(a => a.count),
+                                borderColor: '#1E90B8',
+                                backgroundColor: 'rgba(30, 144, 184, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 4,
+                                pointBackgroundColor: '#1E90B8',
+                                borderWidth: 3
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, grid: { color: '#F3F4F6' } },
+                                x: { grid: { display: false } }
+                            }
+                        }
+                    });
+
+                    // 2. Doughnut Chart: Score Distribution
+                    const scoreCtx = document.getElementById('scoreChart').getContext('2d');
+                    new Chart(scoreCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['0-20%', '21-40%', '41-60%', '61-80%', '81-100%'],
+                            datasets: [{
+                                data: stats.scoreDistribution.map(s => s.count),
+                                backgroundColor: ['#EF4444', '#F59E0B', '#1E90B8', '#10B981', '#059669'],
+                                borderWidth: 0,
+                                hoverOffset: 10
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'right', labels: { usePointStyle: true, padding: 20 } }
+                            },
+                            cutout: '70%'
+                        }
+                    });
+
+                    // 3. Render Popular Subjects
+                    const subjectList = document.getElementById('popular-subjects-list');
+                    if (stats.popularSubjects && stats.popularSubjects.length > 0) {
+                        const maxCount = stats.popularSubjects[0].count;
+                        subjectList.innerHTML = stats.popularSubjects.map(s => `
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px;">
+                                    <span>${s.subject}</span>
+                                    <span style="color: var(--teal);">${s.count} ครั้ง</span>
+                                </div>
+                                <div style="height: 10px; background: #F3F4F6; border-radius: 5px; overflow: hidden;">
+                                    <div style="height: 100%; background: linear-gradient(90deg, #1E90B8, #147F9C); width: ${(s.count / maxCount * 100)}%; transition: width 1.5s ease-out;"></div>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        subjectList.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 20px;">ไม่มีข้อมูล</div>';
+                    }
+                }
+
+                // Hide loading
+                document.getElementById('loading').style.display = 'none';
+
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                alert('เกิดข้อผิดพลาดในการโหลดข้อมูลสถิติ');
+                window.location.href = '/admin.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

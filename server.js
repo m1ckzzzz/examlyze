@@ -13,6 +13,7 @@ const examRoutes = require('./routes/exams');
 const progressRoutes = require('./routes/progress');
 const gamificationRoutes = require('./routes/gamification');
 const uploadRoutes = require('./routes/upload');
+const adminRoutes = require('./routes/admin');
 
 // Import error handler
 const errorHandler = require('./middleware/errorHandler');
@@ -38,6 +39,7 @@ app.use('/api/exams', examRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/gamification', gamificationRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
