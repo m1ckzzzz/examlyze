@@ -29,11 +29,10 @@ const questionSchema = new mongoose.Schema({
             required: true
         }
     }],
-    correctAnswer: {
+    correctAnswers: [{
         type: String,
-        enum: ['A', 'B', 'C', 'D', 'E'],
-        required: function () { return this.type === 'Multiple Choice'; }
-    },
+        enum: ['A', 'B', 'C', 'D', 'E']
+    }],
     type: {
         type: String,
         enum: ['Multiple Choice', 'Numeric'],

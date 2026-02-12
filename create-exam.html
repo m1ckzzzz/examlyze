@@ -320,6 +320,43 @@
             cursor: not-allowed;
         }
 
+        /* Correct Answer Multi-select Grid */
+        .correct-answers-grid {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .correct-answer-item {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            color: var(--muted);
+            user-select: none;
+        }
+
+        .correct-answer-item:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            transform: translateY(-2px);
+        }
+
+        .correct-answer-item.selected {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 144, 184, 0.3);
+            transform: scale(1.05);
+        }
+
         @media (max-width: 768px) {
             .form-row {
                 grid-template-columns: 1fr;
@@ -514,12 +551,12 @@
         function toggleOptionE(id) {
             const container = document.getElementById(`question-${id}-option-E-container`);
             const toggleBtn = document.getElementById(`question-${id}-toggle-E`);
-            const correctOption = document.getElementById(`question-${id}-correct-E`);
+            const correctOption = document.getElementById(`q-${id}-correct-${'E'}`);
 
             if (container.style.display === 'none') {
                 container.style.display = 'flex';
                 toggleBtn.textContent = '− Remove 5th Option (E)';
-                correctOption.style.display = 'block';
+                correctOption.style.display = 'flex';
             } else {
                 container.style.display = 'none';
                 toggleBtn.textContent = '+ Add 5th Option (E)';
@@ -527,7 +564,31 @@
                 // Clear the input value
                 const input = container.querySelector('input');
                 if (input) input.value = '';
+
+                // Deselect if E was selected
+                const qId = id.toString();
+                const currentVal = document.getElementById(`question-${qId}-correct-input`).value;
+                if (currentVal.includes('E')) {
+                    toggleCorrect(qId, 'E');
+                }
             }
+        }
+
+        // Toggle correct answer
+        function toggleCorrect(qId, label) {
+            const item = document.getElementById(`q-${qId}-correct-${label}`);
+            const input = document.getElementById(`question-${qId}-correct-input`);
+            let selected = input.value ? input.value.split(',') : [];
+
+            if (selected.includes(label)) {
+                selected = selected.filter(l => l !== label);
+                item.classList.remove('selected');
+            } else {
+                selected.push(label);
+                item.classList.add('selected');
+            }
+
+            input.value = selected.sort().join(',');
         }
 
         // Add a new question
@@ -588,16 +649,16 @@
                             <button type="button" class="btn-add" id="question-${questionCount}-toggle-E" onclick="toggleOptionE(${questionCount})" style="margin-top:8px;padding:8px 16px;font-size:13px;">+ Add 5th Option (E)</button>
                         </div>
 
-                        <div class="form-group correct-answer-select">
-                            <label class="form-label">Correct Answer</label>
-                            <select class="form-select" name="question-${questionCount}-correct">
-                                <option value="">Select correct answer</option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="C">C</option>
-                                <option value="D">D</option>
-                                <option value="E" id="question-${questionCount}-correct-E" style="display:none;">E</option>
-                            </select>
+                        <div class="form-group">
+                            <label class="form-label">Correct Answer(s) (Select at least one)</label>
+                            <div class="correct-answers-grid" id="question-${questionCount}-correct-grid">
+                                <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'A')" id="q-${questionCount}-correct-A">A</div>
+                                <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'B')" id="q-${questionCount}-correct-B">B</div>
+                                <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'C')" id="q-${questionCount}-correct-C">C</div>
+                                <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'D')" id="q-${questionCount}-correct-D">D</div>
+                                <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'E')" id="q-${questionCount}-correct-E" style="display:none;">E</div>
+                            </div>
+                            <input type="hidden" name="question-${questionCount}-correct" id="question-${questionCount}-correct-input" value="">
                         </div>
                     </div>
 
@@ -713,7 +774,7 @@
                         const optionC = document.querySelector(`[name="question-${i}-option-C"]`).value;
                         const optionD = document.querySelector(`[name="question-${i}-option-D"]`).value;
                         const optionE = document.querySelector(`[name="question-${i}-option-E"]`).value;
-                        const correctAnswer = document.querySelector(`[name="question-${i}-correct"]`).value;
+                        const correctAnswersStr = document.getElementById(`question-${i}-correct-input`).value;
 
                         questionObj.options = [
                             { label: 'A', text: optionA },
@@ -727,7 +788,7 @@
                             questionObj.options.push({ label: 'E', text: optionE });
                         }
 
-                        questionObj.correctAnswer = correctAnswer;
+                        questionObj.correctAnswers = correctAnswersStr ? correctAnswersStr.split(',') : [];
                     }
 
                     questions.push(questionObj);

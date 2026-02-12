@@ -727,7 +727,7 @@
                 `;
             } else if (question.options && Array.isArray(question.options)) {
                 optionsContainer.innerHTML = question.options.map(opt => `
-                    <div class="option ${answers[question._id] === opt.label ? 'selected' : ''}" 
+                    <div class="option ${(answers[question._id] || []).includes(opt.label) ? 'selected' : ''}" 
                          onclick="selectAnswer('${question._id}', '${opt.label}')">
                         <div class="option-marker">${opt.label}</div>
                         <div>${opt.text}</div>
@@ -784,17 +784,27 @@
         }
 
         function selectAnswer(questionId, answerValue) {
-            if (answerValue === '' || answerValue === null) {
-                delete answers[questionId];
-            } else {
-                answers[questionId] = answerValue;
-                // For numeric answers, we don't need to re-render the whole question as input handles its own state
-                // But for multiple choice, we need to update selection validity
-                const question = questions.find(q => q._id === questionId);
-                if (question && question.type !== 'Numeric') {
-                    showQuestion(currentQuestionIndex);
-                }
+            if (!answers[questionId]) {
+                answers[questionId] = [];
             }
+
+            const currentAnswers = answers[questionId];
+            const index = currentAnswers.indexOf(answerValue);
+
+            if (index > -1) {
+                // Remove if already selected
+                currentAnswers.splice(index, 1);
+            } else {
+                // Add if not selected
+                currentAnswers.push(answerValue);
+            }
+
+            if (currentAnswers.length === 0) {
+                delete answers[questionId];
+            }
+
+            // Re-render to update UI (adding/removing 'selected' class)
+            showQuestion(currentQuestionIndex);
             renderPalette(); // Update palette status
         }
 
@@ -895,7 +905,7 @@
         // Submission
         async function submitExam(autoSubmit = false) {
             if (!autoSubmit) {
-                const answeredCount = Object.keys(answers).length;
+                const answeredCount = Object.keys(answers).filter(qId => answers[qId] && answers[qId].length > 0).length;
                 const total = questions.length;
                 const confirmMsg = answeredCount < total
                     ? `You have answered ${answeredCount} of ${total} questions. Are you sure you want to submit?`
@@ -907,14 +917,18 @@
             // Show loading
             const loadingEl = document.getElementById('loading');
             loadingEl.style.display = 'flex';
-            document.querySelector('#loading div:last-child').textContent = 'Submitting answers...';
+            const loadingText = document.querySelector('#loading div:last-child');
+            if (loadingText) loadingText.textContent = 'Submitting answers...';
 
             try {
                 // Format answers for API
-                const formattedAnswers = Object.entries(answers).map(([questionId, selectedAnswer]) => ({
-                    questionId,
-                    selectedAnswer
-                }));
+                const formattedAnswers = questions.map(q => {
+                    const ans = answers[q._id];
+                    return {
+                        questionId: q._id,
+                        selectedAnswers: Array.isArray(ans) ? ans : (ans ? [ans.toString()] : [])
+                    };
+                });
 
                 const result = await API.submitExam({
                     examId: exam.id,

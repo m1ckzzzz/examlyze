@@ -696,18 +696,23 @@
                 optionsContainer.innerHTML = html;
 
             } else if (question && question.options && Array.isArray(question.options)) {
+                const userSelected = answerData.selectedAnswers || [];
+                const correctOnes = answerData.correctAnswers || [];
+
                 optionsContainer.innerHTML = question.options.map(opt => {
                     let classes = 'option';
+                    const isCorrect = correctOnes.includes(opt.label);
+                    const isUserSelected = userSelected.includes(opt.label);
 
                     // Mark correct answer
-                    if (opt.label === question.correctAnswer) {
+                    if (isCorrect) {
                         classes += ' correct-answer';
                     }
 
                     // Mark user selection
-                    if (opt.label === answerData.selectedAnswer) {
+                    if (isUserSelected) {
                         classes += ' user-selected';
-                        if (!answerData.isCorrect) {
+                        if (!correctOnes.includes(opt.label)) {
                             classes += ' incorrect';
                         }
                     }
@@ -716,6 +721,7 @@
                         <div class="${classes}">
                             <div class="option-marker">${opt.label}</div>
                             <div>${opt.text}</div>
+                            ${isCorrect ? '<span style="margin-left:auto;color:var(--success);font-size:12px;font-weight:700;">CORRECT</span>' : ''}
                         </div>
                     `;
                 }).join('');

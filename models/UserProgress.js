@@ -17,8 +17,8 @@ const userProgressSchema = new mongoose.Schema({
             ref: 'Question'
         },
         questionNumber: Number,
-        selectedAnswer: String,
-        correctAnswer: String,
+        selectedAnswers: [String],
+        correctAnswers: [String],
         isCorrect: Boolean,
         topic: String
     }],

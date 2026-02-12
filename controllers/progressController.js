@@ -41,29 +41,46 @@ exports.submitExam = async (req, res, next) => {
             if (question) {
                 let isCorrect = false;
                 if (question.type === 'Numeric') {
-                    // Numeric comparison with optional tolerance (exact match for now)
-                    // Ensure both are treated as numbers
-                    const userVal = parseFloat(answer.selectedAnswer);
-                    const correctVal = question.numericAnswer; // Mongoose schema ensures this is a number
+                    // Numeric comparison
+                    const userVal = parseFloat(answer.selectedAnswer || answer.selectedAnswers?.[0]);
+                    const correctVal = question.numericAnswer;
 
                     if (!isNaN(userVal) && !isNaN(correctVal)) {
                         isCorrect = Math.abs(userVal - correctVal) < 0.00001;
                     }
+
+                    if (isCorrect) correctCount++;
+
+                    processedAnswers.push({
+                        questionId: question._id,
+                        questionNumber: question.questionNumber,
+                        selectedAnswers: [userVal.toString()],
+                        correctAnswers: [correctVal.toString()],
+                        isCorrect,
+                        topic: question.topic
+                    });
                 } else {
-                    // Standard multiple choice
-                    isCorrect = answer.selectedAnswer === question.correctAnswer;
+                    // Standard multiple choice - Scoring Logic: At least one correct, no incorrects
+                    const selected = Array.isArray(answer.selectedAnswers) ? answer.selectedAnswers : [answer.selectedAnswer].filter(Boolean);
+                    const correct = question.correctAnswers;
+
+                    if (selected.length > 0) {
+                        const hasIncorrect = selected.some(ans => !correct.includes(ans));
+                        const hasAtLeastOneCorrect = selected.some(ans => correct.includes(ans));
+                        isCorrect = !hasIncorrect && hasAtLeastOneCorrect;
+                    }
+
+                    if (isCorrect) correctCount++;
+
+                    processedAnswers.push({
+                        questionId: question._id,
+                        questionNumber: question.questionNumber,
+                        selectedAnswers: selected,
+                        correctAnswers: correct,
+                        isCorrect,
+                        topic: question.topic
+                    });
                 }
-
-                if (isCorrect) correctCount++;
-
-                processedAnswers.push({
-                    questionId: question._id,
-                    questionNumber: question.questionNumber,
-                    selectedAnswer: answer.selectedAnswer,
-                    correctAnswer: question.type === 'Numeric' ? question.numericAnswer : question.correctAnswer,
-                    isCorrect,
-                    topic: question.topic
-                });
 
                 // Track topic statistics
                 if (!topicStats[question.topic]) {
