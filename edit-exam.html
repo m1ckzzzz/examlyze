@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Edit Exam — Examlyze</title>
+    <title>แก้ไขข้อสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -320,6 +320,43 @@
             cursor: not-allowed;
         }
 
+        /* Correct Answer Multi-select Grid */
+        .correct-answers-grid {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .correct-answer-item {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            color: var(--muted);
+            user-select: none;
+        }
+
+        .correct-answer-item:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            transform: translateY(-2px);
+        }
+
+        .correct-answer-item.selected {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 144, 184, 0.3);
+            transform: scale(1.05);
+        }
+
         @media (max-width: 768px) {
             .form-row {
                 grid-template-columns: 1fr;
@@ -340,25 +377,25 @@
         </a>
 
         <nav class="desktop">
-            <a href="/index.html">Home</a>
-            <a href="search.html">Search</a>
-            <a href="create-exam.html">Create Exam</a>
+            <a href="/index.html">หน้าหลัก</a>
+            <a href="search.html">ค้นหา</a>
+            <a href="create-exam.html">สร้างข้อสอบ</a>
         </nav>
         <!-- Auth Buttons (shown when NOT logged in) -->
         <div class="cta" id="auth-buttons">
-            <a class="btn btn-ghost" href="/login.html">Sign in</a>
-            <a class="btn btn-primary" href="/signup.html">Sign up</a>
+            <a class="btn btn-ghost" href="/login.html">เข้าสู่ระบบ</a>
+            <a class="btn btn-primary" href="/signup.html">สมัครสมาชิก</a>
         </div>
 
         <!-- User Menu (shown when logged in) -->
         <div class="user-menu hidden" id="user-menu">
             <a href="/history.html" class="brand">
-                <img width="30" src="img/history.png" alt="History">
+                <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
             </a>
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
@@ -366,8 +403,8 @@
     <div class="wrap">
         <!-- Page Header -->
         <div class="page-header">
-            <h1>Edit Exam</h1>
-            <p>Update your exam details and questions</p>
+            <h1>แก้ไขข้อสอบ</h1>
+            <p>อัปเดตรายละเอียดและโจทย์ข้อสอบของคุณ</p>
         </div>
 
         <!-- Error/Success Messages -->
@@ -383,82 +420,83 @@
             <!-- Basic Information -->
             <div class="form-card">
                 <div class="form-section">
-                    <h2>Basic Information</h2>
+                    <h2>ข้อมูลพื้นฐาน</h2>
 
                     <div class="form-group">
-                        <label class="form-label" for="title">Exam Title *</label>
+                        <label class="form-label" for="title">ชื่อชุดข้อสอบ *</label>
                         <input class="form-input" type="text" id="title" required
-                            placeholder="e.g., Mathematics - Algebra Practice">
+                            placeholder="เช่น คณิตศาสตร์ - ฝึกโจทย์พีชคณิต">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="description">Description *</label>
+                        <label class="form-label" for="description">รายละเอียด *</label>
                         <textarea class="form-textarea" id="description" required
-                            placeholder="Brief description of what this exam covers..."></textarea>
+                            placeholder="อธิบายสั้นๆ ว่าข้อสอบชุดนี้ครอบคลุมเนื้อหาอะไรบ้าง..."></textarea>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="subject">Subject *</label>
+                            <label class="form-label" for="subject">รายวิชา *</label>
                             <select class="form-select" id="subject" required>
-                                <option value="">Select subject</option>
-                                <option value="Mathematics 1">Mathematics 1</option>
-                                <option value="Mathematics 2">Mathematics 2</option>
-                                <option value="Physics">Physics</option>
-                                <option value="Chemistry">Chemistry</option>
-                                <option value="Biology">Biology</option>
-                                <option value="General Science">General Science</option>
-                                <option value="English">English</option>
-                                <option value="Thai Language">Thai Language</option>
-                                <option value="Social Studies">Social Studies</option>
+                                <option value="">เลือกรายวิชา</option>
+                                <option value="Mathematics 1">คณิตศาสตร์ 1</option>
+                                <option value="Mathematics 2">คณิตศาสตร์ 2</option>
+                                <option value="Physics">ฟิสิกส์</option>
+                                <option value="Chemistry">เคมี</option>
+                                <option value="Biology">ชีววิทยา</option>
+                                <option value="General Science">วิทยาศาสตร์ทั่วไป</option>
+                                <option value="English">ภาษาอังกฤษ</option>
+                                <option value="Thai Language">ภาษาไทย</option>
+                                <option value="Social Studies">สังคมศึกษา</option>
                                 <option value="TGAT">TGAT</option>
                                 <option value="TPAT">TPAT</option>
-                                <option value="Other">Other</option>
+                                <option value="Other">อื่นๆ</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="category">Category</label>
-                            <input class="form-input" type="text" id="category" placeholder="e.g., TGAT, A-Level">
+                            <label class="form-label" for="category">หมวดหมู่</label>
+                            <input class="form-input" type="text" id="category" placeholder="เช่น TGAT, A-Level">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="difficulty">Difficulty *</label>
+                            <label class="form-label" for="difficulty">ความยาก *</label>
                             <select class="form-select" id="difficulty" required>
-                                <option value="">Select difficulty</option>
-                                <option value="Easy">Easy</option>
-                                <option value="Medium">Medium</option>
-                                <option value="Hard">Hard</option>
+                                <option value="">เลือกความยาก</option>
+                                <option value="Easy">ง่าย</option>
+                                <option value="Medium">ปานกลาง</option>
+                                <option value="Hard">ยาก</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="gradeLevel">Grade Level *</label>
+                            <label class="form-label" for="gradeLevel">ระดับชั้น *</label>
                             <select class="form-select" id="gradeLevel" required>
-                                <option value="">Select grade</option>
-                                <option value="Grade 10">Grade 10</option>
-                                <option value="Grade 11">Grade 11</option>
-                                <option value="Grade 12">Grade 12</option>
-                                <option value="All">All Levels</option>
+                                <option value="">เลือกระดับชั้น</option>
+                                <option value="Grade 10">มัธยมปีที่ 4</option>
+                                <option value="Grade 11">มัธยมปีที่ 5</option>
+                                <option value="Grade 12">มัธยมปีที่ 6</option>
+                                <option value="All">ทุกระดับชั้น</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="duration">Duration (minutes)</label>
-                            <input class="form-input" type="number" id="duration" min="0" placeholder="0 for untimed">
+                            <label class="form-label" for="duration">ระยะเวลา (นาที)</label>
+                            <input class="form-input" type="number" id="duration" min="0"
+                                placeholder="ใส่ 0 หากไม่จำกัดเวลา">
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="type">Exam Type *</label>
+                            <label class="form-label" for="type">ประเภทข้อสอบ *</label>
                             <select class="form-select" id="type" required>
-                                <option value="">Select type</option>
-                                <option value="Practice Set">Practice Set</option>
-                                <option value="Quiz">Quiz</option>
-                                <option value="Real Exam (Past Papers)">Real Exam (Past Papers)</option>
+                                <option value="">เลือกประเภท</option>
+                                <option value="Practice Set">ชุดฝึกซ้อม</option>
+                                <option value="Quiz">ควิซ</option>
+                                <option value="Real Exam (Past Papers)">ข้อสอบจริง (ย้อนหลัง)</option>
                             </select>
                         </div>
                     </div>
@@ -468,15 +506,15 @@
             <!-- Questions -->
             <div class="form-card">
                 <div class="form-section">
-                    <h2>Questions</h2>
+                    <h2>โจทย์ข้อสอบ</h2>
                     <div id="questions-container"></div>
-                    <button type="button" class="btn-add" onclick="addQuestion()">+ Add Question</button>
+                    <button type="button" class="btn-add" onclick="addQuestion()">+ เพิ่มข้อสอบ</button>
                 </div>
             </div>
 
 
             <!-- Submit Button -->
-            <button type="submit" class="btn-submit" id="submit-btn">Update Exam</button>
+            <button type="submit" class="btn-submit" id="submit-btn">อัปเดตข้อสอบ</button>
         </form>
     </div>
 
@@ -565,8 +603,7 @@
             const numericContainer = document.getElementById(`question-${id}-numeric-container`);
 
             // Inputs to toggle 'required'
-            // Be careful to select only inputs inside the respective containers
-            const optionInputs = optionsContainer.querySelectorAll('input, select');
+            const optionInputs = optionsContainer.querySelectorAll('input');
             const numericInput = numericContainer.querySelector('input');
 
             if (type === 'Numeric') {
@@ -581,30 +618,58 @@
                 numericContainer.style.display = 'none';
 
                 // Update required attributes
-                optionInputs.forEach(input => input.required = true);
+                optionInputs.forEach(input => {
+                    // Only require A-D, E is optional
+                    if (!input.name.includes('-option-E')) {
+                        input.required = true;
+                    }
+                });
                 numericInput.required = false;
             }
         }
 
-        // Add a new question (optionally with data)
         // Toggle option E visibility
         function toggleOptionE(id) {
             const container = document.getElementById(`question-${id}-option-E-container`);
             const toggleBtn = document.getElementById(`question-${id}-toggle-E`);
-            const correctOption = document.getElementById(`question-${id}-correct-E`);
+            const correctOption = document.getElementById(`q-${id}-correct-E`);
 
             if (container.style.display === 'none') {
                 container.style.display = 'flex';
-                toggleBtn.textContent = '− Remove 5th Option (E)';
-                correctOption.style.display = 'block';
+                toggleBtn.textContent = '− ลบตัวเลือกที่ 5 (E)';
+                correctOption.style.display = 'flex';
             } else {
                 container.style.display = 'none';
-                toggleBtn.textContent = '+ Add 5th Option (E)';
+                toggleBtn.textContent = '+ เพิ่มตัวเลือกที่ 5 (E)';
                 correctOption.style.display = 'none';
                 // Clear the input value
                 const input = container.querySelector('input');
                 if (input) input.value = '';
+
+                // Deselect if E was selected
+                const qId = id.toString();
+                const currentVal = document.getElementById(`question-${qId}-correct-input`).value;
+                if (currentVal.includes('E')) {
+                    toggleCorrect(qId, 'E');
+                }
             }
+        }
+
+        // Toggle correct answer
+        function toggleCorrect(qId, label) {
+            const item = document.getElementById(`q-${qId}-correct-${label}`);
+            const input = document.getElementById(`question-${qId}-correct-input`);
+            let selected = input.value ? input.value.split(',') : [];
+
+            if (selected.includes(label)) {
+                selected = selected.filter(l => l !== label);
+                item.classList.remove('selected');
+            } else {
+                selected.push(label);
+                item.classList.add('selected');
+            }
+
+            input.value = selected.sort().join(',');
         }
 
         // Add a new question
@@ -614,88 +679,89 @@
 
             // Default type
             const type = data && data.type ? data.type : 'Multiple Choice';
+            const hasOptionE = data && data.options && data.options[4] && data.options[4].text;
 
             const questionHtml = `
                 <div class="question-item" id="question-${questionCount}">
                     <div class="question-header">
-                        <span class="question-number">Question ${questionCount}</span>
-                        <button type="button" class="btn-remove" onclick="removeQuestion(${questionCount})">Remove</button>
+                        <span class="question-number">ข้อที่ ${questionCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeQuestion(${questionCount})">ลบออก</button>
                     </div>
                     
                     <div class="form-group">
-                        <label class="form-label">Question Type</label>
+                        <label class="form-label">ประเภทข้อสอบ</label>
                         <select class="form-select" id="question-${questionCount}-type" onchange="toggleQuestionType(${questionCount})">
-                            <option value="Multiple Choice" ${type === 'Multiple Choice' ? 'selected' : ''}>Multiple Choice</option>
-                            <option value="Numeric" ${type === 'Numeric' ? 'selected' : ''}>Numeric (Grid-In)</option>
+                            <option value="Multiple Choice" ${type === 'Multiple Choice' ? 'selected' : ''}>แบบเลือกตอบ (Multiple Choice)</option>
+                            <option value="Numeric" ${type === 'Numeric' ? 'selected' : ''}>แบบเติมตัวเลข (Numeric)</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Question Text *</label>
-                        <textarea class="form-textarea" name="question-${questionCount}-text" required placeholder="Enter your question... (LaTeX supported)" oninput="updatePreview(${questionCount}, this.value)">${data ? data.questionText : ''}</textarea>
+                        <label class="form-label">โจทย์คำถาม *</label>
+                        <textarea class="form-textarea" name="question-${questionCount}-text" required placeholder="ใส่โจทย์คำถาม... (รองรับ LaTeX)" oninput="updatePreview(${questionCount}, this.value)">${data ? data.questionText : ''}</textarea>
                         <div id="preview-text-${questionCount}" style="margin-top:8px;padding:12px;background:#f3f4f6;border-radius:8px;font-size:15px;min-height:40px;${data && data.questionText ? 'display:block' : 'display:none'}">${data ? data.questionText : ''}</div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Question Image URL (Optional)</label>
+                        <label class="form-label">URL รูปภาพประกอบ (เลือกได้)</label>
                         <input type="text" class="form-input" name="question-${questionCount}-image" placeholder="https://example.com/image.jpg" value="${data && data.imageUrl ? data.imageUrl : ''}">
                     </div>
 
                     <div id="question-${questionCount}-options-container" style="${type === 'Numeric' ? 'display:none' : 'display:block'}">
                         <div class="form-group">
-                            <label class="form-label">Options *</label>
+                            <label class="form-label">ตัวเลือก *</label>
                             <div class="option-group">
                                 <span class="option-label">A.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" ${type !== 'Numeric' ? 'required' : ''} placeholder="Option A" value="${data && data.options && data.options[0] ? data.options[0].text : ''}">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" ${type !== 'Numeric' ? 'required' : ''} placeholder="ตัวเลือก A" value="${data && data.options && data.options[0] ? data.options[0].text : ''}">
                             </div>
                             <div class="option-group">
                                 <span class="option-label">B.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" ${type !== 'Numeric' ? 'required' : ''} placeholder="Option B" value="${data && data.options && data.options[1] ? data.options[1].text : ''}">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" ${type !== 'Numeric' ? 'required' : ''} placeholder="ตัวเลือก B" value="${data && data.options && data.options[1] ? data.options[1].text : ''}">
                             </div>
                             <div class="option-group">
                                 <span class="option-label">C.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" ${type !== 'Numeric' ? 'required' : ''} placeholder="Option C" value="${data && data.options && data.options[2] ? data.options[2].text : ''}">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" ${type !== 'Numeric' ? 'required' : ''} placeholder="ตัวเลือก C" value="${data && data.options && data.options[2] ? data.options[2].text : ''}">
                             </div>
                             <div class="option-group">
                                 <span class="option-label">D.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" ${type !== 'Numeric' ? 'required' : ''} placeholder="Option D" value="${data && data.options && data.options[3] ? data.options[3].text : ''}">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" ${type !== 'Numeric' ? 'required' : ''} placeholder="ตัวเลือก D" value="${data && data.options && data.options[3] ? data.options[3].text : ''}">
                             </div>
-                            <div class="option-group" id="question-${questionCount}-option-E-container" style="${data && data.options && data.options[4] && data.options[4].text ? 'display:flex' : 'display:none'}">
+                            <div class="option-group" id="question-${questionCount}-option-E-container" style="${hasOptionE ? 'display:flex' : 'display:none'}">
                                 <span class="option-label">E.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" placeholder="Option E" value="${data && data.options && data.options[4] ? data.options[4].text : ''}">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" placeholder="ตัวเลือก E" value="${data && data.options && data.options[4] ? data.options[4].text : ''}">
                             </div>
-                            <button type="button" class="btn-add" id="question-${questionCount}-toggle-E" onclick="toggleOptionE(${questionCount})" style="margin-top:8px;padding:8px 16px;font-size:13px;">${data && data.options && data.options[4] && data.options[4].text ? '− Remove 5th Option (E)' : '+ Add 5th Option (E)'}</button>
+                            <button type="button" class="btn-add" id="question-${questionCount}-toggle-E" onclick="toggleOptionE(${questionCount})" style="margin-top:8px;padding:8px 16px;font-size:13px;">${hasOptionE ? '− ลบตัวเลือกที่ 5 (E)' : '+ เพิ่มตัวเลือกที่ 5 (E)'}</button>
                         </div>
 
-                        <div class="form-group correct-answer-select">
-                            <label class="form-label">Correct Answer *</label>
-                            <select class="form-select" name="question-${questionCount}-correct" ${type !== 'Numeric' ? 'required' : ''}>
-                                <option value="">Select correct answer</option>
-                                <option value="A" ${data && data.correctAnswer === 'A' ? 'selected' : ''}>A</option>
-                                <option value="B" ${data && data.correctAnswer === 'B' ? 'selected' : ''}>B</option>
-                                <option value="C" ${data && data.correctAnswer === 'C' ? 'selected' : ''}>C</option>
-                                <option value="D" ${data && data.correctAnswer === 'D' ? 'selected' : ''}>D</option>
-                                <option value="E" id="question-${questionCount}-correct-E" style="${data && data.options && data.options[4] && data.options[4].text ? 'display:block' : 'display:none'}" ${data && data.correctAnswer === 'E' ? 'selected' : ''}>E</option>
-                            </select>
+                        <div class="form-group">
+                            <label class="form-label">คำตอบที่ถูกต้อง (เลือกได้อย่างน้อยหนึ่งข้อ)</label>
+                            <div class="correct-answers-grid" id="question-${questionCount}-correct-grid">
+                                <div class="correct-answer-item ${data && (data.correctAnswer === 'A' || (data.correctAnswers && data.correctAnswers.includes('A'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'A')" id="q-${questionCount}-correct-A">A</div>
+                                <div class="correct-answer-item ${data && (data.correctAnswer === 'B' || (data.correctAnswers && data.correctAnswers.includes('B'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'B')" id="q-${questionCount}-correct-B">B</div>
+                                <div class="correct-answer-item ${data && (data.correctAnswer === 'C' || (data.correctAnswers && data.correctAnswers.includes('C'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'C')" id="q-${questionCount}-correct-C">C</div>
+                                <div class="correct-answer-item ${data && (data.correctAnswer === 'D' || (data.correctAnswers && data.correctAnswers.includes('D'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'D')" id="q-${questionCount}-correct-D">D</div>
+                                <div class="correct-answer-item ${data && (data.correctAnswer === 'E' || (data.correctAnswers && data.correctAnswers.includes('E'))) ? 'selected' : ''}" onclick="toggleCorrect('${questionCount}', 'E')" id="q-${questionCount}-correct-E" style="${hasOptionE ? 'display:flex' : 'display:none'};">E</div>
+                            </div>
+                            <input type="hidden" name="question-${questionCount}-correct" id="question-${questionCount}-correct-input" value="${data ? (data.correctAnswers ? data.correctAnswers.join(',') : (data.correctAnswer || '')) : ''}">
                         </div>
                     </div>
 
                     <!-- Numeric Answer Input -->
                     <div id="question-${questionCount}-numeric-container" style="${type === 'Numeric' ? 'display:block' : 'display:none'}">
                         <div class="form-group">
-                            <label class="form-label">Correct Numeric Answer *</label>
-                            <input class="form-input" type="number" step="any" name="question-${questionCount}-numeric-answer" ${type === 'Numeric' ? 'required' : ''} placeholder="Enter the correct number (e.g., 42, 3.14)" value="${data && data.numericAnswer !== undefined ? data.numericAnswer : ''}">
+                            <label class="form-label">คำตอบแบบเติมตัวเลขที่ถูกต้อง *</label>
+                            <input class="form-input" type="number" step="any" name="question-${questionCount}-numeric-answer" ${type === 'Numeric' ? 'required' : ''} placeholder="ใส่ตัวเลชที่ถูกต้อง (เช่น 42, 3.14)" value="${data && data.numericAnswer !== undefined ? data.numericAnswer : ''}">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Topic (optional)</label>
-                        <input class="form-input" type="text" name="question-${questionCount}-topic" placeholder="e.g., Algebra, Grammar" value="${data && data.topic ? data.topic : ''}">
+                        <label class="form-label">หัวข้อ (เลือกได้)</label>
+                        <input class="form-input" type="text" name="question-${questionCount}-topic" placeholder="เช่น พีชคณิต, ไวยากรณ์" value="${data && data.topic ? data.topic : ''}">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Explanation (optional)</label>
-                        <textarea class="form-textarea" name="question-${questionCount}-explanation" placeholder="Explain why this is the correct answer...">${data && data.explanation ? data.explanation : ''}</textarea>
+                        <label class="form-label">เฉลยละเอียด (เลือกได้)</label>
+                        <textarea class="form-textarea" name="question-${questionCount}-explanation" placeholder="อธิบายทำไมข้อนี้ถึงตอบแบบนี้...">${data && data.explanation ? data.explanation : ''}</textarea>
                     </div>
                 </div>
             `;
@@ -736,11 +802,11 @@
                         addQuestion(); // Add one empty question if none exist
                     }
                 } else {
-                    showError('Failed to load exam data');
+                    showError('ไม่สามารถโหลดข้อมูลข้อสอบได้');
                 }
             } catch (error) {
                 console.error('Error loading exam:', error);
-                showError('Error loading exam data');
+                showError('เกิดข้อผิดพลาดในการโหลดข้อมูลข้อสอบ');
             }
         }
 
@@ -750,7 +816,7 @@
 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Updating exam...';
+            submitBtn.textContent = 'กำลังอัปเดตข้อสอบ...';
 
             try {
                 // Collect exam data
@@ -767,53 +833,47 @@
 
                 // Collect questions
                 const questions = [];
-                const questionItems = document.querySelectorAll('.question-item');
-                let validationError = null;
+                const questionElements = document.querySelectorAll('.question-item');
 
-                questionItems.forEach((item, index) => {
-                    if (validationError) return;
-
+                for (let i = 0; i < questionElements.length; i++) {
+                    const item = questionElements[i];
                     const idParts = item.id.split('-');
                     const id = idParts[1];
 
-                    // Determine type
-                    const typeSelect = item.querySelector(`#question-${id}-type`);
-                    const type = typeSelect ? typeSelect.value : 'Multiple Choice';
-
+                    const type = document.getElementById(`question-${id}-type`).value;
                     const questionText = item.querySelector(`[name="question-${id}-text"]`).value;
                     const imageUrl = item.querySelector(`[name="question-${id}-image"]`).value;
                     const topic = item.querySelector(`[name="question-${id}-topic"]`).value;
                     const explanation = item.querySelector(`[name="question-${id}-explanation"]`).value;
 
                     const questionObj = {
-                        questionNumber: index + 1,
-                        type,
+                        questionNumber: i + 1,
                         questionText,
                         imageUrl: imageUrl || undefined,
+                        type,
                         topic: topic || undefined,
                         difficulty: examData.difficulty,
                         explanation: explanation || undefined
                     };
 
                     if (type === 'Numeric') {
-                        const numericAnswerVal = item.querySelector(`[name="question-${id}-numeric-answer"]`).value;
-                        if (!numericAnswerVal) {
-                            validationError = `Question ${index + 1}: Numeric answer is required`;
-                            return;
+                        const numericAnswer = item.querySelector(`[name="question-${id}-numeric-answer"]`).value;
+                        if (!numericAnswer) {
+                            throw new Error(`ข้อที่ ${i + 1}: กรุณาใส่คำตอบแบบเติมตัวเลข`);
                         }
-                        questionObj.numericAnswer = parseFloat(numericAnswerVal);
+                        questionObj.numericAnswer = parseFloat(numericAnswer);
+                        questionObj.options = undefined;
+                        questionObj.correctAnswers = undefined;
                     } else {
-                        // Multiple Choice
                         const optionA = item.querySelector(`[name="question-${id}-option-A"]`).value;
                         const optionB = item.querySelector(`[name="question-${id}-option-B"]`).value;
                         const optionC = item.querySelector(`[name="question-${id}-option-C"]`).value;
                         const optionD = item.querySelector(`[name="question-${id}-option-D"]`).value;
                         const optionE = item.querySelector(`[name="question-${id}-option-E"]`).value;
-                        const correctAnswer = item.querySelector(`[name="question-${id}-correct"]`).value;
+                        const correctAnswersStr = document.getElementById(`question-${id}-correct-input`).value;
 
-                        if (!correctAnswer) {
-                            validationError = `Question ${index + 1}: Correct answer is required`;
-                            return;
+                        if (!correctAnswersStr) {
+                            throw new Error(`ข้อที่ ${i + 1}: กรุณาเลือกคำตอบที่ถูกต้องอย่างน้อย 1 ข้อ`);
                         }
 
                         questionObj.options = [
@@ -823,23 +883,18 @@
                             { label: 'D', text: optionD }
                         ];
 
-                        // Only add option E if it has a value
                         if (optionE && optionE.trim()) {
                             questionObj.options.push({ label: 'E', text: optionE });
                         }
 
-                        questionObj.correctAnswer = correctAnswer;
+                        questionObj.correctAnswers = correctAnswersStr.split(',');
                     }
 
                     questions.push(questionObj);
-                });
-
-                if (validationError) {
-                    throw new Error(validationError);
                 }
 
                 if (questions.length === 0) {
-                    throw new Error('Please add at least one question');
+                    throw new Error('กรุณาเพิ่มคำถามอย่างน้อย 1 ข้อ');
                 }
 
                 examData.totalQuestions = questions.length;
@@ -849,17 +904,17 @@
                 const response = await API.updateExam(examId, examData);
 
                 if (response.success) {
-                    showSuccess('Exam updated successfully! Redirecting...');
+                    showSuccess('อัปเดตข้อสอบสำเร็จ! กำลังเปลี่ยนหน้า...');
                     setTimeout(() => {
                         window.location.href = `/exam-info.html?id=${examId}`;
                     }, 1500);
                 } else {
-                    throw new Error(response.message || 'Failed to update exam');
+                    throw new Error(response.message || 'การอัปเดตข้อสอบล้มเหลว');
                 }
             } catch (error) {
-                showError(error.message || 'Failed to update exam. Please try again.');
+                showError(error.message || 'การอัปเดตข้อสอบล้มเหลว กรุณาลองใหม่อีกครั้ง');
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Update Exam';
+                submitBtn.textContent = 'อัปเดตข้อสอบ';
             }
         });
 
