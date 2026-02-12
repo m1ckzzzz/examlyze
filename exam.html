@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Exam — Examlyze</title>
+    <title>เข้าทำข้อสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -455,7 +455,7 @@
     <!-- Loading Overlay -->
     <div id="loading" class="loading-overlay">
         <div class="spinner"></div>
-        <div style="font-weight:600;color:var(--text)">Loading Exam...</div>
+        <div style="font-weight:600;color:var(--text)">กำลังโหลดข้อสอบ...</div>
     </div>
 
     <!-- Header -->
@@ -463,15 +463,15 @@
         <div class="brand">
             <img width="140" src="img/blacklogo.png" alt="Examlyze">
             <span style="height:24px;width:1px;background:var(--border);margin:0 8px"></span>
-            <span id="exam-title" style="font-weight:600;font-size:14px;color:var(--text)">Loading...</span>
+            <span id="exam-title" style="font-weight:600;font-size:14px;color:var(--text)">กำลังโหลด...</span>
         </div>
 
         <div id="timer" class="timer" style="display:none">00:00:00</div>
 
         <div class="actions">
             <a href="search.html" class="btn btn-ghost"
-                onclick="return confirm('Are you sure you want to exit? Your progress will be lost.')">Exit</a>
-            <button class="btn btn-primary" onclick="submitExam()">Submit Exam</button>
+                onclick="return confirm('คุณแน่ใจหรือไม่ว่าต้องการออก? ความคืบหน้าของคุณจะสูญหาย')">ออก</a>
+            <button class="btn btn-primary" onclick="submitExam()">ส่งข้อสอบ</button>
         </div>
     </header>
 
@@ -481,18 +481,18 @@
         <main class="question-area">
             <div class="question-container">
                 <div class="q-header">
-                    <div class="q-number" id="q-number">Question 1 of 10</div>
+                    <div class="q-number" id="q-number">ข้อที่ 1 จาก 10</div>
                     <div class="q-flag" id="q-flag" onclick="toggleFlag()">
                         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 21v-8a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5-5 5h-11z"></path>
                         </svg>
-                        Flag for Review
+                        ปักหมุดเพื่อตรวจสอบ
                     </div>
                 </div>
 
                 <div class="question-text" id="q-text">
-                    Loading question...
+                    กำลังโหลดโจทย์...
                 </div>
 
                 <div class="options" id="q-options">
@@ -500,8 +500,8 @@
                 </div>
 
                 <div class="nav-buttons">
-                    <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">Previous</button>
-                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next Question</button>
+                    <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">ข้อก่อนหน้า</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">ข้อถัดไป</button>
                 </div>
             </div>
         </main>
@@ -509,7 +509,7 @@
         <!-- Sidebar Palette -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                Question Palette
+                รายการข้อสอบ
             </div>
             <div class="palette">
                 <div class="palette-grid" id="palette-grid">
@@ -518,13 +518,13 @@
             </div>
             <div class="legend">
                 <div class="legend-item">
-                    <div class="dot" style="background:var(--teal)"></div> Answered
+                    <div class="dot" style="background:var(--teal)"></div> ทำแล้ว
                 </div>
                 <div class="legend-item">
-                    <div class="dot" style="background:#F3F4F6;border:1px solid #ddd"></div> Not Answered
+                    <div class="dot" style="background:#F3F4F6;border:1px solid #ddd"></div> ยังไม่ได้ทำ
                 </div>
                 <div class="legend-item">
-                    <div class="dot" style="background:#FCD34D"></div> Flagged
+                    <div class="dot" style="background:#FCD34D"></div> ปักหมุดไว้
                 </div>
             </div>
         </aside>
@@ -556,7 +556,7 @@
             const examId = urlParams.get('id');
 
             if (!examId) {
-                alert('No exam specified');
+                alert('ไม่พบรหัสข้อสอบ');
                 window.location.href = '/search.html';
                 return;
             }
@@ -595,12 +595,12 @@
                 if (questions.length > 0) {
                     showQuestion(0);
                 } else {
-                    document.getElementById('q-text').textContent = 'No questions in this exam.';
+                    document.getElementById('q-text').textContent = 'ไม่มีคำถามในข้อสอบนี้';
                 }
 
             } catch (error) {
                 console.error('Error loading exam:', error);
-                alert('Error loading exam: ' + error.message);
+                alert('เกิดข้อผิดพลาดในการโหลดข้อสอบ: ' + error.message);
                 window.location.href = '/search.html';
             }
         });
@@ -613,7 +613,7 @@
             const question = questions[index];
 
             // Update UI
-            document.getElementById('q-number').textContent = `Question ${index + 1} of ${questions.length}`;
+            document.getElementById('q-number').textContent = `ข้อที่ ${index + 1} จาก ${questions.length}`;
 
             let questionContent = '';
             if (question.imageUrl) {
@@ -645,7 +645,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 21v-8a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5-5 5h-11z"></path>
                     </svg>
-                    Flagged
+                    ปักหมุดแล้ว
                 `;
             } else {
                 flagBtn.classList.remove('active');
@@ -654,7 +654,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 21v-8a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5-5 5h-11z"></path>
                     </svg>
-                    Flag for Review
+                    ปักหมุดเพื่อตรวจสอบ
                 `;
             }
 
@@ -709,7 +709,7 @@
                 const dVals = decimalPart.padEnd(2, ' ').split('');
 
                 optionsContainer.innerHTML = `
-                    <div style="margin-bottom:8px;font-weight:600;color:var(--muted)">Your Answer:</div>
+                    <div style="margin-bottom:8px;font-weight:600;color:var(--muted)">คำตอบของคุณ:</div>
                     <div class="numeric-input-container" id="grid-container-${question._id}">
                         <!-- Integer Part (4 digits) -->
                         <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="0" value="${iVals[0].trim()}" oninput="handleGridInput('${question._id}', this)">
@@ -723,7 +723,7 @@
                         <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="4" value="${dVals[0].trim()}" oninput="handleGridInput('${question._id}', this)">
                         <input type="text" inputmode="numeric" class="grid-digit" maxlength="1" data-idx="5" value="${dVals[1].trim()}" oninput="handleGridInput('${question._id}', this)">
                     </div>
-                    <div style="margin-top:8px;font-size:12px;color:var(--muted)">Enter your answer in the boxes.</div>
+                    <div style="margin-top:8px;font-size:12px;color:var(--muted)">ใส่คำตอบของคุณลงในช่องด้านบน</div>
                 `;
             } else if (question.options && Array.isArray(question.options)) {
                 optionsContainer.innerHTML = question.options.map(opt => `
@@ -752,7 +752,7 @@
 
             // Update buttons
             document.getElementById('btn-prev').disabled = index === 0;
-            document.getElementById('btn-next').textContent = index === questions.length - 1 ? 'Finish' : 'Next Question';
+            document.getElementById('btn-next').textContent = index === questions.length - 1 ? 'ส่งข้อสอบ' : 'ข้อถัดไป';
 
             // Update palette active state
             renderPalette();
@@ -880,7 +880,7 @@
 
             if (timeRemaining <= 0) {
                 clearInterval(timerInterval);
-                alert('Time is up! Submitting your exam automatically.');
+                alert('หมดเวลาแล้ว! ระบบจะส่งข้อสอบให้คุณโดยอัตโนมัติ');
                 submitExam(true);
             }
         }
@@ -908,8 +908,8 @@
                 const answeredCount = Object.keys(answers).filter(qId => answers[qId] && answers[qId].length > 0).length;
                 const total = questions.length;
                 const confirmMsg = answeredCount < total
-                    ? `You have answered ${answeredCount} of ${total} questions. Are you sure you want to submit?`
-                    : 'Are you sure you want to submit your exam?';
+                    ? `คุณทำข้อสอบไปแล้ว ${answeredCount} จาก ${total} ข้อ คุณแน่ใจหรือไม่ว่าต้องการส่งข้อสอบ?`
+                    : 'คุณแน่ใจหรือไม่ว่าต้องการส่งข้อสอบ?';
 
                 if (!confirm(confirmMsg)) return;
             }
@@ -918,7 +918,7 @@
             const loadingEl = document.getElementById('loading');
             loadingEl.style.display = 'flex';
             const loadingText = document.querySelector('#loading div:last-child');
-            if (loadingText) loadingText.textContent = 'Submitting answers...';
+            if (loadingText) loadingText.textContent = 'กำลังส่งคำตอบ...';
 
             try {
                 // Format answers for API
@@ -942,7 +942,7 @@
                 }
             } catch (error) {
                 console.error('Error submitting exam:', error);
-                alert('Failed to submit exam. Please try again.');
+                alert('ส่งข้อสอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
                 loadingEl.style.display = 'none';
             }
         }

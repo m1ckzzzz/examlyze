@@ -25,7 +25,7 @@ const StreakWidget = {
         const streakClass = streakData.currentStreak > 0 ? 'streak-active' : 'streak-inactive';
 
         container.innerHTML = `
-            <div class="streak-compact ${streakClass}" title="${streakData.currentStreak} day streak">
+            <div class="streak-compact ${streakClass}" title="ทำต่อเนื่อง ${streakData.currentStreak} วัน">
                 <span class="streak-emoji">${fireEmoji}</span>
                 <span class="streak-count">${streakData.currentStreak}</span>
             </div>
@@ -56,7 +56,7 @@ const StreakWidget = {
                     </div>
                     <div>
                         <h2 style="font-size: 48px; font-weight: 800; color: #FF6B00; margin: 0;">${streakData.currentStreak}</h2>
-                        <p style="font-size: 18px; color: #8B4513; margin: 0;">Day Streak</p>
+                        <p style="font-size: 18px; color: #8B4513; margin: 0;">วันต่อเนื่อง</p>
                     </div>
                 </div>
                 
@@ -64,24 +64,24 @@ const StreakWidget = {
                     <div style="background: #FFF; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                         <span style="font-size: 32px;">🏆</span>
                         <div style="font-size: 28px; font-weight: 700; color: #FF6B00; margin-top: 8px;">${streakData.longestStreak}</div>
-                        <div style="font-size: 14px; color: #6B7280;">Longest Streak</div>
+                        <div style="font-size: 14px; color: #6B7280;">สถิติสูงสุด</div>
                     </div>
                     <div style="background: #FFF; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                         <span style="font-size: 32px;">🧊</span>
                         <div style="font-size: 28px; font-weight: 700; color: #FF6B00; margin-top: 8px;">${streakData.streakFreezes}</div>
-                        <div style="font-size: 14px; color: #6B7280;">Streak Freezes</div>
+                        <div style="font-size: 14px; color: #6B7280;">สิทธิ์รักษาสถิติ</div>
                     </div>
                     <div style="background: #FFF; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                         <span style="font-size: 32px;">📅</span>
                         <div style="font-size: 28px; font-weight: 700; color: #FF6B00; margin-top: 8px;">${streakData.daysThisMonth || 0}</div>
-                        <div style="font-size: 14px; color: #6B7280;">Days This Month</div>
+                        <div style="font-size: 14px; color: #6B7280;">จำนวนวันที่เข้าใช้เดือนนี้</div>
                     </div>
                 </div>
 
                 ${nextMilestone ? `
                     <div style="background: #FFF; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                            <span style="font-weight: 600;">Next Milestone: ${nextMilestone} days</span>
+                            <span style="font-weight: 600;">เป้าหมายถัดไป: ${nextMilestone} วัน</span>
                             <span style="font-weight: 600;">${streakData.currentStreak}/${nextMilestone}</span>
                         </div>
                         <div style="background: #E5E7EB; height: 12px; border-radius: 6px; overflow: hidden;">
@@ -95,7 +95,7 @@ const StreakWidget = {
                 </div>
 
                 <a href="/calendar.html" class="btn btn-primary" style="display: inline-block; width: 100%; padding: 12px; background: linear-gradient(90deg, #1E90B8, #147F9C); color: white; text-decoration: none; border-radius: 10px; font-weight: 700;">
-                    📅 View Full Calendar
+                    📅 ดูปฏิทินแบบเต็ม
                 </a>
             </div>
         `;
@@ -132,7 +132,7 @@ const StreakWidget = {
 
             days.push(`
                 <div class="calendar-day ${hasActivity ? 'has-activity' : ''} ${isToday ? 'is-today' : ''}" 
-                     title="${hasActivity ? `${calendarData[dateKey].examCount} exam(s)` : 'No activity'}">
+                     title="${hasActivity ? `${calendarData[dateKey].examCount} ครั้ง` : 'ไม่มีกิจกรรม'}">
                     <div class="day-label">${['S', 'M', 'T', 'W', 'T', 'F', 'S'][date.getDay()]}</div>
                     <div class="day-indicator"></div>
                 </div>
@@ -141,7 +141,7 @@ const StreakWidget = {
 
         return `
             <div class="calendar-week">
-                <h3>Last 7 Days</h3>
+                <h3>ในรอบ 7 วันล่าสุด</h3>
                 <div class="calendar-days">
                     ${days.join('')}
                 </div>
@@ -157,11 +157,11 @@ const StreakWidget = {
             <div class="streak-celebration">
                 <div class="celebration-content">
                     <div class="celebration-emoji">🎉</div>
-                    <h2>${milestone} Day Streak!</h2>
-                    <p>You've earned the <strong>${badgeName}</strong> badge!</p>
-                    <p class="celebration-reward">+1 Streak Freeze 🧊</p>
+                    <h2>ทำต่อเนื่อง ${milestone} วัน!</h2>
+                    <p>คุณได้รับเหรียญตรา <strong>${badgeName}</strong>!</p>
+                    <p class="celebration-reward">+1 สิทธิ์รักษาสถิติ 🧊</p>
                     <button class="btn btn-primary" onclick="this.closest('.streak-celebration-overlay').remove()">
-                        Awesome!
+                        สุดยอด!
                     </button>
                 </div>
             </div>

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sign In — Examlyze</title>
+    <title>เข้าสู่ระบบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <meta name="description" content="Sign in to your Examlyze account." />
+    <meta name="description" content="เข้าสู่ระบบบัญชี Examlyze ของคุณ" />
 
     <style>
         :root {
@@ -273,15 +273,15 @@
                 <img width="160" src="img/blacklogo.png" alt="Examlyze">
             </a>
             <nav>
-                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html" class="nav-link">หน้าหลัก</a>
             </nav>
         </header>
 
         <div class="auth-container">
             <div class="auth-card">
                 <div class="auth-header">
-                    <h1>Welcome back</h1>
-                    <p>Please enter your details to sign in.</p>
+                    <h1>ยินดีต้อนรับกลับมา</h1>
+                    <p>กรุณากรอกข้อมูลของคุณเพื่อเข้าสู่ระบบ</p>
                 </div>
 
                 <!-- Error/Success Messages -->
@@ -294,25 +294,25 @@
 
                 <form id="login-form">
                     <div class="form-group">
-                        <label class="form-label" for="email">Email Address</label>
-                        <input class="form-input" type="email" id="email" name="email" placeholder="name@example.com"
+                        <label class="form-label" for="email">อีเมล</label>
+                        <input class="form-input" type="email" id="email" name="email" placeholder="example@email.com"
                             required>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="password">Password</label>
+                        <label class="form-label" for="password">รหัสผ่าน</label>
                         <input class="form-input" type="password" id="password" name="password" placeholder="••••••••"
                             required>
-                        <a href="#" class="forgot-password">Forgot password?</a>
+                        <a href="#" class="forgot-password">ลืมรหัสผ่าน?</a>
                     </div>
 
-                    <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+                    <button type="submit" class="btn-primary" id="login-btn">เข้าสู่ระบบ</button>
                 </form>
 
 
 
                 <div class="auth-footer">
-                    Don't have an account? <a href="signup.html">Sign up</a>
+                    ยังไม่มีบัญชี? <a href="signup.html">สมัครสมาชิก</a>
                 </div>
             </div>
         </div>
@@ -339,21 +339,21 @@
 
             // Disable button and show loading
             loginBtn.disabled = true;
-            loginBtn.textContent = 'Signing in...';
+            loginBtn.textContent = 'กำลังเข้าสู่ระบบ...';
 
             try {
                 const response = await API.login({ email, password });
 
                 if (response.success) {
-                    showSuccess('Login successful! Redirecting...');
+                    showSuccess('เข้าสู่ระบบสำเร็จ! กำลังเปลี่ยนหน้า...');
                     setTimeout(() => {
                         window.location.href = '/index.html';
                     }, 1000);
                 }
             } catch (error) {
-                showError(error.message || 'Login failed. Please check your credentials.');
+                showError(error.message || 'การเข้าสู่ระบบล้มเหลว กรุณาตรวจสอบข้อมูลของคุณ');
                 loginBtn.disabled = false;
-                loginBtn.textContent = 'Sign In';
+                loginBtn.textContent = 'เข้าสู่ระบบ';
             }
         });
     </script>

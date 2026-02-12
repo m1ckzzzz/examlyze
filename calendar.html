@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Practice Calendar — Examlyze</title>
+    <title>ปฏิทินการฝึกฝน — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
@@ -421,19 +421,19 @@
         </a>
 
         <nav class="desktop">
-            <a href="/index.html">Home</a>
-            <a href="/search.html">Search</a>
-            <a href="/profile.html">Profile</a>
+            <a href="/index.html">หน้าหลัก</a>
+            <a href="/search.html">ค้นหา</a>
+            <a href="/profile.html">โปรไฟล์</a>
         </nav>
 
         <div class="user-menu hidden" id="user-menu">
             <a href="/history.html" class="brand">
-                <img width="30" src="img/history.png" alt="History">
+                <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
             </a>
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
@@ -443,9 +443,9 @@
         <div class="page-header">
             <h1>
                 <span class="fire-icon" id="header-fire">🔥</span>
-                <span>Practice Calendar</span>
+                <span>ปฏิทินการฝึกฝน</span>
             </h1>
-            <p>Track your daily learning journey</p>
+            <p>ติดตามเส้นทางการเรียนรู้ของคุณในแต่ละวัน</p>
         </div>
 
         <!-- Stats Row -->
@@ -453,33 +453,33 @@
             <div class="stat-card">
                 <div class="stat-icon">🔥</div>
                 <div class="stat-value" id="current-streak">0</div>
-                <div class="stat-label">Current Streak</div>
+                <div class="stat-label">วันต่อเนื่องปัจจุบัน</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">🏆</div>
                 <div class="stat-value" id="longest-streak">0</div>
-                <div class="stat-label">Longest Streak</div>
+                <div class="stat-label">สถิติสูงสุด</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">📅</div>
                 <div class="stat-value" id="total-days">0</div>
-                <div class="stat-label">Total Practice Days</div>
+                <div class="stat-label">รวมวันที่ฝึกฝน</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">📊</div>
                 <div class="stat-value" id="month-days">0</div>
-                <div class="stat-label">Days This Month</div>
+                <div class="stat-label">จำนวนวันที่เข้าใช้เดือนนี้</div>
             </div>
         </div>
 
         <!-- Calendar Section -->
         <div class="calendar-section">
             <div class="calendar-header">
-                <h2>📆 Monthly View</h2>
+                <h2>📆 มุมมองรายเดือน</h2>
                 <div class="calendar-nav">
-                    <button class="nav-btn" onclick="changeMonth(-1)">← Previous</button>
-                    <div class="current-month" id="current-month">Loading...</div>
-                    <button class="nav-btn" onclick="changeMonth(1)">Next →</button>
+                    <button class="nav-btn" onclick="changeMonth(-1)">← เดือนก่อนหน้า</button>
+                    <div class="current-month" id="current-month">กำลังโหลด...</div>
+                    <button class="nav-btn" onclick="changeMonth(1)">เดือนถัดไป →</button>
                 </div>
             </div>
 
@@ -490,15 +490,15 @@
             <div class="calendar-legend">
                 <div class="legend-item">
                     <div class="legend-box no-activity"></div>
-                    <span>No Activity</span>
+                    <span>ไม่มีกิจกรรม</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-box has-activity"></div>
-                    <span>Practice Day</span>
+                    <span>วันที่เข้าฝึกฝน</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-box today"></div>
-                    <span>Today</span>
+                    <span>วันนี้</span>
                 </div>
             </div>
         </div>
@@ -521,7 +521,7 @@
 
         // Function to logout
         function logout() {
-            if (confirm('Are you sure you want to logout?')) {
+            if (confirm('คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?')) {
                 API.logout();
             }
         }
@@ -567,15 +567,15 @@
             const month = currentDate.getMonth();
 
             // Update month display
-            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
-                'July', 'August', 'September', 'October', 'November', 'December'];
-            document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+            const monthNames = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+            document.getElementById('current-month').textContent = `${monthNames[month]} ${year + 543}`;
 
             const grid = document.getElementById('calendar-grid');
             grid.innerHTML = '';
 
             // Add day headers
-            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const dayHeaders = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
             dayHeaders.forEach(day => {
                 const header = document.createElement('div');
                 header.className = 'calendar-day-header';
@@ -639,7 +639,7 @@
             if (dayData) {
                 const dayCount = document.createElement('div');
                 dayCount.className = 'day-count';
-                dayCount.textContent = `${dayData.examCount} exam${dayData.examCount > 1 ? 's' : ''}`;
+                dayCount.textContent = `ทำข้อสอบ ${dayData.examCount} ครั้ง`;
                 dayEl.appendChild(dayCount);
 
                 // Add tooltip
@@ -656,8 +656,8 @@
         function showTooltip(e, dayData) {
             const tooltip = document.getElementById('tooltip');
             tooltip.innerHTML = `
-                <strong>${dayData.examCount} Exam${dayData.examCount > 1 ? 's' : ''} Completed</strong><br>
-                Average Score: ${dayData.averageScore}%
+                <strong>ทำข้อสอบทั้งหมด ${dayData.examCount} ครั้ง</strong><br>
+                คะแนนเฉลี่ย: ${dayData.averageScore}%
             `;
             tooltip.classList.add('show');
 

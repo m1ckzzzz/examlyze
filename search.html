@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Search Exams — Examlyze</title>
+    <title>ค้นหาข้อสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -314,25 +314,25 @@
         </a>
 
         <nav class="desktop">
-            <a href="/index.html">Home</a>
-            <a href="search.html" style="color:var(--teal)">Search</a>
-            <a href="create-exam.html">Create Exam</a>
+            <a href="/index.html">หน้าหลัก</a>
+            <a href="search.html" style="color:var(--teal)">ค้นหา</a>
+            <a href="create-exam.html">สร้างข้อสอบ</a>
         </nav>
         <!-- Auth Buttons (shown when NOT logged in) -->
         <div class="cta" id="auth-buttons">
-            <a class="btn btn-ghost" href="/login.html">Sign in</a>
-            <a class="btn btn-primary" href="/signup.html">Sign up</a>
+            <a class="btn btn-ghost" href="/login.html">เข้าสู่ระบบ</a>
+            <a class="btn btn-primary" href="/signup.html">สมัครสมาชิก</a>
         </div>
 
         <!-- User Menu (shown when logged in) -->
         <div class="user-menu hidden" id="user-menu">
             <a href="/history.html" class="brand">
-                <img width="30" src="img/history.png" alt="History">
+                <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
             </a>
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
@@ -340,10 +340,10 @@
     <div class="wrap">
         <!-- Search Header -->
         <div class="search-header">
-            <h1>Find your perfect practice exam</h1>
+            <h1>ค้นหาข้อสอบที่เหมาะกับคุณ</h1>
             <div class="main-search-bar">
-                <input type="text" placeholder="Search by subject, exam name, or keyword..." id="search-input">
-                <button class="btn btn-primary" onclick="searchExams()">Search</button>
+                <input type="text" placeholder="ค้นหาตามรายวิชา, ชื่อข้อสอบ หรือคีย์เวิร์ด..." id="search-input">
+                <button class="btn btn-primary" onclick="searchExams()">ค้นหา</button>
             </div>
         </div>
 
@@ -352,32 +352,33 @@
             <!-- Sidebar Filters -->
             <aside class="filters">
                 <div class="filter-group">
-                    <div class="filter-title">Subject</div>
-                    <label class="filter-option"><input type="checkbox" value="Mathematics 1"> Mathematics 1</label>
-                    <label class="filter-option"><input type="checkbox" value="Mathematics 2"> Mathematics 2</label>
-                    <label class="filter-option"><input type="checkbox" value="Physics"> Physics</label>
-                    <label class="filter-option"><input type="checkbox" value="Chemistry"> Chemistry</label>
-                    <label class="filter-option"><input type="checkbox" value="Biology"> Biology</label>
-                    <label class="filter-option"><input type="checkbox" value="General Science"> General Science</label>
-                    <label class="filter-option"><input type="checkbox" value="English"> English</label>
-                    <label class="filter-option"><input type="checkbox" value="Thai Language"> Thai Language</label>
-                    <label class="filter-option"><input type="checkbox" value="Social Studies"> Social Studies</label>
+                    <div class="filter-title">รายวิชา</div>
+                    <label class="filter-option"><input type="checkbox" value="Mathematics 1"> คณิตศาสตร์ 1</label>
+                    <label class="filter-option"><input type="checkbox" value="Mathematics 2"> คณิตศาสตร์ 2</label>
+                    <label class="filter-option"><input type="checkbox" value="Physics"> ฟิสิกส์</label>
+                    <label class="filter-option"><input type="checkbox" value="Chemistry"> เคมี</label>
+                    <label class="filter-option"><input type="checkbox" value="Biology"> ชีววิทยา</label>
+                    <label class="filter-option"><input type="checkbox" value="General Science">
+                        วิทยาศาสตร์ทั่วไป</label>
+                    <label class="filter-option"><input type="checkbox" value="English"> ภาษาอังกฤษ</label>
+                    <label class="filter-option"><input type="checkbox" value="Thai Language"> ภาษาไทย</label>
+                    <label class="filter-option"><input type="checkbox" value="Social Studies"> สังคมศึกษา</label>
                     <label class="filter-option"><input type="checkbox" value="TGAT"> TGAT</label>
                     <label class="filter-option"><input type="checkbox" value="TPAT"> TPAT</label>
                 </div>
 
                 <div class="filter-group">
-                    <div class="filter-title">Type</div>
-                    <label class="filter-option"><input type="checkbox" value="Real Exam (Past Papers)"> Real Exam (Past
-                        Papers)</label>
-                    <label class="filter-option"><input type="checkbox" value="Practice Set"> Practice Set</label>
-                    <label class="filter-option"><input type="checkbox" value="Quiz"> Quiz</label>
+                    <div class="filter-title">ประเภท</div>
+                    <label class="filter-option"><input type="checkbox" value="Real Exam (Past Papers)"> ข้อสอบจริง
+                        (ย้อนหลัง)</label>
+                    <label class="filter-option"><input type="checkbox" value="Practice Set"> ชุดฝึกซ้อม</label>
+                    <label class="filter-option"><input type="checkbox" value="Quiz"> ควิซ</label>
                 </div>
             </aside>
 
             <!-- Results Grid -->
             <div class="results-grid" id="results-grid">
-                <p style="text-align: center; color: var(--muted); grid-column: 1/-1;">Loading exams...</p>
+                <p style="text-align: center; color: var(--muted); grid-column: 1/-1;">กำลังโหลดข้อสอบ...</p>
             </div>
         </div>
 
@@ -418,7 +419,7 @@
                 const resultsGrid = document.getElementById('results-grid');
 
                 if (exams.length === 0) {
-                    resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">No exams found.</p>';
+                    resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">ไม่พบข้อสอบ</p>';
                     return;
                 }
 
@@ -427,9 +428,9 @@
                         <span class="badge badge-${exam.subject.toLowerCase() === 'mathematics' ? 'math' : exam.subject.toLowerCase() === 'english' ? 'eng' : 'sci'}">${exam.subject}</span>
                         <h3 class="exam-title">${exam.title}</h3>
                         <div class="exam-meta">
-                            ${exam.totalQuestions} questions • ${exam.duration ? exam.duration + ' min' : 'Untimed'}
+                            ${exam.totalQuestions} ข้อ • ${exam.duration ? exam.duration + ' นาที' : 'ไม่จำกัดเวลา'}
                             <br>
-                            <span style="font-size: 12px; color: var(--teal);">By ${exam.createdBy?.fullName || 'Unknown'}</span>
+                            <span style="font-size: 12px; color: var(--teal);">โดย ${exam.createdBy?.fullName || 'ไม่ระบุ'}</span>
                         </div>
                         <div class="exam-footer">
                             <span class="rating">★ ${exam.rating || 'N/A'}</span>
@@ -439,7 +440,7 @@
                 `).join('');
             } catch (error) {
                 console.error('Error loading exams:', error);
-                document.getElementById('results-grid').innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">Failed to load exams. Please try again.</p>';
+                resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">โหลดข้อสอบล้มเหลว กรุณาลองใหม่อีกครั้ง</p>';
             }
         }
 
@@ -466,7 +467,7 @@
                 const resultsGrid = document.getElementById('results-grid');
 
                 if (exams.length === 0) {
-                    resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">No exams found matching your search.</p>';
+                    resultsGrid.innerHTML = '<p style="text-align: center; color: var(--muted); grid-column: 1/-1;">ไม่พบข้อสอบที่ตรงกับการค้นหาของคุณ</p>';
                     return;
                 }
 
@@ -475,9 +476,9 @@
                         <span class="badge badge-${exam.subject.toLowerCase() === 'mathematics' ? 'math' : exam.subject.toLowerCase() === 'english' ? 'eng' : 'sci'}">${exam.subject}</span>
                         <h3 class="exam-title">${exam.title}</h3>
                         <div class="exam-meta">
-                            ${exam.totalQuestions} questions • ${exam.duration ? exam.duration + ' min' : 'Untimed'}
+                            ${exam.totalQuestions} ข้อ • ${exam.duration ? exam.duration + ' นาที' : 'ไม่จำกัดเวลา'}
                             <br>
-                            <span style="font-size: 12px; color: var(--teal);">By ${exam.createdBy?.fullName || 'Unknown'}</span>
+                            <span style="font-size: 12px; color: var(--teal);">โดย ${exam.createdBy?.fullName || 'ไม่ระบุ'}</span>
                         </div>
                         <div class="exam-footer">
                             <span class="rating">★ ${exam.rating || 'N/A'}</span>

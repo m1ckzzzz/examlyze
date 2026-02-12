@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Exam Results — Examlyze</title>
+    <title>ผลสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -318,7 +318,7 @@
         </a>
 
         <div class="user-menu" id="user-menu">
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
         </div>
@@ -327,30 +327,30 @@
     <!-- Main Content -->
     <div class="wrap">
         <div class="result-header">
-            <h1 id="exam-title">Loading Results...</h1>
-            <p id="exam-date">Completed on ...</p>
+            <h1 id="exam-title">กำลังโหลดผลสอบ...</h1>
+            <p id="exam-date">เสร็จสิ้นเมื่อ ...</p>
         </div>
 
         <div class="score-card">
             <div class="score-circle" id="score-circle">
                 <div class="score-value">
                     <span id="percentage">0</span>%
-                    <div class="score-label">Score</div>
+                    <div class="score-label">คะแนน</div>
                 </div>
             </div>
 
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-value" id="score-fraction">0/0</div>
-                    <div class="stat-label">Correct Answers</div>
+                    <div class="stat-label">คำตอบที่ถูกต้อง</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-value" id="time-spent">0m 0s</div>
-                    <div class="stat-label">Time Spent</div>
+                    <div class="stat-value" id="time-spent">0น 0ว</div>
+                    <div class="stat-label">เวลาที่ใช้</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value" id="points-earned" style="color: var(--warning)">+0</div>
-                    <div class="stat-label">Points Earned</div>
+                    <div class="stat-label">คะแนนที่ได้รับ</div>
                 </div>
             </div>
         </div>
@@ -358,30 +358,30 @@
         <div class="analysis-section">
             <div class="card">
                 <div class="card-title">
-                    <span style="color: var(--success)">●</span> Strengths
+                    <span style="color: var(--success)">●</span> จุดแข็ง
                 </div>
                 <div id="strengths-list">
                     <!-- Injected via JS -->
-                    <p style="color: var(--muted); text-align: center;">No specific strengths identified yet.</p>
+                    <p style="color: var(--muted); text-align: center;">ยังไม่พบจุดแข็งที่ระบุได้</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-title">
-                    <span style="color: var(--danger)">●</span> Areas for Improvement
+                    <span style="color: var(--danger)">●</span> สิ่งที่ควรพัฒนา
                 </div>
                 <div id="weaknesses-list">
                     <!-- Injected via JS -->
-                    <p style="color: var(--muted); text-align: center;">No specific weaknesses identified yet.</p>
+                    <p style="color: var(--muted); text-align: center;">ยังไม่พบสิ่งที่ควรพัฒนา</p>
                 </div>
             </div>
         </div>
 
         <div class="actions">
-            <a href="/search.html" class="btn btn-ghost">Find More Exams</a>
-            <button class="btn btn-primary" onclick="reviewAnswers()">Review Answers</button>
-            <button class="btn btn-ghost" onclick="redoExam()">Redo Exam</button>
-            <a href="/profile.html" class="btn btn-ghost">Dashboard</a>
+            <a href="/search.html" class="btn btn-ghost">ค้นหาข้อสอบเพิ่มเติม</a>
+            <button class="btn btn-primary" onclick="reviewAnswers()">ดูเฉลย</button>
+            <button class="btn btn-ghost" onclick="redoExam()">ทำอีกครั้ง</button>
+            <a href="/profile.html" class="btn btn-ghost">หน้าหลัก</a>
         </div>
     </div>
 
@@ -396,7 +396,7 @@
             const attemptId = urlParams.get('id');
 
             if (!attemptId) {
-                alert('No result ID specified');
+                alert('ไม่พบรหัสผลสอบ');
                 window.location.href = '/profile.html';
                 return;
             }
@@ -412,9 +412,10 @@
                 const exam = progress.examId;
 
                 // Update Header
-                document.title = `${exam.title} Results — Examlyze`;
+                document.title = `ผลสอบ ${exam.title} — Examlyze`;
                 document.getElementById('exam-title').textContent = exam.title;
-                document.getElementById('exam-date').textContent = `Completed on ${new Date(progress.completedAt).toLocaleDateString()} at ${new Date(progress.completedAt).toLocaleTimeString()}`;
+                const completedDate = new Date(progress.completedAt);
+                document.getElementById('exam-date').textContent = `เสร็จสิ้นเมื่อ ${completedDate.toLocaleDateString('th-TH')} เวลา ${completedDate.toLocaleTimeString('th-TH')}`;
 
                 // Update Score
                 const percentage = Math.round(progress.percentage);
@@ -425,7 +426,7 @@
                 // Update Timer
                 const minutes = Math.floor(progress.timeSpent / 60);
                 const seconds = progress.timeSpent % 60;
-                document.getElementById('time-spent').textContent = `${minutes}m ${seconds}s`;
+                document.getElementById('time-spent').textContent = `${minutes}น ${seconds}ว`;
 
                 // Update Circle Chart
                 const circle = document.getElementById('score-circle');
@@ -477,7 +478,7 @@
 
             } catch (error) {
                 console.error('Error loading results:', error);
-                alert('Error loading results: ' + error.message);
+                alert('เกิดข้อผิดพลาดในการโหลดผลสอบ: ' + error.message);
                 window.location.href = '/profile.html';
             }
         });
@@ -499,11 +500,11 @@
                         const examId = typeof response.progress.examId === 'object' ? response.progress.examId._id : response.progress.examId;
                         window.location.href = `/exam.html?id=${examId}`;
                     } else {
-                        alert('Could not find exam ID to redo.');
+                        alert('ไม่พบรหัสข้อสอบเพื่อทำใหม่อีกครั้ง');
                     }
                 }).catch(err => {
                     console.error(err);
-                    alert('Error preparing redo: ' + err.message);
+                    alert('เกิดข้อผิดพลาดในการเตรียมการทำอีกครั้ง: ' + err.message);
                 });
             }
         }

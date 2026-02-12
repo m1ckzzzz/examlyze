@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Exam History — Examlyze</title>
+    <title>ประวัติการทำข้อสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -233,33 +233,33 @@
         </a>
 
         <nav class="desktop">
-            <a href="/index.html">Home</a>
-            <a href="/search.html">Search</a>
-            <a href="/create-exam.html">Create Exam</a>
+            <a href="/index.html">หน้าหลัก</a>
+            <a href="/search.html">ค้นหา</a>
+            <a href="/create-exam.html">สร้างข้อสอบ</a>
         </nav>
 
         <!-- User Menu -->
         <div class="user-menu hidden" id="user-menu">
             <a href="/history.html" class="brand">
-                <img width="30" src="img/history.png" alt="History">
+                <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
             </a>
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
     <!-- Main Content -->
     <div class="wrap">
         <div class="page-header">
-            <h1>📊 Exam History</h1>
-            <p>View all your completed exams and track your progress</p>
+            <h1>📊 ประวัติการทำข้อสอบ</h1>
+            <p>ดูประวัติการทำข้อสอบทั้งหมดของคุณและติดตามความก้าวหน้า</p>
         </div>
 
         <div class="section">
             <div id="history-container">
-                <div class="loading">Loading your exam history...</div>
+                <div class="loading">กำลังโหลดประวัติการทำข้อสอบของคุณ...</div>
             </div>
         </div>
     </div>
@@ -274,7 +274,7 @@
         }
 
         function logout() {
-            if (confirm('Are you sure you want to logout?')) {
+            if (confirm('คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?')) {
                 API.logout();
             }
         }
@@ -294,9 +294,9 @@
                 if (!analytics.recentProgress || analytics.recentProgress.length === 0) {
                     container.innerHTML = `
                         <div class="empty-state">
-                            <h3>No exam history yet</h3>
-                            <p>Start taking exams to see your progress here!</p>
-                            <button class="btn btn-primary" onclick="window.location.href='/search.html'" style="margin-top: 20px;">Browse Exams</button>
+                            <h3>ยังไม่มีประวัติการทำข้อสอบ</h3>
+                            <p>เริ่มทำข้อสอบเพื่อดูความก้าวหน้าของคุณที่นี่!</p>
+                            <button class="btn btn-primary" onclick="window.location.href='/search.html'" style="margin-top: 20px;">ลองหาข้อสอบ</button>
                         </div>
                     `;
                     return;
@@ -306,13 +306,13 @@
                     <div class="progress-item" onclick="window.location.href='/exam-info.html?id=${progress.examId._id}'" style="cursor: pointer;">
                         <div class="progress-info">
                             <h3>${progress.examId.title}</h3>
-                            <p>${new Date(progress.completedAt).toLocaleDateString('en-US', {
+                            <p>${new Date(progress.completedAt).toLocaleDateString('th-TH', {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
                     hour: '2-digit',
                     minute: '2-digit'
-                })} • ${progress.timeSpent ? Math.floor(progress.timeSpent / 60) + ' min' : 'N/A'}</p>
+                })} • ${progress.timeSpent ? Math.floor(progress.timeSpent / 60) + ' นาที' : 'N/A'}</p>
                         </div>
                         <div class="progress-score">${progress.percentage.toFixed(0)}%</div>
                     </div>
@@ -324,8 +324,8 @@
                 console.error('Error loading history:', error);
                 document.getElementById('history-container').innerHTML = `
                     <div class="empty-state">
-                        <h3>Failed to load exam history</h3>
-                        <p>Please try again later</p>
+                        <h3>โหลดประวัติการทำข้อสอบล้มเหลว</h3>
+                        <p>กรุณาลองใหม่อีกครั้งภายหลัง</p>
                     </div>
                 `;
             }

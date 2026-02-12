@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Review Exam — Examlyze</title>
+    <title>ดูเฉลย — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -466,7 +466,7 @@
     <!-- Loading Overlay -->
     <div id="loading" class="loading-overlay">
         <div class="spinner"></div>
-        <div style="font-weight:600;color:var(--text)">Loading Review...</div>
+        <div style="font-weight:600;color:var(--text)">กำลังโหลดข้อมูลการดูเฉลย...</div>
     </div>
 
     <!-- Header -->
@@ -474,11 +474,11 @@
         <div class="brand">
             <img width="140" src="img/blacklogo.png" alt="Examlyze">
             <span style="height:24px;width:1px;background:var(--border);margin:0 8px"></span>
-            <span id="exam-title" style="font-weight:600;font-size:14px;color:var(--text)">Loading...</span>
+            <span id="exam-title" style="font-weight:600;font-size:14px;color:var(--text)">กำลังโหลด...</span>
         </div>
 
         <div class="actions">
-            <button class="btn btn-primary" onclick="goBack()">Back to Results</button>
+            <button class="btn btn-primary" onclick="goBack()">กลับไปหน้าผลสอบ</button>
         </div>
     </header>
 
@@ -488,12 +488,12 @@
         <main class="question-area">
             <div class="question-container">
                 <div class="q-header">
-                    <div class="q-number" id="q-number">Question 1 of 10</div>
-                    <div class="q-status" id="q-status">Correct</div>
+                    <div class="q-number" id="q-number">ข้อที่ 1 จาก 10</div>
+                    <div class="q-status" id="q-status">ถูกต้อง</div>
                 </div>
 
                 <div class="question-text" id="q-text">
-                    Loading question...
+                    กำลังโหลดโจทย์...
                 </div>
 
                 <div class="options" id="q-options">
@@ -501,13 +501,13 @@
                 </div>
 
                 <div class="explanation" id="q-explanation" style="display:none">
-                    <h4>Explanation</h4>
+                    <h4>คำอธิบาย</h4>
                     <p id="explanation-text"></p>
                 </div>
 
                 <div class="nav-buttons">
-                    <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">Previous</button>
-                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next Question</button>
+                    <button class="btn btn-ghost" id="btn-prev" onclick="prevQuestion()">ข้อก่อนหน้า</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">ข้อถัดไป</button>
                 </div>
             </div>
         </main>
@@ -515,7 +515,7 @@
         <!-- Sidebar Palette -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                Question Palette
+                รายการข้อสอบ
             </div>
             <div class="palette">
                 <div class="palette-grid" id="palette-grid">
@@ -524,13 +524,13 @@
             </div>
             <div class="legend">
                 <div class="legend-item">
-                    <div class="dot" style="background:var(--success)"></div> Correct
+                    <div class="dot" style="background:var(--success)"></div> ถูกต้อง
                 </div>
                 <div class="legend-item">
-                    <div class="dot" style="background:var(--danger)"></div> Incorrect
+                    <div class="dot" style="background:var(--danger)"></div> ไม่ถูกต้อง
                 </div>
                 <div class="legend-item">
-                    <div class="dot" style="background:#F3F4F6;border:1px solid #ddd"></div> Not Answered
+                    <div class="dot" style="background:#F3F4F6;border:1px solid #ddd"></div> ยังไม่ได้ทำ
                 </div>
             </div>
         </aside>
@@ -555,7 +555,7 @@
             attemptId = urlParams.get('id');
 
             if (!attemptId) {
-                alert('No result ID specified');
+                alert('ไม่พบรหัสผลสอบ');
                 window.location.href = '/profile.html';
                 return;
             }
@@ -573,8 +573,8 @@
                 answers = progress.answers || [];
 
                 // Setup UI
-                document.title = `Review: ${exam.title} — Examlyze`;
-                document.getElementById('exam-title').textContent = `Review: ${exam.title}`;
+                document.title = `ดูเฉลย: ${exam.title} — Examlyze`;
+                document.getElementById('exam-title').textContent = `ดูเฉลย: ${exam.title}`;
                 document.getElementById('loading').style.display = 'none';
                 document.getElementById('exam-content').style.display = 'grid';
 
@@ -585,12 +585,12 @@
                 if (answers.length > 0) {
                     showQuestion(0);
                 } else {
-                    document.getElementById('q-text').textContent = 'No questions found in this attempt.';
+                    document.getElementById('q-text').textContent = 'ไม่พบข้อมูลคำถามในครั้งนี้';
                 }
 
             } catch (error) {
                 console.error('Error loading review:', error);
-                alert('Error loading review: ' + error.message);
+                alert('เกิดข้อผิดพลาดในการโหลดข้อมูลการดูเฉลย: ' + error.message);
                 window.location.href = '/profile.html';
             }
         });
@@ -604,15 +604,15 @@
             const question = answerData.questionId; // Populated question object
 
             // Update UI
-            document.getElementById('q-number').textContent = `Question ${index + 1} of ${answers.length}`;
+            document.getElementById('q-number').textContent = `ข้อที่ ${index + 1} จาก ${answers.length}`;
 
             // Status Badge
             const statusEl = document.getElementById('q-status');
             if (answerData.isCorrect) {
-                statusEl.textContent = 'Correct';
+                statusEl.textContent = 'ถูกต้อง';
                 statusEl.className = 'q-status correct';
             } else {
-                statusEl.textContent = 'Incorrect';
+                statusEl.textContent = 'ไม่ถูกต้อง';
                 statusEl.className = 'q-status incorrect';
             }
 
@@ -621,7 +621,7 @@
             if (question && question.imageUrl) {
                 questionContent += `<img src="${question.imageUrl}" style="width: calc(100% + 80px); margin: 0 -40px 24px -40px; display: block; max-height: none;">`;
             }
-            questionContent += question ? question.questionText : 'Question data not available';
+            questionContent += question ? question.questionText : 'ไม่พบข้อมูลโจทย์';
 
             document.getElementById('q-text').innerHTML = questionContent;
 
@@ -679,7 +679,7 @@
 
                 let html = `
                     <div style="margin-bottom: 24px;">
-                        <div style="font-weight:600;margin-bottom:8px;color:var(--muted)">Your Answer:</div>
+                        <div style="font-weight:600;margin-bottom:8px;color:var(--muted)">คำตอบของคุณ:</div>
                         ${renderGrid(userVal, isCorrect ? 'correct' : 'incorrect')}
                     </div>
                 `;
@@ -687,7 +687,7 @@
                 if (!isCorrect) {
                     html += `
                         <div>
-                            <div style="font-weight:600;margin-bottom:8px;color:var(--muted)">Correct Answer:</div>
+                            <div style="font-weight:600;margin-bottom:8px;color:var(--muted)">คำตอบที่ถูกต้อง:</div>
                             ${renderGrid(correctVal, 'correct')}
                         </div>
                     `;
@@ -721,7 +721,7 @@
                         <div class="${classes}">
                             <div class="option-marker">${opt.label}</div>
                             <div>${opt.text}</div>
-                            ${isCorrect ? '<span style="margin-left:auto;color:var(--success);font-size:12px;font-weight:700;">CORRECT</span>' : ''}
+                            ${isCorrect ? '<span style="margin-left:auto;color:var(--success);font-size:12px;font-weight:700;">ถูกต้อง</span>' : ''}
                         </div>
                     `;
                 }).join('');

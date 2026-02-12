@@ -1,10 +1,10 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>My Profile — Examlyze</title>
+    <title>โปรไฟล์ส่วนตัว — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -317,18 +317,18 @@
         </a>
 
         <nav class="desktop">
-            <a href="/index.html">Home</a>
-            <a href="/search.html">Search</a>
+            <a href="/index.html">หน้าหลัก</a>
+            <a href="/search.html">ค้นหา</a>
         </nav>
 
         <div class="user-menu hidden" id="user-menu">
             <a href="/history.html" class="brand">
-                <img width="30" src="img/history.png" alt="History">
+                <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
             </a>
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
@@ -341,8 +341,8 @@
                     <span id="avatar-initials">U</span>
                 </div>
                 <div class="profile-details">
-                    <h1 id="user-name">Loading...</h1>
-                    <span class="level-badge" id="user-level">Level 1</span>
+                    <h1 id="user-name">กำลังโหลด...</h1>
+                    <span class="level-badge" id="user-level">เลเวล 1</span>
                 </div>
             </div>
         </div>
@@ -351,44 +351,44 @@
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-value" id="stat-points">0</div>
-                <div class="stat-label">Total Points</div>
+                <div class="stat-label">คะแนนรวม</div>
             </div>
             <div class="stat-card">
                 <div class="stat-value" id="stat-exams">0</div>
-                <div class="stat-label">Exams Completed</div>
+                <div class="stat-label">ทำข้อสอบแล้ว</div>
             </div>
             <div class="stat-card">
                 <div class="stat-value" id="stat-average">0%</div>
-                <div class="stat-label">Average Score</div>
+                <div class="stat-label">คะแนนเฉลี่ย</div>
             </div>
             <div class="stat-card">
                 <div class="stat-value" id="stat-badges">0</div>
-                <div class="stat-label">Badges Earned</div>
+                <div class="stat-label">เหรียญตราที่ได้รับ</div>
             </div>
         </div>
 
         <!-- Streak Section -->
         <div class="section">
-            <h2>🔥 My Streak</h2>
+            <h2>🔥 สถิติความต่อเนื่อง</h2>
             <div id="streak-display"
                 style="background: linear-gradient(135deg, #FFF5E6, #FFE8CC); border-radius: 16px; padding: 30px; border: 3px solid #FF9500;">
-                <p style="text-align: center; color: #8B4513;">Loading streak data...</p>
+                <p style="text-align: center; color: #8B4513;">กำลังโหลดข้อมูลสถิติ...</p>
             </div>
         </div>
 
         <!-- Badges Section -->
         <div class="section">
-            <h2>🏆 My Badges</h2>
+            <h2>🏆 เหรียญตราของฉัน</h2>
             <div class="badges-grid" id="badges-container">
-                <div class="no-badges">No badges earned yet. Complete exams to unlock achievements!</div>
+                <div class="no-badges">ยังไม่ได้รับเหรียญตรา เริ่มทำข้อสอบเพื่อปลดล็อกรางวัล!</div>
             </div>
         </div>
 
         <!-- Recent Progress -->
         <div class="section">
-            <h2>📊 Recent Exam History</h2>
+            <h2>📊 ประวัติการทำข้อสอบล่าสุด</h2>
             <div class="progress-list" id="progress-container">
-                <p style="text-align: center; color: var(--muted);">No exams completed yet.</p>
+                <p style="text-align: center; color: var(--muted);">ยังไม่มีประวัติการทำข้อสอบ</p>
             </div>
         </div>
     </div>
@@ -416,7 +416,7 @@
 
         // Function to logout
         function logout() {
-            if (confirm('Are you sure you want to logout?')) {
+            if (confirm('คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?')) {
                 API.logout();
             }
         }
@@ -431,7 +431,7 @@
                 // Update profile header
                 const initials = getInitials(user.fullName);
                 document.getElementById('user-name').textContent = user.fullName;
-                document.getElementById('user-level').textContent = `Level ${user.gamification.level}`;
+                document.getElementById('user-level').textContent = `เลเวล ${user.gamification.level}`;
                 document.getElementById('avatar-initials').textContent = initials;
                 document.getElementById('nav-initials').textContent = initials;
 
@@ -465,14 +465,14 @@
                             <div class="progress-item" onclick="window.location.href='/exam-info.html?id=${progress.examId._id}'" style="cursor: pointer;">
                                 <div class="progress-info">
                                     <h3>${progress.examId.title}</h3>
-                                    <p>${new Date(progress.completedAt).toLocaleDateString()} • ${progress.timeSpent ? Math.floor(progress.timeSpent / 60) + ' min' : 'N/A'}</p>
+                                    <p>${new Date(progress.completedAt).toLocaleDateString('th-TH')} • ${progress.timeSpent ? Math.floor(progress.timeSpent / 60) + ' นาที' : 'N/A'}</p>
                                 </div>
                                 <div class="progress-score">${progress.percentage.toFixed(0)}%</div>
                              </div>
                       `).join('');
 
                         const seeMoreButton = analytics.recentProgress.length > 3
-                            ? '<button class="btn btn-primary" onclick="window.location.href=\'/history.html\'" style="width: 100%; margin-top: 16px;">See More</button>'
+                            ? '<button class="btn btn-primary" onclick="window.location.href=\'/history.html\'" style="width: 100%; margin-top: 16px;">ดูทั้งหมด</button>'
                             : '';
 
                         document.getElementById('progress-container').innerHTML = progressHtml + seeMoreButton;
@@ -500,14 +500,14 @@
                     console.error('Error loading streak data:', streakError);
                     document.getElementById('streak-display').innerHTML = `
                         <p style="text-align: center; color: #DC2626;">
-                            Error loading streak data. Check console for details.
+                            โหลดข้อมูลสถิติผิดพลาด กรุณาลองใหม่อีกครั้ง
                         </p>
                     `;
                 }
 
             } catch (error) {
                 console.error('Error loading profile:', error);
-                showError('Failed to load profile data');
+                showError('โหลดข้อมูลโปรไฟล์ล้มเหลว');
             }
         }
 

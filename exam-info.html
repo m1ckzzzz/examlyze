@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Exam Info — Examlyze</title>
+    <title>รายละเอียดข้อสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -320,7 +320,7 @@
     <!-- Loading Overlay -->
     <div id="loading" class="loading-overlay">
         <div class="spinner"></div>
-        <div style="font-weight:600;color:var(--text)">Loading Exam Details...</div>
+        <div style="font-weight:600;color:var(--text)">กำลังโหลดรายละเอียดข้อสอบ...</div>
     </div>
 
     <!-- Header -->
@@ -330,16 +330,16 @@
         </a>
 
         <nav class="desktop">
-            <a href="search.html">Search</a>
-            <a href="create-exam.html">Create Exam</a>
+            <a href="search.html">ค้นหา</a>
+            <a href="create-exam.html">สร้างข้อสอบ</a>
         </nav>
 
         <!-- User Menu (shown when logged in) -->
         <div class="user-menu hidden" id="user-menu">
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
@@ -348,51 +348,51 @@
         <div class="info-card" id="info-card" style="display:none">
             <div class="exam-header">
                 <div class="badges">
-                    <span class="badge badge-subject" id="exam-subject">Subject</span>
-                    <span class="badge badge-grade" id="exam-grade">Grade</span>
+                    <span class="badge badge-subject" id="exam-subject">รายวิชา</span>
+                    <span class="badge badge-grade" id="exam-grade">ระดับชั้น</span>
                 </div>
-                <h1 id="exam-title">Exam Title</h1>
-                <p class="description" id="exam-desc">Exam description goes here.</p>
+                <h1 id="exam-title">ชื่อชุดข้อสอบ</h1>
+                <p class="description" id="exam-desc">รายละเอียดข้อสอบ</p>
                 <p style="text-align:center; color:var(--teal); font-size:14px; margin-top:8px;" id="exam-creator"></p>
             </div>
 
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-value" id="exam-duration">--</div>
-                    <div class="stat-label">Minutes</div>
+                    <div class="stat-label">นาที</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value" id="exam-questions">--</div>
-                    <div class="stat-label">Questions</div>
+                    <div class="stat-label">จำนวนข้อ</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value" id="exam-difficulty">--</div>
-                    <div class="stat-label">Difficulty</div>
+                    <div class="stat-label">ความยาก</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value" id="exam-type">--</div>
-                    <div class="stat-label">Type</div>
+                    <div class="stat-label">ประเภท</div>
                 </div>
             </div>
 
             <div class="instructions">
-                <h3>Instructions</h3>
+                <h3>คำแนะนำในการทำข้อสอบ</h3>
                 <ul>
-                    <li>This exam is timed. The timer will start as soon as you click "Start Exam".</li>
-                    <li>You can flag questions to review them later before submitting.</li>
-                    <li>Once submitted, you cannot change your answers.</li>
-                    <li>Ensure you have a stable internet connection.</li>
-                    <li>Do not refresh the page during the exam.</li>
+                    <li>ข้อสอบนี้มีการจับเวลา ตัวจับเวลาจะเริ่มทำงานทันทีเมื่อคุณกดปุ่ม "เริ่มทำข้อสอบ"</li>
+                    <li>คุณสามารถปักหมุดข้อที่ไม่แน่ใจเพื่อกลับมาตรวจสอบภายหลังได้ก่อนส่งข้อสอบ</li>
+                    <li>เมื่อส่งข้อสอบแล้ว คุณจะไม่สามารถกลับมาแก้ไขคำตอบได้</li>
+                    <li>ตรวจสอบให้แน่ใจว่าคุณมีการเชื่อมต่ออินเทอร์เน็ตที่เสถียร</li>
+                    <li>ห้ามรีเฟรชหน้าเว็บในระหว่างที่กำลังทำข้อสอบ</li>
                 </ul>
             </div>
 
             <div class="action-area">
-                <button class="btn btn-primary btn-lg" onclick="startExam()">Start Exam</button>
+                <button class="btn btn-primary btn-lg" onclick="startExam()">เริ่มทำข้อสอบ</button>
                 <button id="edit-btn" class="btn btn-ghost hidden" onclick="editExam()"
-                    style="color: var(--teal); border-color: var(--teal);">Edit Exam</button>
+                    style="color: var(--teal); border-color: var(--teal);">แก้ไขข้อสอบ</button>
                 <button id="delete-btn" class="btn btn-ghost hidden" onclick="deleteExam()"
-                    style="color: #DC2626; border-color: #DC2626;">Delete Exam</button>
-                <a href="search.html" class="btn btn-ghost">Back to Search</a>
+                    style="color: #DC2626; border-color: #DC2626;">ลบข้อสอบ</button>
+                <a href="search.html" class="btn btn-ghost">กลับไปหน้าค้นหา</a>
             </div>
         </div>
     </div>
@@ -430,15 +430,42 @@
                 // Populate UI
                 document.title = `${exam.title} — Examlyze`;
                 document.getElementById('exam-title').textContent = exam.title;
-                document.getElementById('exam-desc').textContent = exam.description || 'No description available.';
-                document.getElementById('exam-creator').textContent = `Created by: ${exam.createdBy?.fullName || 'Unknown'}`;
-                document.getElementById('exam-subject').textContent = exam.subject;
-                document.getElementById('exam-grade').textContent = exam.gradeLevel;
+                document.getElementById('exam-desc').textContent = exam.description || 'ไม่มีคำอธิบาย';
+                document.getElementById('exam-creator').textContent = `โดย: ${exam.createdBy?.fullName || 'ไม่ระบุ'}`;
+
+                // Label Mapping
+                const subjectMap = {
+                    'Physics': 'ฟิสิกส์',
+                    'Chemistry': 'เคมี',
+                    'Biology': 'ชีววิทยา',
+                    'Mathematics': 'คณิตศาสตร์',
+                    'Mathematics 1': 'คณิตศาสตร์ 1',
+                    'Mathematics 2': 'คณิตศาสตร์ 2',
+                    'English': 'ภาษาอังกฤษ',
+                    'Thai Language': 'ภาษาไทย',
+                    'Social Studies': 'สังคมศึกษา',
+                    'General Science': 'วิทยาศาสตร์ทั่วไป',
+                    'TGAT': 'TGAT',
+                    'TPAT': 'TPAT'
+                };
+                const difficultyMap = {
+                    'Easy': 'ง่าย',
+                    'Medium': 'ปานกลาง',
+                    'Hard': 'ยาก'
+                };
+                const typeMap = {
+                    'Real Exam (Past Papers)': 'ข้อสอบจริง (ย้อนหลัง)',
+                    'Practice Set': 'ชุดฝึกซ้อม',
+                    'Quiz': 'ควิซ'
+                };
+
+                document.getElementById('exam-subject').textContent = subjectMap[exam.subject] || exam.subject;
+                document.getElementById('exam-grade').textContent = (exam.gradeLevel || '').replace('Grade ', 'มัธยมศึกษาปีที่ ');
 
                 document.getElementById('exam-duration').textContent = exam.duration || '∞';
                 document.getElementById('exam-questions').textContent = exam.totalQuestions;
-                document.getElementById('exam-difficulty').textContent = exam.difficulty;
-                document.getElementById('exam-type').textContent = exam.type;
+                document.getElementById('exam-difficulty').textContent = difficultyMap[exam.difficulty] || exam.difficulty;
+                document.getElementById('exam-type').textContent = typeMap[exam.type] || exam.type;
 
                 // Check if current user is the owner
                 const currentUser = API.getCurrentUser();
@@ -453,7 +480,7 @@
 
             } catch (error) {
                 console.error('Error loading exam:', error);
-                alert('Error loading exam details: ' + error.message);
+                alert('เกิดข้อผิดพลาดในการโหลดรายละเอียดข้อสอบ: ' + error.message);
                 window.location.href = '/search.html';
             }
         });
@@ -471,21 +498,21 @@
         }
 
         async function deleteExam() {
-            if (!confirm('Are you sure you want to delete this exam? This action cannot be undone.')) {
+            if (!confirm('คุณแน่ใจหรือไม่ว่าต้องการลบชุดข้อสอบนี้? การดำเนินการนี้ไม่สามารถย้อนคืนได้')) {
                 return;
             }
 
             try {
                 const response = await API.deleteExam(examId);
                 if (response.success) {
-                    alert('Exam deleted successfully');
+                    alert('ลบชุดข้อสอบสำเร็จ');
                     window.location.href = '/search.html';
                 } else {
-                    alert('Failed to delete exam: ' + response.message);
+                    alert('ลบชุดข้อสอบไม่สำเร็จ: ' + response.message);
                 }
             } catch (error) {
                 console.error('Error deleting exam:', error);
-                alert('Error deleting exam: ' + error.message);
+                alert('เกิดข้อผิดพลาดในการลบข้อสอบ: ' + error.message);
             }
         }
     </script>

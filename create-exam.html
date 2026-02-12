@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Create Exam — Examlyze</title>
+    <title>สร้างข้อสอบ — Examlyze</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -377,25 +377,25 @@
         </a>
 
         <nav class="desktop">
-            <a href="/index.html">Home</a>
-            <a href="search.html">Search</a>
-            <a href="create-exam.html" style="color:var(--teal)">Create Exam</a>
+            <a href="/index.html">หน้าหลัก</a>
+            <a href="search.html">ค้นหา</a>
+            <a href="create-exam.html" style="color:var(--teal)">สร้างข้อสอบ</a>
         </nav>
         <!-- Auth Buttons (shown when NOT logged in) -->
         <div class="cta" id="auth-buttons">
-            <a class="btn btn-ghost" href="/login.html">Sign in</a>
-            <a class="btn btn-primary" href="/signup.html">Sign up</a>
+            <a class="btn btn-ghost" href="/login.html">เข้าสู่ระบบ</a>
+            <a class="btn btn-primary" href="/signup.html">สมัครสมาชิก</a>
         </div>
 
         <!-- User Menu (shown when logged in) -->
         <div class="user-menu hidden" id="user-menu">
             <a href="/history.html" class="brand">
-                <img width="30" src="img/history.png" alt="History">
+                <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
             </a>
-            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+            <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
                 <span id="nav-initials">U</span>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
         </div>
     </header>
 
@@ -403,8 +403,8 @@
     <div class="wrap">
         <!-- Page Header -->
         <div class="page-header">
-            <h1>Create New Exam</h1>
-            <p>Share your knowledge by creating practice exams for other students</p>
+            <h1>สร้างข้อสอบใหม่</h1>
+            <p>แบ่งปันความรู้โดยการสร้างข้อสอบจำลองเพื่อเพื่อนนักเรียนคนอื่นๆ</p>
         </div>
 
         <!-- Error/Success Messages -->
@@ -420,82 +420,83 @@
             <!-- Basic Information -->
             <div class="form-card">
                 <div class="form-section">
-                    <h2>Basic Information</h2>
+                    <h2>ข้อมูลพื้นฐาน</h2>
 
                     <div class="form-group">
-                        <label class="form-label" for="title">Exam Title *</label>
+                        <label class="form-label" for="title">ชื่อชุดข้อสอบ *</label>
                         <input class="form-input" type="text" id="title" required
-                            placeholder="e.g., Mathematics - Algebra Practice">
+                            placeholder="เช่น คณิตศาสตร์ - ฝึกโจทย์พีชคณิต">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="description">Description *</label>
+                        <label class="form-label" for="description">รายละเอียด *</label>
                         <textarea class="form-textarea" id="description" required
-                            placeholder="Brief description of what this exam covers..."></textarea>
+                            placeholder="อธิบายสั้นๆ ว่าข้อสอบชุดนี้ครอบคลุมเนื้อหาอะไรบ้าง..."></textarea>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="subject">Subject *</label>
+                            <label class="form-label" for="subject">รายวิชา *</label>
                             <select class="form-select" id="subject" required>
-                                <option value="">Select subject</option>
-                                <option value="Mathematics 1">Mathematics 1</option>
-                                <option value="Mathematics 2">Mathematics 2</option>
-                                <option value="Physics">Physics</option>
-                                <option value="Chemistry">Chemistry</option>
-                                <option value="Biology">Biology</option>
-                                <option value="General Science">General Science</option>
-                                <option value="English">English</option>
-                                <option value="Thai Language">Thai Language</option>
-                                <option value="Social Studies">Social Studies</option>
+                                <option value="">เลือกรายวิชา</option>
+                                <option value="Mathematics 1">คณิตศาสตร์ 1</option>
+                                <option value="Mathematics 2">คณิตศาสตร์ 2</option>
+                                <option value="Physics">ฟิสิกส์</option>
+                                <option value="Chemistry">เคมี</option>
+                                <option value="Biology">ชีววิทยา</option>
+                                <option value="General Science">วิทยาศาสตร์ทั่วไป</option>
+                                <option value="English">ภาษาอังกฤษ</option>
+                                <option value="Thai Language">ภาษาไทย</option>
+                                <option value="Social Studies">สังคมศึกษา</option>
                                 <option value="TGAT">TGAT</option>
                                 <option value="TPAT">TPAT</option>
-                                <option value="Other">Other</option>
+                                <option value="Other">อื่นๆ</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="category">Category</label>
-                            <input class="form-input" type="text" id="category" placeholder="e.g., TGAT, A-Level">
+                            <label class="form-label" for="category">หมวดหมู่</label>
+                            <input class="form-input" type="text" id="category" placeholder="เช่น TGAT, A-Level">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="difficulty">Difficulty *</label>
+                            <label class="form-label" for="difficulty">ความยาก *</label>
                             <select class="form-select" id="difficulty" required>
-                                <option value="">Select difficulty</option>
-                                <option value="Easy">Easy</option>
-                                <option value="Medium">Medium</option>
-                                <option value="Hard">Hard</option>
+                                <option value="">เลือกความยาก</option>
+                                <option value="Easy">ง่าย</option>
+                                <option value="Medium">ปานกลาง</option>
+                                <option value="Hard">ยาก</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="gradeLevel">Grade Level *</label>
+                            <label class="form-label" for="gradeLevel">ระดับชั้น *</label>
                             <select class="form-select" id="gradeLevel" required>
-                                <option value="">Select grade</option>
-                                <option value="Grade 10">Grade 10</option>
-                                <option value="Grade 11">Grade 11</option>
-                                <option value="Grade 12">Grade 12</option>
-                                <option value="All">All Levels</option>
+                                <option value="">เลือกระดับชั้น</option>
+                                <option value="Grade 10">มัธยมปีที่ 4</option>
+                                <option value="Grade 11">มัธยมปีที่ 5</option>
+                                <option value="Grade 12">มัธยมปีที่ 6</option>
+                                <option value="All">ทุกระดับชั้น</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="duration">Duration (minutes)</label>
-                            <input class="form-input" type="number" id="duration" min="0" placeholder="0 for untimed">
+                            <label class="form-label" for="duration">ระยะเวลา (นาที)</label>
+                            <input class="form-input" type="number" id="duration" min="0"
+                                placeholder="ใส่ 0 หากไม่จำกัดเวลา">
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="type">Exam Type *</label>
+                            <label class="form-label" for="type">ประเภทข้อสอบ *</label>
                             <select class="form-select" id="type" required>
-                                <option value="">Select type</option>
-                                <option value="Practice Set">Practice Set</option>
-                                <option value="Quiz">Quiz</option>
-                                <option value="Real Exam (Past Papers)">Real Exam (Past Papers)</option>
+                                <option value="">เลือกประเภท</option>
+                                <option value="Practice Set">ชุดฝึกซ้อม</option>
+                                <option value="Quiz">ควิซ</option>
+                                <option value="Real Exam (Past Papers)">ข้อสอบจริง (ย้อนหลัง)</option>
                             </select>
                         </div>
                     </div>
@@ -505,14 +506,14 @@
             <!-- Questions -->
             <div class="form-card">
                 <div class="form-section">
-                    <h2>Questions</h2>
+                    <h2>โจทย์ข้อสอบ</h2>
                     <div id="questions-container"></div>
-                    <button type="button" class="btn-add" onclick="addQuestion()">+ Add Question</button>
+                    <button type="button" class="btn-add" onclick="addQuestion()">+ เพิ่มข้อสอบ</button>
                 </div>
             </div>
 
             <!-- Submit Button -->
-            <button type="submit" class="btn-submit" id="submit-btn">Create Exam</button>
+            <button type="submit" class="btn-submit" id="submit-btn">สร้างข้อสอบ</button>
         </form>
     </div>
 
@@ -555,11 +556,11 @@
 
             if (container.style.display === 'none') {
                 container.style.display = 'flex';
-                toggleBtn.textContent = '− Remove 5th Option (E)';
+                toggleBtn.textContent = '− ลบตัวเลือกที่ 5 (E)';
                 correctOption.style.display = 'flex';
             } else {
                 container.style.display = 'none';
-                toggleBtn.textContent = '+ Add 5th Option (E)';
+                toggleBtn.textContent = '+ เพิ่มตัวเลือกที่ 5 (E)';
                 correctOption.style.display = 'none';
                 // Clear the input value
                 const input = container.querySelector('input');
@@ -599,58 +600,58 @@
             const questionHtml = `
                 <div class="question-item" id="question-${questionCount}">
                     <div class="question-header">
-                        <span class="question-number">Question ${questionCount}</span>
-                        <button type="button" class="btn-remove" onclick="removeQuestion(${questionCount})">Remove</button>
+                        <span class="question-number">ข้อที่ ${questionCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeQuestion(${questionCount})">ลบออก</button>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Question Type</label>
+                        <label class="form-label">ประเภทข้อสอบ</label>
                         <select class="form-select" id="question-${questionCount}-type" onchange="toggleQuestionType(${questionCount})">
-                            <option value="Multiple Choice">Multiple Choice</option>
-                            <option value="Numeric">Numeric (Grid-In)</option>
+                            <option value="Multiple Choice">แบบเลือกตอบ (Multiple Choice)</option>
+                            <option value="Numeric">แบบเติมตัวเลข (Numeric)</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
-                        <label class="form-label">Question Text *</label>
-                        <textarea class="form-textarea" name="question-${questionCount}-text" required placeholder="Enter your question... (LaTeX supported)" oninput="updatePreview(${questionCount}, this.value)"></textarea>
+                        <label class="form-label">โจทย์คำถาม *</label>
+                        <textarea class="form-textarea" name="question-${questionCount}-text" required placeholder="ใส่โจทย์คำถาม... (รองรับ LaTeX)" oninput="updatePreview(${questionCount}, this.value)"></textarea>
                         <div id="preview-text-${questionCount}" style="margin-top:8px;padding:12px;background:#f3f4f6;border-radius:8px;font-size:15px;min-height:40px;display:none"></div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Question Image URL (Optional)</label>
+                        <label class="form-label">URL รูปภาพประกอบ (เลือกได้)</label>
                         <input type="text" class="form-input" name="question-${questionCount}-image" placeholder="https://example.com/image.jpg">
                     </div>
 
                     <!-- Multiple Choice Options -->
                     <div id="question-${questionCount}-options-container">
                         <div class="form-group">
-                            <label class="form-label">Options *</label>
+                            <label class="form-label">ตัวเลือก *</label>
                             <div class="option-group">
                                 <span class="option-label">A.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" placeholder="Option A">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-A" placeholder="ตัวเลือก A">
                             </div>
                             <div class="option-group">
                                 <span class="option-label">B.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" placeholder="Option B">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-B" placeholder="ตัวเลือก B">
                             </div>
                             <div class="option-group">
                                 <span class="option-label">C.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" placeholder="Option C">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-C" placeholder="ตัวเลือก C">
                             </div>
                             <div class="option-group">
                                 <span class="option-label">D.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" placeholder="Option D">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-D" placeholder="ตัวเลือก D">
                             </div>
                             <div class="option-group" id="question-${questionCount}-option-E-container" style="display:none;">
                                 <span class="option-label">E.</span>
-                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" placeholder="Option E">
+                                <input class="form-input option-input" type="text" name="question-${questionCount}-option-E" placeholder="ตัวเลือก E">
                             </div>
-                            <button type="button" class="btn-add" id="question-${questionCount}-toggle-E" onclick="toggleOptionE(${questionCount})" style="margin-top:8px;padding:8px 16px;font-size:13px;">+ Add 5th Option (E)</button>
+                            <button type="button" class="btn-add" id="question-${questionCount}-toggle-E" onclick="toggleOptionE(${questionCount})" style="margin-top:8px;padding:8px 16px;font-size:13px;">+ เพิ่มตัวเลือกที่ 5 (E)</button>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label">Correct Answer(s) (Select at least one)</label>
+                            <label class="form-label">คำตอบที่ถูกต้อง (เลือกได้อย่างน้อยหนึ่งข้อ)</label>
                             <div class="correct-answers-grid" id="question-${questionCount}-correct-grid">
                                 <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'A')" id="q-${questionCount}-correct-A">A</div>
                                 <div class="correct-answer-item" onclick="toggleCorrect('${questionCount}', 'B')" id="q-${questionCount}-correct-B">B</div>
@@ -665,19 +666,19 @@
                     <!-- Numeric Answer Input -->
                     <div id="question-${questionCount}-numeric-container" style="display:none;">
                         <div class="form-group">
-                            <label class="form-label">Correct Numeric Answer *</label>
-                            <input class="form-input" type="number" step="any" name="question-${questionCount}-numeric-answer" placeholder="Enter the correct number (e.g., 42, 3.14)">
+                            <label class="form-label">คำตอบแบบเติมตัวเลขที่ถูกต้อง *</label>
+                            <input class="form-input" type="number" step="any" name="question-${questionCount}-numeric-answer" placeholder="ใส่ตัวเลขที่ถูกต้อง (เช่น 42, 3.14)">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Topic (optional)</label>
-                        <input class="form-input" type="text" name="question-${questionCount}-topic" placeholder="e.g., Algebra, Grammar">
+                        <label class="form-label">หัวข้อ (เลือกได้)</label>
+                        <input class="form-input" type="text" name="question-${questionCount}-topic" placeholder="เช่น พีชคณิต, ไวยากรณ์">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Explanation (optional)</label>
-                        <textarea class="form-textarea" name="question-${questionCount}-explanation" placeholder="Explain why this is the correct answer..."></textarea>
+                        <label class="form-label">เฉลยละเอียด (เลือกได้)</label>
+                        <textarea class="form-textarea" name="question-${questionCount}-explanation" placeholder="อธิบายทำไมข้อนี้ถึงตอบแบบนี้..."></textarea>
                     </div>
                 </div>
             `;
@@ -726,7 +727,7 @@
 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Creating exam...';
+            submitBtn.textContent = 'กำลังสร้างข้อสอบ...';
 
             try {
                 // Collect exam data
@@ -795,9 +796,9 @@
                 }
 
                 if (questions.length === 0) {
-                    showError('Please add at least one question');
+                    showError('กรุณาเพิ่มคำถามอย่างน้อย 1 ข้อ');
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Create Exam';
+                    submitBtn.textContent = 'สร้างข้อสอบ';
                     return;
                 }
 
@@ -807,15 +808,15 @@
                 const response = await API.createExam(examData, questions);
 
                 if (response.success) {
-                    showSuccess('Exam created successfully! Redirecting...');
+                    showSuccess('สร้างชุดข้อสอบสำเร็จ! กำลังเปลี่ยนหน้า...');
                     setTimeout(() => {
-                        window.location.href = '/search.html';
+                        window.location.href = '/index.html';
                     }, 1500);
                 }
             } catch (error) {
-                showError(error.message || 'Failed to create exam. Please try again.');
+                showError(error.message || 'การสร้างข้อสอบล้มเหลว กรุณาลองใหม่อีกครั้ง');
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Create Exam';
+                submitBtn.textContent = 'สร้างข้อสอบ';
             }
         });
 

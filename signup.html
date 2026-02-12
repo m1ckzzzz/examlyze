@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sign Up — Examlyze</title>
+  <title>สมัครสมาชิก — Examlyze</title>
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -218,15 +218,15 @@
         <img width="160" src="img/blacklogo.png" alt="Examlyze">
       </a>
       <nav>
-        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">หน้าหลัก</a>
       </nav>
     </header>
 
     <!-- Main Auth Content -->
     <div class="auth-card">
       <div class="auth-header">
-        <h1>Create an account</h1>
-        <p>Start your journey to better grades today.</p>
+        <h1>สร้างบัญชีใหม่</h1>
+        <p>เริ่มต้นการเรียนรู้เพื่อคะแนนที่ดีขึ้นได้วันนี้</p>
       </div>
 
       <!-- Error/Success Messages -->
@@ -239,30 +239,29 @@
 
       <form id="signup-form">
         <div class="form-group">
-          <label class="form-label" for="fullname">Full Name</label>
-          <input class="form-input" type="text" id="fullname" name="fullname" placeholder="e.g. John Doe" required>
+          <label class="form-label" for="fullname">ชื่อ-นามสกุล</label>
+          <input class="form-input" type="text" id="fullname" name="fullname" placeholder="เช่น สมชาย ใจดี" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="email">Email Address</label>
-          <input class="form-input" type="email" id="email" name="email" placeholder="name@example.com" required>
+          <label class="form-label" for="email">อีเมล</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="example@email.com" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="password">Password</label>
+          <label class="form-label" for="password">รหัสผ่าน</label>
           <input class="form-input" type="password" id="password" name="password" placeholder="••••••••" minlength="6"
             required>
-          <small style="color: var(--muted); font-size: 12px; display: block; margin-top: 4px;">At least 6
-            characters</small>
+          <small style="color: var(--muted); font-size: 12px; display: block; margin-top: 4px;">อย่างน้อย 6 ตัวอักษร</small>
         </div>
 
-        <button type="submit" class="btn-primary" id="signup-btn">Sign Up</button>
+        <button type="submit" class="btn-primary" id="signup-btn">สมัครสมาชิก</button>
       </form>
 
 
 
       <div class="auth-footer">
-        Already have an account? <a href="login.html">Sign in</a>
+        มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a>
       </div>
     </div>
 
@@ -290,13 +289,13 @@
 
       // Validate password length
       if (password.length < 6) {
-        showError('Password must be at least 6 characters long');
+        showError('รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร');
         return;
       }
 
       // Disable button and show loading
       signupBtn.disabled = true;
-      signupBtn.textContent = 'Creating account...';
+      signupBtn.textContent = 'กำลังสร้างบัญชี...';
 
       try {
         const response = await API.register({
@@ -306,15 +305,15 @@
         });
 
         if (response.success) {
-          showSuccess('Account created successfully! Redirecting...');
+          showSuccess('สร้างบัญชีสำเร็จ! กำลังเปลี่ยนหน้า...');
           setTimeout(() => {
             window.location.href = '/index.html';
           }, 1500);
         }
       } catch (error) {
-        showError(error.message || 'Signup failed. Please try again.');
+        showError(error.message || 'การสมัครสมาชิกล้มเหลว กรุณาลองใหม่อีกครั้ง');
         signupBtn.disabled = false;
-        signupBtn.textContent = 'Sign Up';
+        signupBtn.textContent = 'สมัครสมาชิก';
       }
     });
   </script>
