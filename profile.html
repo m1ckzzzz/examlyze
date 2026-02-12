@@ -463,7 +463,7 @@
                     if (analytics.recentProgress && analytics.recentProgress.length > 0) {
                         const recentItems = analytics.recentProgress.slice(0, 3);
                         const progressHtml = recentItems.map(progress => `
-                            <div class="progress-item" onclick="window.location.href='/exam-info.html?id=${progress.examId._id}'" style="cursor: pointer;">
+                            <div class="progress-item" onclick="window.location.href='/exam-result.html?id=${progress._id}'" style="cursor: pointer;">
                                 <div class="progress-info">
                                     <h3>${progress.examId.title}</h3>
                                     <p>${new Date(progress.completedAt).toLocaleDateString('th-TH')} • ${progress.timeSpent ? Math.floor(progress.timeSpent / 60) + ' นาที' : 'N/A'}</p>

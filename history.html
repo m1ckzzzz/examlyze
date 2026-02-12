@@ -304,7 +304,7 @@
                 }
 
                 const historyHtml = analytics.recentProgress.map(progress => `
-                    <div class="progress-item" onclick="window.location.href='/exam-info.html?id=${progress.examId._id}'" style="cursor: pointer;">
+                    <div class="progress-item" onclick="window.location.href='/exam-result.html?id=${progress._id}'" style="cursor: pointer;">
                         <div class="progress-info">
                             <h3>${progress.examId.title}</h3>
                             <p>${new Date(progress.completedAt).toLocaleDateString('th-TH', {

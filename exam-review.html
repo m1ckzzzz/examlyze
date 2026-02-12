@@ -645,7 +645,7 @@
 
             if (question && question.type === 'Numeric') {
                 const isCorrect = answerData.isCorrect;
-                const userVal = answerData.selectedAnswer || '';
+                const userVal = (answerData.selectedAnswers && answerData.selectedAnswers[0]) || '';
                 const correctVal = question.numericAnswer;
 
                 // Helper to render grid
@@ -663,7 +663,8 @@
                     // Integer (indices 0-3)
                     for (let i = 0; i < 4; i++) {
                         let char = iVals[i] || '';
-                        html += `<div class="grid-digit ${status}">${char.trim()}</div>`;
+                        let displayChar = char.trim() || '0';
+                        html += `<div class="grid-digit ${status}">${displayChar}</div>`;
                     }
 
                     html += `<div class="grid-dot">.</div>`;
@@ -671,7 +672,8 @@
                     // Decimal (indices 4-5)
                     for (let i = 0; i < 2; i++) {
                         let char = dVals[i] || '';
-                        html += `<div class="grid-digit ${status}">${char.trim()}</div>`;
+                        let displayChar = char.trim() || '0';
+                        html += `<div class="grid-digit ${status}">${displayChar}</div>`;
                     }
 
                     html += `</div>`;
