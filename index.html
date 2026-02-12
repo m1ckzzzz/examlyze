@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Examlyze — Practice Exams Smartly</title>
+  <title>Examlyze — ฝึกทำข้อสอบอย่างชาญฉลาด เพื่ออนาคตที่ดีกว่า</title>
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -233,6 +233,82 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* TCAS Section */
+    .tcas-section {
+      margin-top: 80px;
+      padding: 60px 40px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tcas-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(30, 144, 184, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .tcas-content h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: var(--teal-700);
+    }
+
+    .tcas-content p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .tcas-badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tcas-badge {
+      padding: 6px 14px;
+      background: #f0f7f9;
+      color: var(--teal);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(30, 144, 184, 0.1);
+    }
+
+    .tcas-image {
+      background: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 100%);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .tcas-image h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .tcas-section {
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+      }
+    }
   </style>
 </head>
 
@@ -245,19 +321,19 @@
 
     <!-- Auth Buttons (shown when NOT logged in) -->
     <div class="cta" id="auth-buttons">
-      <a class="btn btn-ghost" href="/login.html">Sign in</a>
-      <a class="btn btn-primary" href="/signup.html">Sign up</a>
+      <a class="btn btn-ghost" href="/login.html">เข้าสู่ระบบ</a>
+      <a class="btn btn-primary" href="/signup.html">สมัครสมาชิก</a>
     </div>
 
     <!-- User Menu (shown when logged in) -->
     <div class="user-menu hidden" id="user-menu">
       <a href="/history.html" class="brand">
-        <img width="30" src="img/history.png" alt="History">
+        <img width="30" src="img/history.png" alt="ประวัติการทำข้อสอบ">
       </a>
-      <div class="profile-pic" onclick="window.location.href='/profile.html'" title="View Profile">
+      <div class="profile-pic" onclick="window.location.href='/profile.html'" title="ดูโปรไฟล์">
         <span id="nav-initials">U</span>
       </div>
-      <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      <button class="btn btn-ghost" onclick="logout()">ออกจากระบบ</button>
     </div>
   </header>
 
@@ -265,18 +341,18 @@
   <div class="wrap">
     <!-- Hero Section -->
     <section class="hero">
-      <h1>Practice Exams Smartly</h1>
-      <p>Examlyze makes exam preparation not boring — we provide real exams with analysis reports aligned with your
-        goals, and a Gamification system to keep you motivated.</p>
+      <h1>ฝึกทำข้อสอบอย่างชาญฉลาด</h1>
+      <p>Examlyze ช่วยให้การเตรียมสอบไม่น่าเบื่ออีกต่อไป ด้วยคลังข้อสอบจริงพร้อมระบบวิเคราะห์ผลที่แม่นยำ
+        รวมถึงระบบเก็บคะแนนระดับ (Gamification) ที่จะเปลี่ยนความพยายามให้เป็นความสนุก</p>
 
       <div class="hero-actions">
-        <a href="/search.html" class="btn btn-primary">Start Practicing</a>
-        <a href="/search.html" class="btn btn-ghost">Browse Exams</a>
+        <a href="/search.html" class="btn btn-primary">เริ่มฝึกทำข้อสอบ</a>
+        <a href="/search.html" class="btn btn-ghost">ดูรายการข้อสอบทั้งสิ้น</a>
       </div>
 
       <div class="searchbar">
-        <input type="search" placeholder="Search: Math / English / TGAT ..." />
-        <a href="/search.html" class="btn btn-primary">Search</a>
+        <input type="search" placeholder="ค้นหา: คณิตศาสตร์ / ภาษาอังกฤษ / TGAT ..." />
+        <a href="/search.html" class="btn btn-primary">ค้นหา</a>
       </div>
     </section>
 
@@ -284,22 +360,51 @@
     <section class="features">
       <div class="feature">
         <img width="56" src="img/analyze.png" alt="">
-        <h3>Deep Analysis</h3>
-        <p>The system extracts data from your practice, analyzes error patterns, and generates reports on strengths and
-          weaknesses by topic.</p>
+        <h3>วิเคราะห์เจาะลึก</h3>
+        <p>วิเคราะห์รูปแบบความผิดพลาด และรายงานจุดแข็ง-จุดอ่อนรายหัวข้อ เพื่อการปรับปรุงที่ตรงจุด</p>
       </div>
 
       <div class="feature">
         <img width="56" src="img/joystick.png" alt="">
-        <h3>Effective Gamification</h3>
-        <p>Collect points, unlock levels, and earn badges to motivate you to practice continuously.</p>
+        <h3>สนุกกับการเรียนรู้</h3>
+        <p>สะสมแต้ม ปลดล็อกเลเวล และรับเหรียญรางวัล เพื่อสร้างแรงจูงใจในการฝึกฝนอย่างต่อเนื่อง</p>
       </div>
 
       <div class="feature">
         <img width="56" src="img/chart-bar-big-columns.png" alt="">
-        <h3>Clear Progress Tracking</h3>
-        <p>Dashboard summarizing development, statistical reports, and personalized advice to make exam preparation
-          efficient.</p>
+        <h3>Dashboard ติดตามผล</h3>
+        <p>สรุปพัฒนาการรายวัน พร้อมสถิติและการให้คำแนะนำส่วนบุคคลเพื่อให้การทำสอบมีประสิทธิภาพที่สุด</p>
+      </div>
+    </section>
+
+    <!-- TCAS Section -->
+    <section class="tcas-section">
+      <div class="tcas-content">
+        <div class="tcas-badge" style="display:inline-block; margin-bottom: 12px; background: #e0f2f1; color: #00695c;">
+          เจาะลึกระบบ TCAS</div>
+        <h2>TCAS คืออะไร? และ Examlyze ช่วยคุณได้อย่างไร?</h2>
+        <p>
+          <b>TCAS (Thai University Central Admission System)</b>
+          คือระบบกลางที่ใช้คัดเลือกบุคคลเข้าศึกษาต่อในระดับมหาวิทยาลัยในประเทศไทย
+          ประกอบด้วยการสอบสำคัญอย่าง <b>TGAT, TPAT และ A-Level</b>
+          ซึ่งเป็นบททดสอบที่ตัดสินอนาคตของนักเรียนหลายแสนคนในทุกปี
+        </p>
+        <p>
+          ที่ <b>Examlyze</b> เราเข้าใจดีว่าการอ่านหนังสืออย่างเดียวไม่พอ "การฝึกทำข้อสอบเก่า" คือกุญแจสู่ความสำเร็จ
+          แพลตฟอร์มของเราจึงรวบรวมข้อสอบที่ใกล้เคียงกับแนวข้อสอบจริงมากที่สุด เพื่อให้คุณพร้อมลงสนามสอบจริงอย่างมั่นใจ
+        </p>
+        <div class="tcas-badge-container">
+          <span class="tcas-badge">#TGAT</span>
+          <span class="tcas-badge">#TPAT</span>
+          <span class="tcas-badge">#ALevel</span>
+          <span class="tcas-badge">#Dek67</span>
+          <span class="tcas-badge">#Dek68</span>
+        </div>
+      </div>
+      <div class="tcas-image">
+        <img src="img/analyze.png" alt="TCAS Analysis"
+          style="width: 80px; margin-bottom: 20px; filter: hue-rotate(180deg);">
+        <a href="/search.html" class="btn btn-primary" style="margin-top: 15px; width: 100%;">ดูข้อสอบ TCAS ทั้งหมด</a>
       </div>
     </section>
 
