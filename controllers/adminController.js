@@ -8,12 +8,12 @@ exports.getUserPersistenceStats = async (req, res, next) => {
     try {
         const now = new Date();
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const fiveDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 4);
-        fiveDaysAgo.setHours(0, 0, 0, 0);
+        const sevenDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+        sevenDaysAgo.setHours(0, 0, 0, 0);
 
-        // 1. Persistence Metrics (3+ days in 5 days)
+        // 1. Persistence Metrics (3+ days in 7 days)
         const activityByDay = await UserProgress.aggregate([
-            { $match: { completedAt: { $gte: fiveDaysAgo } } },
+            { $match: { completedAt: { $gte: sevenDaysAgo } } },
             { $project: { userId: 1, day: { $dateToString: { format: "%Y-%m-%d", date: "$completedAt" } } } },
             { $group: { _id: { userId: "$userId", day: "$day" } } },
             { $group: { _id: "$_id.userId", activeDaysCount: { $sum: 1 } } }
@@ -54,8 +54,6 @@ exports.getUserPersistenceStats = async (req, res, next) => {
         ]);
 
         // 5. Activity Trend (Last 7 Days)
-        const sevenDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
-        sevenDaysAgo.setHours(0, 0, 0, 0);
 
         const activityTrend = await UserProgress.aggregate([
             { $match: { completedAt: { $gte: sevenDaysAgo } } },
